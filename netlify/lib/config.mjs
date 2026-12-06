@@ -40,7 +40,7 @@ export function oferta(codigo) {
 
 // Oferta da Disrupty usada em TODOS os planos (Completo, Recadinho e Upgrade).
 // Para um plano usar outra oferta, crie a variável dele no Netlify (DISRUPTY_OFFER_COMPLETO, _CURTO ou _UPGRADE).
-const OFERTA_PADRAO_DISRUPTY = 11211;
+const OFERTA_PADRAO_DISRUPTY = 27607;   // oferta do produto 11211 na Disrupty
 
 /** Id da oferta na Disrupty (inteiro). */
 export function offerIdDisrupty(of) {
