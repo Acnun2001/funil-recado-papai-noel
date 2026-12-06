@@ -49,12 +49,10 @@ Em **Site configuration → Environment variables**:
 |---|---|
 | `DISRUPTY_PUBLIC_KEY` | chave pública |
 | `DISRUPTY_PRIVATE_KEY` | chave privada (nunca no HTML nem no GitHub) |
-| `DISRUPTY_OFFER_COMPLETO` | id da oferta Vídeo completo |
-| `DISRUPTY_OFFER_CURTO` | id da oferta Recadinho |
-| `DISRUPTY_OFFER_UPGRADE` | id da oferta Upgrade |
+| `DISRUPTY_OFFER_COMPLETO` | (opcional) id da oferta Vídeo completo; sem ela vale `11211` |
+| `DISRUPTY_OFFER_CURTO` | (opcional) id da oferta Recadinho; sem ela vale `11211` |
+| `DISRUPTY_OFFER_UPGRADE` | (opcional) id da oferta Upgrade; sem ela vale `11211` |
 | `WEBHOOK_SECRET` | (opcional) uma senha qualquer, para o webhook |
-| `DISRUPTY_PRODUCT_ID` | (opcional) id do produto enviado em toda venda; sem ela vale `11211` |
-
 Depois de salvar, rode **Deploys → Trigger deploy**.
 
 Sem o id da oferta a venda é criada, mas a Disrupty não dispara o rastreamento (Pixel/UTMify) da venda.

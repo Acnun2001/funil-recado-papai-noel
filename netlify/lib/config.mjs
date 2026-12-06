@@ -29,10 +29,7 @@ export const OFERTAS = {
   '7F229N': { chave: 'upgrade', env: 'DISRUPTY_OFFER_UPGRADE', plano: 'completo', titulo: 'Vídeo completo do Papai Noel', preco: 790, preco_original: 4990, adicionais: precosAdicionais(PRECO_KIDS_COMPLETO) },
 };
 
-export const PRODUTO = 'Recado do Papai Noel';
-// Id do produto na Disrupty, enviado em toda venda Pix (campo productId). Pode ser trocado pela variável DISRUPTY_PRODUCT_ID.
-export const PRODUTO_ID_DISRUPTY = parseInt(process.env.DISRUPTY_PRODUCT_ID || '11211', 10);
-export const PIX_EXPIRA_MIN = 30;
+export const PRODUTO = 'Recado do Papai Noel';export const PIX_EXPIRA_MIN = 30;
 // Taxa que a Disrupty acrescenta ao Pix (centavos). Só para MOSTRAR no resumo do quiz: a Disrupty soma sozinha
 // (customerFeeAmount); por isso ela NÃO entra no "amount" enviado, senão o cliente pagaria a taxa duas vezes.
 export const TAXA_PIX = 98;
@@ -41,10 +38,14 @@ export function oferta(codigo) {
   return Object.prototype.hasOwnProperty.call(OFERTAS, codigo) ? OFERTAS[codigo] : null;
 }
 
-/** Id da oferta na Disrupty (inteiro) ou null se ainda não configurado. */
+// Oferta da Disrupty usada em TODOS os planos (Completo, Recadinho e Upgrade).
+// Para um plano usar outra oferta, crie a variável dele no Netlify (DISRUPTY_OFFER_COMPLETO, _CURTO ou _UPGRADE).
+const OFERTA_PADRAO_DISRUPTY = 11211;
+
+/** Id da oferta na Disrupty (inteiro). */
 export function offerIdDisrupty(of) {
   const v = parseInt(process.env[of.env] || '', 10);
-  return Number.isFinite(v) && v > 0 ? v : null;
+  return Number.isFinite(v) && v > 0 ? v : OFERTA_PADRAO_DISRUPTY;
 }
 
 /** Adicionais ativos de uma oferta, no formato que o quiz lê. */
