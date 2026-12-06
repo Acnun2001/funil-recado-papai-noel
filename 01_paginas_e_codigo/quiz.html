@@ -219,10 +219,23 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
 
 <!-- TW tracking (injetado pelo router) -->
 <link rel="preconnect" href="https://connect.facebook.net" crossorigin>
-<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"mp_pixel":"2942519286106610","mp_pixels":"2942519286106610","mp_oferta":"recado-papai-noel","mp_funil":22,"mp_variante":"quiz"});</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://track.mundocentral.online/9195bfmerjkns.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','2aj=GgpWLSYoQFM7PyEsNDVYQAVTWURDQwkITgMeBBYKDgMdGhkLHksCCB8HBQ8%3D');</script>
-<!-- End Google Tag Manager -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1581353183800981');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1581353183800981&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <script>
 (function(){var P=new URLSearchParams(location.search);function sid(){try{var k='tw_sid',v=localStorage.getItem(k);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem(k,v);}return v;}catch(e){return 'nojs';}}var TW=window.TW={funnel:22,variant:"quiz",url:"/api/track.php",cta:"",sent:{},utms:{utm_source:P.get('utm_source'),utm_medium:P.get('utm_medium'),utm_campaign:P.get('utm_campaign'),utm_content:P.get('utm_content'),utm_term:P.get('utm_term'),fbclid:P.get('fbclid'),xcod:P.get('xcod')}};window.VARIANTE=TW.variant;try{TW.dev={screen:(screen.width+'x'+screen.height),viewport:(window.innerWidth+'x'+window.innerHeight),platform:(navigator.platform||''),language:(navigator.language||''),ua:navigator.userAgent,ref:document.referrer};}catch(e){TW.dev={};}function ix(){var v='';try{v=(document.cookie.match(/(?:^|;\s*)index=([^;]+)/)||[])[1]||localStorage.getItem('index')||'';}catch(e){}return /^[A-Za-z0-9._-]{1,64}$/.test(v)?v:'';}TW.ix=ix;function send(e){if(TW.sent[e])return;TW.sent[e]=1;var b=Object.assign({funnel:TW.funnel,variant:TW.variant,etapa:e,sid:sid(),ix:ix()},TW.utms);try{fetch(TW.url,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});}catch(x){}}var hasUTM=P.has('utm_source')||P.has('fbclid')||P.has('xcod')||P.has('utm_campaign');window.track=function(e){if(e===1){if(location.search.indexOf('preview=1')>-1)return;setTimeout(function(){send(1);},3000);return;}send(e);};window.trackResultado=function(){send(9998);};TW._mix=function(d){if(!d||d==='#')return d||'#';var _twv=TW.funnel+'.'+TW.variant;try{var u=new URL(d,location.href),p=u.searchParams;new URLSearchParams(location.search).forEach(function(v,k){if(!p.has(k))p.set(k,v);});var _ix=ix();var _hk=/(^|\.)(hotmart|kiwify)\./i.test(u.hostname);p.set('tw_v',_twv);if(_ix){p.set('src',_ix);if(_hk)p.set('sck',_ix);}else if(!/^\d{10,16}$/.test(p.get('src')||''))p.delete('src');var q=new URLSearchParams(),vis={};p.forEach(function(v,k){if(!vis[k]){vis[k]=1;q.append(k,v);}});u.search=q.toString();return u.toString();}catch(x){return d;}};window.trackCTA=function(btn,url){if(btn)btn.disabled=true;var _h=btn&&btn.getAttribute?btn.getAttribute('href'):'';if(_h==='#'||_h==='')_h='';var d=TW._mix(url||_h||TW.cta||'#');send(9999);setTimeout(function(){location.href=d;},120);};TW.link=function(url){return TW._mix(url||TW.cta||'#');};TW.answer=function(step,perg,resp){var b={funnel:TW.funnel,variant:TW.variant,sid:sid(),step:step,pergunta:perg,resposta:resp,utms:TW.utms,dev:TW.dev};try{fetch('/api/answer.php',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});}catch(x){}};TW.checkoutClick=function(href){send(9999);};var CK=/(hotmart|payt|kiwify|cakto|greenn|wiapy|hubla|eduzz|monetizze|ticto|pepper|kirvano|perfectpay)\./i;function ehCheckout(a){if(!a||!a.getAttribute)return false;var h=a.getAttribute('href')||'';if(!h||h.charAt(0)==='#'||a.hasAttribute('payt_action'))return false;return a.hasAttribute('data-tw-cta')||a.hasAttribute('data-tw-plan')||CK.test(h);}function tagLink(a){if(ehCheckout(a)){var n=TW._mix(a.getAttribute('href'));if(n&&n!==a.getAttribute('href'))a.setAttribute('href',n);}}function tagLinks(){try{document.querySelectorAll('a[href]').forEach(tagLink);}catch(e){}}function noGesto(ev){try{var a=ev.target&&ev.target.closest&&ev.target.closest('a[href]');tagLink(a);}catch(e){}}['click','pointerdown','touchstart','auxclick','contextmenu'].forEach(function(t){document.addEventListener(t,noGesto,{capture:true,passive:true});});document.addEventListener('click',function(e){try{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||ehCheckout(a)||a.hasAttribute('payt_action'))return;var h=a.getAttribute('href')||'',i=h.indexOf('#');if(i<0)return;var id=h.slice(i+1);if(!id)return;var u=new URL(a.href,location.href);if(u.host!==location.host)return;var b=document.querySelector('base'),bp=b?new URL(b.href,location.href).pathname:'';if(u.pathname!==location.pathname&&u.pathname!==bp)return;var alvo=document.getElementById(id);if(!alvo)return;e.preventDefault();alvo.scrollIntoView({behavior:'smooth',block:'start'});try{history.replaceState(null,'',location.pathname+location.search+'#'+id);}catch(x){}}catch(x){}});if(window.addEventListener)window.addEventListener('load',function(){tagLinks();setTimeout(tagLinks,1500);});if(document.readyState!=='loading'){tagLinks();track(1);}else{document.addEventListener('DOMContentLoaded',function(){tagLinks();track(1);});}})();
 </script>
@@ -579,7 +592,7 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
       return '<div class="pago"><span class="grande">🎉</span><h1>Pagamento aprovado!</h1><p class="sub">O vídeo d' + o() + ' ' + nomeTxt() + ' está liberado. Mandamos o link para ' + esc(C.email) + ' também.</p>' +
         (C.qtd > 1 ? '<p class="sub">Os vídeos ' + nomesDaCompra() + ' estão no mesmo link: é só tocar no nome no alto do vídeo.</p>' : '') +
         noelVid('s9-tchau', true) + '</div>';
-    }, ligar: function () { esquecerPix(); som('festa'); }, botao: function () { return '▶ Assistir ao vídeo agora'; }, acao: function () { location.href = '/?r=' + token; }, verde: true },
+    }, ligar: function () { esquecerPix(); som('festa'); compraPixel(); }, botao: function () { return '▶ Assistir ao vídeo agora'; }, acao: function () { location.href = '/?r=' + token; }, verde: true },
   ];
   var TOTAL = 8;
   // Nº da etapa no MuskPage (eventos.etapa). 1 = visita (automático). Crianças a mais: +100 / +200. Os nomes ficam no
@@ -616,10 +629,19 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
      ("begin_checkoutt") nunca disparava, e sem IC a Stape não grava a ficha do visitante: a compra não ia para a Meta.
      Agora o quiz empurra "quiz_checkout" (acionador do GTM web ligado às tags de IC da Meta, GA4/servidor e TikTok)
      uma vez por sessão: ao entrar na escolha do plano (depois de "Quero o vídeo") ou, se faltou, ao gerar o Pix. */
+  /* Purchase no Pixel da Meta: uma vez por pedido (a tela de pago pode abrir de novo ao recarregar) */
+  function compraPixel() {
+    try {
+      var tk = (C.pedido && C.pedido.token) || token, k = 'recado_compra_' + tk;
+      if (!tk || localStorage.getItem(k)) return; localStorage.setItem(k, '1');
+      if (window.fbq) fbq('track', 'Purchase', { value: ((C.pedido && C.pedido.total) || 0) / 100, currency: 'BRL', content_name: 'Recado do Papai Noel' }, { eventID: 'compra-' + tk });
+    } catch (e) {}
+  }
   function ic() {
     try { if (sessionStorage.getItem('recado_ic')) return; sessionStorage.setItem('recado_ic', '1'); } catch (e) { if (ic.foi) return; }
     ic.foi = true;
     (window.dataLayer = window.dataLayer || []).push({ event: 'quiz_checkout', mp_oferta: 'recado-papai-noel' });
+    try { var tot = itensDoPedido().total; if (window.fbq) fbq('track', 'InitiateCheckout', tot ? { value: tot / 100, currency: 'BRL', content_name: 'Recado do Papai Noel' } : { content_name: 'Recado do Papai Noel' }); } catch (e) {}
   }
   function render() {
     var t = TELAS[passo];
