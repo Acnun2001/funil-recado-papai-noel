@@ -29,7 +29,9 @@ export const OFERTAS = {
   '7F229N': { chave: 'upgrade', env: 'DISRUPTY_OFFER_UPGRADE', plano: 'completo', titulo: 'Vídeo completo do Papai Noel', preco: 790, preco_original: 4990, adicionais: precosAdicionais(PRECO_KIDS_COMPLETO) },
 };
 
-export const PRODUTO = 'Recado do Papai Noel';export const PIX_EXPIRA_MIN = 30;
+export const PRODUTO = 'Recado do Papai Noel';
+// Produto cadastrado na Disrupty: toda venda Pix vai vinculada a ele, com este nome no item principal.
+export const PRODUTO_DISRUPTY = { id: 11211, nome: 'Recadinho do Papai Noel' };export const PIX_EXPIRA_MIN = 30;
 // Taxa que a Disrupty acrescenta ao Pix (centavos). Só para MOSTRAR no resumo do quiz: a Disrupty soma sozinha
 // (customerFeeAmount); por isso ela NÃO entra no "amount" enviado, senão o cliente pagaria a taxa duas vezes.
 export const TAXA_PIX = 98;

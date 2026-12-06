@@ -1,7 +1,7 @@
 // POST /api/pedido — cria a venda Pix na Disrupty e devolve o Pix para o quiz mostrar.
 // O preço é sempre o do servidor (config.mjs); o que o navegador manda serve só para escolher a oferta e os adicionais.
 import QRCode from 'qrcode';
-import { oferta, offerIdDisrupty, adicional, PIX_EXPIRA_MIN, TAXA_PIX } from '../lib/config.mjs';
+import { oferta, offerIdDisrupty, adicional, PIX_EXPIRA_MIN, TAXA_PIX, PRODUTO_DISRUPTY } from '../lib/config.mjs';
 import { criarVendaPix } from '../lib/disrupty.mjs';
 import { json, lerCorpo, novoCodigo, codigoValido, lerRecado, salvarRecado, lerPedido, salvarPedido, pedidos, cpfValido, conferirPedido } from '../lib/util.mjs';
 
@@ -35,7 +35,8 @@ export default async (req) => {
   const temKid2 = ids.includes(41), temKid3 = ids.includes(54);
   const usados = ids.filter((id) => id !== 54 || temKid2);   // 3ª criança sem a 2ª não faz sentido
   const qtd = 1 + (temKid2 ? 1 : 0) + (temKid2 && temKid3 ? 1 : 0);
-  const items = [{ title: of.titulo, unitPrice: reais(of.preco), quantity: 1 }];
+  // item principal com o nome e o id do produto na Disrupty (o plano escolhido vai no metadata)
+  const items = [{ title: PRODUTO_DISRUPTY.nome, unitPrice: reais(of.preco), quantity: 1, productId: PRODUTO_DISRUPTY.id }];
   usados.forEach((id) => items.push({ title: adicional(id).titulo, unitPrice: reais(of.adicionais[id][0]), quantity: 1 }));
   const totalCentavos = of.preco + usados.reduce((s, id) => s + of.adicionais[id][0], 0);
   const adicionais = usados.map((id) => adicional(id).tipo).filter((t) => !/^crianca/.test(t));
@@ -60,7 +61,8 @@ export default async (req) => {
     customer: { name: nome, email, document: cpf, phone: tel },
     items,
     externalId: token,
-    metadata: { recado: rec.r, oferta: b.oferta },
+    metadata: { recado: rec.r, oferta: b.oferta, plano: of.titulo },
+    productId: PRODUTO_DISRUPTY.id,
   };
   const offerId = offerIdDisrupty(of);
   if (offerId) corpo.offerId = offerId;
