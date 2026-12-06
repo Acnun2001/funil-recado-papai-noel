@@ -1,0 +1,315 @@
+{
+  "versao": 1,
+  "voz": "/media/recado/voz/",
+  "cenas": "/media/recado/cenas/",
+  "planos": {
+    "VQSADT": "basico",
+    "YU8MQZ": "completo",
+    "ABEZAR": "familia",
+    "GYMAKT": "completo",
+    "9TWKVW": "basico",
+    "7F229N": "completo",
+    "EV7AMP": "basico",
+    "7FMTUB": "completo",
+    "NPNDW3": "completo"
+  },
+  "extras": {
+    "SKCUZ9": "crianca2",
+    "S9FA32": "crianca3",
+    "NSGA3B": "colorir",
+    "WAJJ76": "carta",
+    "UV89JA": "whatsapp",
+    "R6N4WD": "historia"
+  },
+  "conquistas": [
+    {
+      "id": "casa",
+      "rotulo": "Ajudou em casa",
+      "fala": "ajudou muito em casa"
+    },
+    {
+      "id": "escola",
+      "rotulo": "Foi bem na escola",
+      "fala": "se esforçou muito na escola"
+    },
+    {
+      "id": "ler",
+      "rotulo": "Aprendeu a ler",
+      "fala": "aprendeu a ler"
+    },
+    {
+      "id": "escrever",
+      "rotulo": "Aprendeu a escrever o nome",
+      "fala": "aprendeu a escrever o seu nome"
+    },
+    {
+      "id": "irmaos",
+      "rotulo": "Cuidou dos irmãos",
+      "fala": "cuidou com muito carinho dos seus irmãos"
+    },
+    {
+      "id": "dividir",
+      "rotulo": "Dividiu os brinquedos",
+      "fala": "dividiu os seus brinquedos com os amiguinhos"
+    },
+    {
+      "id": "obedecer",
+      "rotulo": "Obedeceu à família",
+      "fala": "obedeceu direitinho à sua família"
+    },
+    {
+      "id": "comer",
+      "rotulo": "Comeu direitinho",
+      "fala": "comeu direitinho toda a comida"
+    },
+    {
+      "id": "arrumar",
+      "rotulo": "Arrumou os brinquedos",
+      "fala": "arrumou os seus brinquedos"
+    },
+    {
+      "id": "dormir",
+      "rotulo": "Dormiu na hora certa",
+      "fala": "dormiu na hora certinha"
+    },
+    {
+      "id": "gentil",
+      "rotulo": "Foi gentil com todos",
+      "fala": "foi gentil com todo mundo"
+    },
+    {
+      "id": "chupeta",
+      "rotulo": "Largou a chupeta",
+      "fala": "deu tchau para a chupeta"
+    },
+    {
+      "id": "fralda",
+      "rotulo": "Largou a fralda",
+      "fala": "deu tchau para a fralda"
+    },
+    {
+      "id": "amigos",
+      "rotulo": "Fez novos amigos",
+      "fala": "fez muitos amigos novos"
+    },
+    {
+      "id": "bicicleta",
+      "rotulo": "Aprendeu a andar de bicicleta",
+      "fala": "aprendeu a andar de bicicleta"
+    },
+    {
+      "id": "nadar",
+      "rotulo": "Aprendeu a nadar",
+      "fala": "aprendeu a nadar"
+    },
+    {
+      "id": "coragem",
+      "rotulo": "Teve coragem no médico",
+      "fala": "teve muita coragem no médico"
+    },
+    {
+      "id": "bichinho",
+      "rotulo": "Cuidou do bichinho",
+      "fala": "cuidou muito bem do seu bichinho de estimação"
+    },
+    {
+      "id": "dentes",
+      "rotulo": "Escovou os dentes",
+      "fala": "escovou os dentes todos os dias"
+    },
+    {
+      "id": "vovos",
+      "rotulo": "Deu carinho aos avós",
+      "fala": "deu muito carinho para os vovôs"
+    }
+  ],
+  "remetentes": [
+    {
+      "id": "mamae",
+      "rotulo": "Mamãe",
+      "fala": "Sabe quem me escreveu contando tudo isso? A sua mamãe! E ela me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "papai",
+      "rotulo": "Papai",
+      "fala": "Sabe quem me escreveu contando tudo isso? O seu papai! E ele me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "mamae_papai",
+      "rotulo": "Mamãe e papai",
+      "fala": "Sabe quem me escreveu contando tudo isso? A mamãe e o papai! E eles me pediram pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "vovo_f",
+      "rotulo": "Vovó",
+      "fala": "Sabe quem me escreveu contando tudo isso? A sua vovó! E ela me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "familia",
+      "rotulo": "A família toda",
+      "fala": "Sabe quem me escreveu contando tudo isso? A sua família toda! E eles me pediram pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "avos",
+      "rotulo": "Vovó e vovô",
+      "fala": "Sabe quem me escreveu contando tudo isso? A vovó e o vovô! E eles me pediram pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "titia",
+      "rotulo": "Titia",
+      "fala": "Sabe quem me escreveu contando tudo isso? A sua titia! E ela me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "dinda",
+      "rotulo": "Dinda",
+      "fala": "Sabe quem me escreveu contando tudo isso? A sua dinda! E ela me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "madrinha",
+      "rotulo": "Madrinha",
+      "fala": "Sabe quem me escreveu contando tudo isso? A sua madrinha! E ela me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "vovo_m",
+      "rotulo": "Vovô",
+      "fala": "Sabe quem me escreveu contando tudo isso? O seu vovô! E ele me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "titio",
+      "rotulo": "Titio",
+      "fala": "Sabe quem me escreveu contando tudo isso? O seu titio! E ele me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "padrinho",
+      "rotulo": "Padrinho",
+      "fala": "Sabe quem me escreveu contando tudo isso? O seu padrinho! E ele me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "dindo",
+      "rotulo": "Dindo",
+      "fala": "Sabe quem me escreveu contando tudo isso? O seu dindo! E ele me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "bisavo_f",
+      "rotulo": "Bisavó",
+      "fala": "Sabe quem me escreveu contando tudo isso? A sua bisavó! E ela me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "irma",
+      "rotulo": "Irmã",
+      "fala": "Sabe quem me escreveu contando tudo isso? A sua irmã! E ela me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "irmao",
+      "rotulo": "Irmão",
+      "fala": "Sabe quem me escreveu contando tudo isso? O seu irmão! E ele me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "prima",
+      "rotulo": "Prima",
+      "fala": "Sabe quem me escreveu contando tudo isso? A sua prima! E ela me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "primo",
+      "rotulo": "Primo",
+      "fala": "Sabe quem me escreveu contando tudo isso? O seu primo! E ele me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "bisavo_m",
+      "rotulo": "Bisavô",
+      "fala": "Sabe quem me escreveu contando tudo isso? O seu bisavô! E ele me pediu pra te mandar um abraço bem apertado!"
+    },
+    {
+      "id": "outra",
+      "rotulo": "Outra pessoa",
+      "fala": "Sabe quem me escreveu contando tudo isso? Alguém que te ama muito! E me pediu pra te mandar um abraço bem apertado!"
+    }
+  ],
+  "combinados": [
+    {
+      "id": "especial",
+      "rotulo": "Continuar sendo especial",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai continuar sendo essa criança tão especial. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "chupeta",
+      "rotulo": "Tchau para a chupeta",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai dar tchau para a chupeta. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "caminha",
+      "rotulo": "Dormir na própria caminha",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai dormir na sua própria caminha. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "comidinha",
+      "rotulo": "Comer a comidinha toda",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai comer toda a comidinha. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "banho",
+      "rotulo": "Banho sem reclamar",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai tomar banho sem reclamar. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "dentes",
+      "rotulo": "Escovar os dentes",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai escovar os dentes todos os dias. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "brinquedos",
+      "rotulo": "Guardar os brinquedos",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai guardar os brinquedos depois de brincar. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "obedecer",
+      "rotulo": "Obedecer direitinho",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai obedecer direitinho em casa. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "escola",
+      "rotulo": "Capricho na escola",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai se esforçar bastante na escola. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "irmaos",
+      "rotulo": "Cuidar dos irmãos",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai cuidar com carinho dos seus irmãos. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "fralda",
+      "rotulo": "Tchau para a fralda",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai dar tchau para a fralda. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "celular",
+      "rotulo": "Menos celular, mais brincadeira",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai brincar mais e usar menos o celular. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "verduras",
+      "rotulo": "Provar frutas e verduras",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai experimentar frutas e verduras. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "dormir_cedo",
+      "rotulo": "Dormir cedinho",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai dormir cedinho. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "ajudar",
+      "rotulo": "Ajudar em casa",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai ajudar mais em casa. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "manha",
+      "rotulo": "Menos manha",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai fazer menos manha. Combinado? Eu sei que você consegue!"
+    },
+    {
+      "id": "gentil",
+      "rotulo": "Gentil com os amiguinhos",
+      "fala": "E agora, um combinado entre nós dois: no ano que vem, você vai ser gentil com os amiguinhos. Combinado? Eu sei que você consegue!"
+    }
+  ]
+}

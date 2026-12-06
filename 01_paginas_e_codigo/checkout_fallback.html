@@ -1,0 +1,567 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Recado do Papai Noel - Pagamento Seguro</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#9d1310">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<style>/* MuskPay — visual do checkout Segurus do dono (15/11/2026, pedido "100% igual").
+   Regras .checkout-* copiadas do CSS de lá; aqui em cima o reset que o Tailwind fazia e,
+   no fim, o que só o MuskPay tem (Pix na página, erros de campo, caixa de seleção). */
+*,:before,:after{box-sizing:border-box;border:0 solid hsl(var(--border,227 23% 92%))}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;line-height:1.5}
+/* Celular: sem zoom ao tocar no campo (iOS dá zoom em campo com letra < 16 px), sem zoom de duplo toque
+   e a página nunca anda para o lado. */
+html,body{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}
+input,select,textarea{font-size:16px}
+body{margin:0;font-family:DM Sans,system-ui,sans-serif}
+h1,h2,h3,p,ol,ul{margin:0;padding:0;font-size:inherit;font-weight:inherit}
+ol,ul{list-style:none}
+img{display:block;max-width:100%;height:auto}
+button,input,select{font:inherit;color:inherit;margin:0}
+button{cursor:pointer;background:none}
+a{color:inherit}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.w-full{width:100%}.overflow-hidden{overflow:hidden}.cursor-pointer{cursor:pointer}
+.checkout-main,.checkout-summary{color:hsl(var(--checkout-ink))}
+.checkout-field{position:relative}
+.checkout-field>input,.checkout-form input:not([type=checkbox]){width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+.checkout-field.erro>input{border-color:hsl(0 72% 51%)!important;box-shadow:0 0 0 4px hsl(0 72% 51% / .1)}
+.checkout-field .msg{font-size:12px;color:hsl(0 72% 45%);margin:5px 0 0 2px}
+.checkout-field .msg:empty{display:none}
+.checkout-payment-tab{font-weight:500;cursor:pointer}
+.checkout-payment-tab>span{min-width:0}
+.checkout-pay-button{display:flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer}
+.checkout-pay-button[disabled]{opacity:.75;cursor:wait}
+.checkout-bump-cta .caixa{width:20px;height:20px;flex-shrink:0;border-radius:5px;border:1.5px solid hsl(var(--checkout-muted));background:hsl(var(--checkout-surface));display:grid;place-items:center;color:transparent;transition:background .15s,border-color .15s}
+.checkout-bump.is-selected .checkout-bump-cta .caixa{background:hsl(var(--checkout-bump-selected-color));border-color:hsl(var(--checkout-bump-selected-color));color:#fff}
+.checkout-bump-cta input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.checkout-bump-cta:has(input:focus-visible){outline:2px solid hsl(var(--checkout-brand));outline-offset:2px}
+.checkout-bump{position:relative}
+.checkout-verified{color:hsl(var(--checkout-brand))}
+.checkout-summary-head h2{color:hsl(var(--checkout-ink))}
+.checkout-alerta{margin:0 22px;padding:10px 12px;border-radius:12px;background:hsl(0 86% 97%);color:hsl(0 72% 42%);font-size:13.5px}
+.checkout-alerta[hidden]{display:none}
+.checkout-prova{margin-top:24px}.checkout-prova img{width:100%;border-radius:14px}
+.font-decorative{font-family:"Instrument Serif",serif;font-style:italic;font-size:16px;color:hsl(var(--checkout-ink))}
+/* Tela do Pix gerado — medidas da tela do checkout Segurus (Tailwind de lá: gray-100, rounded-xl, p-4, max-w-lg) */
+body.com-pix{background:#f3f4f6}
+body.com-pix .public-checkout{display:none}
+.tela-pix[hidden]{display:none}
+.tela-pix{min-height:100vh;background:#f3f4f6;font-family:DM Sans,system-ui,sans-serif;color:#111827;overflow-x:clip}
+body.com-pix{overflow-x:hidden}
+/* grid: sem minmax(0,1fr) o item não encolhe abaixo do conteúdo — o código Pix (sem espaços) e o nome
+   longo do bump (nowrap) esticavam a tela para o lado no celular */
+.tp-corpo,.tp-passos,.tp-p1{grid-template-columns:minmax(0,1fr)}
+.tp-card,.tp-codigo{min-width:0}
+.tp-topo{background:#22c55e;padding:16px}
+.tp-in{max-width:512px;margin:0 auto;display:flex;align-items:flex-start;gap:12px}
+.tp-alerta{width:32px;height:32px;border-radius:50%;background:#facc15;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:#854d0e}
+.tp-alerta svg{width:20px;height:20px}
+.tp-topo h1{font-size:18px;line-height:28px;font-weight:700;color:#fff}
+.tp-topo p{font-size:14px;line-height:20px;color:rgb(255 255 255 / .9)}
+.tp-expira{background:#fbbf24;padding:10px 16px;text-align:center}
+.tp-expira p{font-size:14px;line-height:20px;font-weight:500;color:#1f2937}
+.tp-expira b{font-weight:700;font-variant-numeric:tabular-nums}
+.tp-corpo{max-width:512px;margin:0 auto;padding:24px 16px;display:grid;gap:20px}
+.tp-card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 2px 0 rgb(0 0 0 / .05)}
+.tp-status.ok{border:1px solid #bbf7d0}
+.tp-st{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px}
+.tp-st b{font-weight:600;color:#1f2937}
+.tp-status.ok .tp-st b{color:#16a34a}
+.tp-gira{width:20px;height:20px;border-radius:50%;border:2px solid #9ca3af;display:flex;align-items:center;justify-content:center;color:#9ca3af}
+.tp-gira svg{width:12px;height:12px;animation:tp-giro 1s linear infinite}
+.tp-status.ok .tp-gira{border:0;background:#22c55e;color:#fff}
+.tp-status.ok .tp-gira svg{animation:none}
+.tp-status>p{font-size:12px;line-height:16px;text-align:center;color:#6b7280}
+@keyframes tp-giro{to{transform:rotate(360deg)}}
+.tp-passos{display:grid;gap:16px}
+.tp-passos h2{font-size:16px;line-height:24px;font-weight:700;color:#111827}
+.tp-p1{display:grid;gap:12px}
+.tp-passo{display:flex;align-items:flex-start;gap:8px}
+.tp-passo.c{align-items:center}
+.tp-passo>span{width:24px;height:24px;border-radius:50%;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.tp-passo p{font-size:14px;line-height:20px;color:#374151}
+.tp-passo p.m{font-weight:500;color:#1f2937}
+.tp-passo b{font-weight:600}
+.tp-codigo{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;position:relative}
+.tp-codigo p{font:12px/16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#4b5563;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tp-codigo textarea{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.tp-copiar{width:100%;height:44px;border:0;border-radius:8px;background:#22c55e;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .3s}
+.tp-copiar svg{width:16px;height:16px}
+.tp-copiar.ok{background:#16a34a}
+.tp-qr{display:flex;justify-content:center;padding:8px 0}
+.tp-qr img{width:160px;height:160px;image-rendering:pixelated}
+@media (min-width:640px){.tp-qr img{width:192px;height:192px}}
+.tp-rodape{text-align:center;font-size:12px;color:#6b7280;padding:0 16px 32px}
+@media (prefers-reduced-motion:reduce){.tp-gira svg{animation:none}}
+
+/* ── design do checkout de referência ── */
+.public-checkout{color-scheme:light;--checkout-fixed-ink: 224.2105263158 42.2222222222% 8.8235294118%;--checkout-fixed-muted: 223.4482758621 12.2847457627% 53.9215686275%;--checkout-bg: 225 20% 96%;--checkout-surface: 0 0% 100%;--checkout-ink-secondary: 223 19% 29%;--checkout-input-bg: 240 33% 99%;--checkout-placeholder: 223 13% 68%;--checkout-line-strong: 226 21% 88%;--checkout-bar-middle: 220 100% 52%;--checkout-ink: 224 42% 9%;--checkout-muted: 224 12% 54%;--checkout-line: 227 23% 92%;--checkout-brand: 220 100% 52%;--checkout-brand-soft: 218 100% 97%;--checkout-bar-start: 223 94% 37%;--checkout-timer-end-color: 193 100% 50%;--checkout-timer-text-color: 0 0% 100%;--checkout-bump-background: 0 0% 100%;--checkout-bump-header-background: 45 89% 93%;--checkout-bump-header-color: 46 100% 27%;--checkout-bump-border-color: 46 69% 65%;--checkout-bump-selected-color: 149 80% 27%;--checkout-bump-selected-background: 146 57% 95%;--checkout-success: 149 80% 38%;--checkout-success-end: 152 71% 46%;--checkout-shadow: 0 1px 2px hsl(224 42% 9% / .04), 0 8px 24px -12px hsl(224 42% 9% / .1);--checkout-button-shadow: 0 12px 24px -16px hsl(149 80% 38% / .55);--checkout-pay-shine: linear-gradient(100deg, transparent 30%, hsl(0 0% 100% / .35) 50%, transparent 70%);--background: var(--checkout-surface);--foreground: var(--checkout-ink);--border: var(--checkout-line);--card-foreground: var(--checkout-fixed-ink);--muted-foreground: var(--checkout-fixed-muted);--primary: var(--checkout-brand);--ring: var(--checkout-brand);--primary-foreground: 0 0% 100%;min-height:100vh;background:hsl(var(--checkout-bg));color:hsl(var(--checkout-ink));font-family:DM Sans,sans-serif;letter-spacing:0}
+.public-checkout.checkout-dark{--checkout-ink-secondary: 220 20% 82%;--checkout-input-bg: 224 20% 14%;--checkout-placeholder: 220 15% 67%;--checkout-bg: 224 24% 10%;--checkout-surface: 224 20% 14%;--checkout-ink: 220 25% 96%;--checkout-muted: 220 15% 67%;--checkout-line: 224 17% 24%;--checkout-brand-soft: 220 35% 20%;--checkout-bump-background: 224 20% 14%;--checkout-bump-header-background: 44 45% 18%;--checkout-bump-header-color: 44 85% 75%;--checkout-bump-selected-background: 149 35% 17%;--checkout-bump-selected-color: 149 65% 60%}
+.checkout-topbar{background:linear-gradient(120deg,hsl(var(--checkout-bar-start)),hsl(var(--checkout-bar-middle)) 45%,hsl(var(--checkout-timer-end-color)));color:hsl(var(--checkout-timer-text-color));display:flex;align-items:center;justify-content:center;gap:12px;padding:11px 16px;font-size:14px;font-weight:600;box-shadow:0 6px 20px -10px hsl(var(--checkout-brand) / .6)}
+.checkout-topbar.is-sticky{position:sticky;top:0;z-index:40}
+.checkout-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+.checkout-timer{background:hsl(var(--checkout-timer-text-color) / .18);border:1px solid hsl(var(--checkout-timer-text-color) / .28);padding:4px 12px;border-radius:999px;font-weight:700;font-variant-numeric:tabular-nums}
+.checkout-wrap{max-width:1080px;margin:auto;padding:28px 20px 0}
+.checkout-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start;margin-top:24px}
+.checkout-main,.checkout-summary{background:hsl(var(--checkout-surface));border:1px solid hsl(var(--checkout-line));border-radius:18px;box-shadow:var(--checkout-shadow);min-width:0}
+.checkout-main-content{padding:28px}
+.checkout-product{display:flex;gap:16px;align-items:center;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid hsl(var(--checkout-line))}
+.checkout-product>img{width:72px;height:72px;border-radius:14px;-o-object-fit:cover;object-fit:cover}
+.checkout-product h1{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:700;letter-spacing:0;color:hsl(var(--checkout-ink));line-height:1.5}
+.checkout-product h1>span{font-size:inherit}
+.checkout-product .checkout-verified{width:18px;height:18px;flex:none}
+/* Banner: a caixa segue a proporção da PRÓPRIA imagem (16/11/2026, pedido do dono). Antes era 2:1 fixo
+   com object-fit:cover e um banner 16:9 perdia o topo e o pé. */
+.checkout-banner{border-radius:18px;box-shadow:var(--checkout-shadow);background:hsl(var(--checkout-surface));overflow:hidden;line-height:0}
+.checkout-banner>img{display:block;width:100%;height:auto}
+.checkout-product-price{display:flex;align-items:center;gap:8px;margin-top:8px}
+.checkout-product-price s{font-size:13.5px;color:hsl(var(--checkout-muted))}
+.checkout-product-price strong{font-size:15.5px;font-weight:800;color:hsl(var(--checkout-ink))}
+.checkout-product>img,.checkout-bump-body>img,.checkout-summary-product>img{border:1px solid hsl(var(--checkout-line));flex-shrink:0}
+.checkout-product p{font-size:13.5px;color:hsl(var(--checkout-muted))}
+.checkout-product span{font-size:15px}
+.checkout-form>div+div{margin-top:30px}
+.checkout-form h2,.checkout-payment-heading h2{font-size:12px;font-weight:700;text-transform:uppercase;color:hsl(var(--checkout-ink));letter-spacing:.09em}
+.checkout-step-number{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:hsl(var(--checkout-ink));color:hsl(var(--checkout-surface));font-size:12px;font-weight:700}
+.checkout-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkout-field-name,.checkout-field-email{grid-column:1/-1}
+.checkout-field>label{display:block;font-size:12.5px;font-weight:600;margin:0 0 6px 2px;color:hsl(var(--checkout-ink-secondary))}
+.checkout-field>svg{display:none}
+.checkout-field>input,.checkout-form input:not([type=checkbox]),.checkout-form select{height:50px;border:1.5px solid hsl(var(--checkout-line));border-radius:13px;background:hsl(var(--checkout-input-bg));color:hsl(var(--checkout-ink))!important;font-size:16px;font-weight:500;padding:0 16px}
+.checkout-field>input{padding-left:16px}
+.checkout-field-phone>div{display:none}
+.checkout-form input::-moz-placeholder{color:hsl(var(--checkout-placeholder));font-weight:400}
+.checkout-form input::placeholder{color:hsl(var(--checkout-placeholder));font-weight:400}
+.checkout-field-cpf{order:2}
+.checkout-field-phone{order:3}
+.checkout-card-panel{margin-top:14px;padding:20px;border:1px solid hsl(var(--checkout-line));border-radius:14px;background:hsl(var(--checkout-bg));display:grid;gap:12px}
+.checkout-card-panel>div>svg{display:none}
+.checkout-card-panel label{display:block;margin:0 0 6px 2px;color:hsl(var(--checkout-ink-secondary))}
+.checkout-card-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkout-card-panel>label{margin-bottom:-6px}
+.checkout-form input:focus{border-color:hsl(var(--checkout-brand));box-shadow:0 0 0 4px hsl(var(--checkout-brand) / .12)}
+.checkout-payment-heading{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.checkout-payment-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.checkout-payment-tab{display:flex;gap:12px;justify-content:flex-start;text-align:left;height:auto;min-height:70px;padding:14px 16px;border:1.5px solid hsl(var(--checkout-line));border-radius:14px;background:hsl(var(--checkout-input-bg));color:hsl(var(--checkout-ink));white-space:normal;min-width:0}
+.checkout-payment-tab>svg{padding:8px;border-radius:10px;background:hsl(var(--checkout-line));width:36px!important;height:36px!important}
+.checkout-payment-tab b{display:block;font-size:14px}
+.checkout-payment-tab small{display:block;font-size:12px;font-weight:400;color:hsl(var(--checkout-muted))}
+.checkout-payment-tab i{width:18px;height:18px;border:1.5px solid hsl(var(--checkout-line));border-radius:50%;margin-left:auto;flex-shrink:0}
+.checkout-payment-tab[aria-pressed=true]{border-color:hsl(var(--checkout-brand));background:hsl(var(--checkout-brand-soft));box-shadow:0 0 0 4px hsl(var(--checkout-brand) / .08)}
+.checkout-payment-tab[aria-pressed=false],.checkout-payment-tab[aria-pressed=false]:hover{border-color:hsl(var(--checkout-line));background:hsl(var(--checkout-input-bg));color:hsl(var(--checkout-ink))}
+.checkout-payment-tab[aria-pressed=true]:hover{background:hsl(var(--checkout-brand-soft));color:hsl(var(--checkout-ink))}
+.checkout-payment-tab[aria-pressed=true]>svg{background:hsl(var(--checkout-brand));color:hsl(var(--primary-foreground))}
+.checkout-payment-tab[aria-pressed=true] i{border:5px solid hsl(var(--checkout-brand))}
+.checkout-pix-steps{margin-top:14px;padding:20px;border:1px solid hsl(var(--checkout-line));border-radius:14px;background:hsl(var(--checkout-bg));display:grid;gap:16px}
+.checkout-pix-steps li{display:flex;gap:14px}
+.checkout-pix-steps li>span{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:hsl(var(--checkout-surface));border:1px solid hsl(var(--checkout-brand) / .2);color:hsl(var(--checkout-brand));display:grid;place-items:center;font-size:13px;font-weight:700}
+.checkout-pix-steps b{font-size:14px}
+.checkout-pix-steps p{font-size:13px;color:hsl(var(--checkout-muted));line-height:1.5}
+.checkout-bumps{margin-top:28px}
+.checkout-bumps>h2{font-size:15px;text-transform:none;font-weight:600}
+.checkout-bump{margin-top:12px;border-radius:16px;overflow:hidden;border:1.5px dashed hsl(var(--checkout-bump-border-color));background:hsl(var(--checkout-bump-background))}
+.checkout-bump.is-selected{border-style:solid;border-color:hsl(var(--checkout-bump-selected-color));box-shadow:0 0 0 4px hsl(var(--checkout-bump-selected-color) / .1)}
+.checkout-bump-head{padding:11px 14px;text-align:center;font-size:13.5px;font-weight:700;background:hsl(var(--checkout-bump-header-background));color:hsl(var(--checkout-bump-header-color));border-bottom:1.5px dashed hsl(var(--checkout-bump-border-color));overflow-wrap:anywhere}
+.checkout-bump-body{display:flex;gap:14px;align-items:flex-start;padding:14px 14px 0}
+.checkout-bump-body>img{width:72px;height:72px;-o-object-fit:cover;object-fit:cover;border-radius:12px;flex-shrink:0}
+.checkout-bump-body>div{min-width:0}
+.checkout-bump-body h3{font-size:14.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.checkout-bump-body h3,.checkout-bump-cta>span{color:hsl(var(--checkout-fixed-ink))}
+.public-checkout .checkout-bump-body p{color:hsl(var(--checkout-fixed-muted))}
+.checkout-bump-body p{font-size:12.5px;color:hsl(var(--checkout-muted));margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.checkout-bump-price{padding:10px 14px 0;display:flex;align-items:baseline;gap:8px}
+.checkout-bump-price s{font-size:13px;color:hsl(var(--checkout-muted))}
+.checkout-bump-price strong{font-size:18px;font-weight:800;color:hsl(var(--checkout-bump-selected-color))}
+.checkout-bump-cta{margin:10px 12px 12px;padding:12px 14px;border-radius:11px;background:hsl(var(--checkout-bump-header-background));display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:700;min-height:48px}
+.checkout-bump-cta>button{width:20px;height:20px;flex-shrink:0;background:hsl(var(--checkout-surface));border-color:hsl(var(--checkout-muted))}
+.checkout-bump-cta>button[data-state=checked]{background:hsl(var(--checkout-bump-selected-color));border-color:hsl(var(--checkout-bump-selected-color));color:hsl(var(--primary-foreground))}
+.checkout-bump.is-selected .checkout-bump-head,.checkout-bump.is-selected .checkout-bump-cta{background:hsl(var(--checkout-bump-selected-background))}
+.checkout-bump.is-selected .checkout-bump-head{color:hsl(var(--checkout-bump-selected-color))}
+.checkout-summary{position:sticky;top:72px}
+.checkout-summary-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid hsl(var(--checkout-line))}
+.checkout-summary-head h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+.checkout-summary-head>span{display:flex;gap:6px;align-items:center;font-size:12px;color:hsl(var(--checkout-success))}
+.checkout-summary-product{display:flex;gap:14px;padding:20px 22px}
+.checkout-summary-product>img{width:64px;height:64px;border-radius:12px;-o-object-fit:cover;object-fit:cover}
+.checkout-summary-product>div{min-width:0}
+.checkout-summary-product h3{font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.checkout-summary-product s{display:block;font-size:13px;color:hsl(var(--checkout-muted));margin-top:4px}
+.checkout-summary-product strong{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:22px;font-weight:800;line-height:1.1}
+.checkout-summary-product small{font-size:11px;padding:3px 8px;border-radius:999px;color:hsl(var(--checkout-success));background:hsl(var(--checkout-success) / .08)}
+.checkout-summary-lines{padding:4px 22px 0;display:grid;gap:10px;font-size:14px}
+.checkout-summary-lines>div{display:flex;justify-content:space-between;gap:12px}
+.checkout-summary-lines>div>span:first-child{min-width:0;overflow-wrap:anywhere}
+.checkout-summary-lines>div>span:last-child{white-space:nowrap}
+.checkout-discount{color:hsl(var(--checkout-success))}
+.checkout-total{display:flex;justify-content:space-between;gap:12px;margin:16px 22px 0;padding-top:16px;border-top:1px dashed hsl(var(--checkout-line))}
+.checkout-total>span{font-size:14px;padding-top:8px;font-weight:600}
+.checkout-total strong{font-size:30px;font-weight:800;line-height:1}
+.checkout-product>div>div>span:first-child{font-weight:800}
+.checkout-total small{display:block;font-size:12px;text-align:right;color:hsl(var(--checkout-muted));margin-top:4px}
+.checkout-pay-button{margin:20px 22px 22px;width:calc(100% - 44px);min-height:58px;height:auto;border-radius:15px;background:linear-gradient(120deg,hsl(var(--checkout-success)),hsl(var(--checkout-success-end)));color:hsl(var(--primary-foreground));padding:14px;font-size:16px;font-weight:700;box-shadow:var(--checkout-button-shadow);white-space:normal}
+.checkout-pay-button>span{min-width:0;overflow-wrap:anywhere}
+.public-checkout:not(.checkout-preview) .checkout-pay-button{position:relative;overflow:hidden;isolation:isolate}
+.public-checkout:not(.checkout-preview) .checkout-pay-button:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:var(--checkout-pay-shine);transform:translate(-100%);animation:checkout-pay-shine 3.2s ease-in-out infinite;pointer-events:none}
+.public-checkout:not(.checkout-preview) .checkout-pay-button>*{position:relative;z-index:1}
+.public-checkout .checkout-pay-button:disabled:after,.public-checkout .checkout-pay-button[aria-disabled=true]:after,.public-checkout .checkout-pay-button[aria-busy=true]:after{display:none}
+@keyframes checkout-pay-shine{0%,60%{transform:translate(-100%)}
+to{transform:translate(100%)}
+}
+@media (prefers-reduced-motion:reduce){.public-checkout:not(.checkout-preview) .checkout-pay-button:after{animation:none;display:none}
+}
+.checkout-footer{margin-top:56px;padding:40px 20px 28px;text-align:center;color:hsl(var(--checkout-muted));font-size:13px}
+.checkout-footer-badges{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:18px;color:hsl(var(--checkout-ink))}
+.checkout-footer-badges span{display:flex;align-items:center;gap:7px}
+.checkout-footer svg{color:hsl(var(--checkout-brand))}
+.checkout-footer p{line-height:1.8}
+.checkout-footer a{color:hsl(var(--checkout-ink));overflow-wrap:anywhere;text-decoration:underline}
+.checkout-footer img{width:120px;height:auto;margin:28px auto 8px;filter:brightness(0);opacity:.12}
+.checkout-footer small{font-size:12px}
+@media (max-width:900px){.checkout-grid{grid-template-columns:1fr}
+.checkout-summary{position:static}
+}
+@media (max-width:560px){.checkout-wrap{padding:16px 16px 0}
+.checkout-main-content{padding:20px}
+.checkout-fields,.checkout-card-pair,.checkout-payment-tabs{grid-template-columns:1fr}
+.checkout-topbar{font-size:13px}
+.checkout-total strong{font-size:26px}
+.checkout-banner{border-radius:14px}
+}
+.checkout-preview{min-height:0}
+.checkout-preview .checkout-wrap{padding:12px}
+.checkout-preview .checkout-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+.checkout-preview .checkout-summary{position:static}
+.checkout-preview .checkout-main-content{padding:16px}
+.checkout-preview .checkout-fields,.checkout-preview .checkout-payment-tabs{grid-template-columns:minmax(0,1fr)}
+.checkout-preview .checkout-product h1{font-size:16px}
+.checkout-preview .checkout-product{align-items:flex-start}
+.checkout-preview .checkout-product>img{width:54px;height:54px}
+.checkout-preview .checkout-total strong{font-size:26px}
+
+</style>
+</head>
+<body>
+<div class="public-checkout" id="pc" style="--checkout-bar-start:1.28 81.5% 33.92%;--checkout-bar-middle:0 40.16% 50.2%;--checkout-timer-end-color:0 87.63% 19.02%;--checkout-timer-text-color:0 0% 100%;--checkout-bg:0 0% 100%;--checkout-brand:220.08 100% 52.16%;--checkout-bump-background:0 0% 100%;--checkout-bump-header-background:47.27 89.19% 92.75%;--checkout-bump-header-color:46.09 100% 27.06%;--checkout-bump-border-color:46.56 69.06% 64.51%;--checkout-bump-selected-color:148.91 79.71% 27.06%;--checkout-bump-selected-background:146.25 57.14% 94.51%;">
+  <div class="checkout-topbar is-sticky"><span class="checkout-dot" aria-hidden="true"></span><span>Valor promocional de Natal encerra em:</span><span class="checkout-timer tabular-nums" id="cont">08:42</span></div>
+  <div class="checkout-wrap">
+    <div class="checkout-banner w-full overflow-hidden"><img src="https://mundocentral.online/media/recado/banner/checkout.jpg" alt="Banner" class="w-full" fetchpriority="high"></div>
+    <div class="checkout-grid">
+      <div class="checkout-main"><div class="checkout-main-content">
+        <div class="checkout-product">
+          <img src="https://mundocentral.online/media/recado/banner/checkout.jpg" alt="Recado do Papai Noel">          <div style="flex:1;min-width:0">
+            <h1><span>Recado do Papai Noel</span><svg class="checkout-verified" viewBox="0 0 24 24" aria-label="Verificado"><path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></h1>
+            <p>Vídeo do Papai Noel com o nome, a foto e a idade do seu filho. Para assistir no celular ou na TV.</p>            <div class="checkout-product-price tabular-nums"><s>R$ 49,90</s><strong>R$ 9,90</strong></div>
+          </div>
+        </div>
+
+        <form id="checkout-order-form" class="checkout-form" novalidate="" autocomplete="on">
+          <div class="checkout-data-section">
+            <div class="checkout-payment-heading"><span class="checkout-step-number">1</span><h2>Seus dados</h2></div>
+            <div class="checkout-fields">
+              <div class="checkout-field checkout-field-name"><label for="nome">Nome completo</label><input id="nome" name="nome" placeholder="Digite seu nome completo" autocomplete="name" required="" style=""><div class="msg"></div></div>
+              <div class="checkout-field checkout-field-email"><label for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" placeholder="Onde você receberá o acesso" autocomplete="email" required="" style=""><div class="msg"></div></div>
+              <div class="checkout-field checkout-field-phone"><label for="telefone">Celular / WhatsApp</label><input id="telefone" name="telefone" type="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" autocomplete="tel-national" required="" style=""><div class="msg"></div></div>
+                            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off" style=""></div>
+            </div>
+          </div>
+          <div class="checkout-payment-section">
+            <div class="checkout-payment-heading"><span class="checkout-step-number">2</span><h2>Forma de pagamento</h2></div>
+            <div class="checkout-payment-tabs">
+              <button type="button" class="checkout-payment-tab" aria-pressed="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.4 6.3c.7 0 1.4.3 1.9.8l2.3 2.3c.2.2.5.2.7 0l2.3-2.3c.5-.5 1.2-.8 1.9-.8h.3l-3-3a2.6 2.6 0 0 0-3.6 0l-3 3h.2Zm9.4 11.4c-.7 0-1.4-.3-1.9-.8l-2.3-2.3a.5.5 0 0 0-.7 0l-2.3 2.3c-.5.5-1.2.8-1.9.8h-.3l3 3a2.6 2.6 0 0 0 3.6 0l3-3h-.2Zm3.9-7.5-1.8-1.8h-1.1c-.5 0-1 .2-1.3.5l-2.3 2.3a1.4 1.4 0 0 1-2 0L9.9 8.9c-.3-.3-.8-.5-1.3-.5H7.3l-2 2a2.6 2.6 0 0 0 0 3.6l2 2h1.3c.5 0 1-.2 1.3-.5l2.3-2.3c.6-.5 1.5-.5 2 0l2.3 2.3c.3.3.8.5 1.3.5h1.1l1.8-1.8a2.6 2.6 0 0 0 0-3.9Z"></path></svg><span><b>Pix</b><small>Liberação na hora</small></span><i></i></button>
+            </div>
+            <ol class="checkout-pix-steps">
+              <li><span>1</span><div><b>Gere o código Pix</b><p>Ao finalizar, você verá o QR Code e a chave copia e cola.</p></div></li>
+              <li><span>2</span><div><b>Pague no app do seu banco</b><p>Abra a área Pix, escaneie o QR Code ou cole a chave gerada.</p></div></li>
+              <li><span>3</span><div><b>Pronto, acesso liberado</b><p>Seu pedido é processado e liberado em instantes no seu e-mail.</p></div></li>
+            </ol>
+            <section class="checkout-bumps">
+              <h2>Aproveite e compre junto:</h2>
+              <div class="checkout-bump cursor-pointer" data-bump="41">
+                <div class="checkout-bump-head">Vídeo para a 2ª criança</div>
+                <div class="checkout-bump-body">
+                  <img src="https://mundocentral.online/media/recado/banner/checkout.jpg" alt="Recado do Papai Noel · 2ª criança" loading="lazy">                  <div><h3>Recado do Papai Noel · 2ª criança</h3><p>Mais uma criança no mesmo link, com o nome dela.</p></div>
+                </div>
+                <div class="checkout-bump-price tabular-nums"><strong>R$ 4,90</strong></div>
+                <label class="checkout-bump-cta"><input type="checkbox" name="bump" value="41" style=""><span class="caixa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Adicionar produto</span></label>
+              </div>
+              <div class="checkout-bump cursor-pointer" data-bump="54">
+                <div class="checkout-bump-head">Vídeo para a 3ª criança</div>
+                <div class="checkout-bump-body">
+                  <img src="https://mundocentral.online/media/recado/banner/checkout.jpg" alt="Recado do Papai Noel · 3ª criança" loading="lazy">                  <div><h3>Recado do Papai Noel · 3ª criança</h3><p>Mais uma criança no mesmo link, com o nome dela.</p></div>
+                </div>
+                <div class="checkout-bump-price tabular-nums"><strong>R$ 4,90</strong></div>
+                <label class="checkout-bump-cta"><input type="checkbox" name="bump" value="54" style=""><span class="caixa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Adicionar produto</span></label>
+              </div>
+              <div class="checkout-bump cursor-pointer" data-bump="55">
+                <div class="checkout-bump-head">Livro de Colorir do Papai Noel (personalizado)</div>
+                <div class="checkout-bump-body">
+                  <img src="https://recado.mundocentral.online/media/recado/bumps/colorir-v3.jpg" alt="Recado · Livro de Colorir do Papai Noel (personalizado)" loading="lazy">                  <div><h3>Recado · Livro de Colorir do Papai Noel (personalizado)</h3><p>12 páginas para imprimir e colorir: capa com o nome da criança, 10 desenhos de Natal e uma página para ela desenhar o próprio presente. Chega junto com o vídeo, no mesmo link.</p></div>
+                </div>
+                <div class="checkout-bump-price tabular-nums"><s>R$ 14,90</s><strong>R$ 2,99</strong></div>
+                <label class="checkout-bump-cta"><input type="checkbox" name="bump" value="55" style=""><span class="caixa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Adicionar produto</span></label>
+              </div>
+              <div class="checkout-bump cursor-pointer" data-bump="56">
+                <div class="checkout-bump-head">Carta do Papai Noel para imprimir</div>
+                <div class="checkout-bump-body">
+                  <img src="https://recado.mundocentral.online/media/recado/bumps/carta-v3.jpg" alt="Recado · Carta do Papai Noel para imprimir" loading="lazy">                  <div><h3>Recado · Carta do Papai Noel para imprimir</h3><p>Carta do Papai Noel personalizada com o nome, a idade e as coisas boas que a criança fez neste ano, pronta para imprimir.</p></div>
+                </div>
+                <div class="checkout-bump-price tabular-nums"><s>R$ 14,90</s><strong>R$ 2,99</strong></div>
+                <label class="checkout-bump-cta"><input type="checkbox" name="bump" value="56" style=""><span class="caixa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Adicionar produto</span></label>
+              </div>
+              <div class="checkout-bump cursor-pointer" data-bump="57">
+                <div class="checkout-bump-head">Receber o vídeo no WhatsApp</div>
+                <div class="checkout-bump-body">
+                  <img src="https://recado.mundocentral.online/media/recado/bumps/whatsapp-v3.jpg" alt="Recado · Receber o vídeo no WhatsApp" loading="lazy">                  <div><h3>Recado · Receber o vídeo no WhatsApp</h3><p>O link do vídeo chega no WhatsApp informado na compra, pronto para assistir e compartilhar.</p></div>
+                </div>
+                <div class="checkout-bump-price tabular-nums"><s>R$ 14,90</s><strong>R$ 2,99</strong></div>
+                <label class="checkout-bump-cta"><input type="checkbox" name="bump" value="57" style=""><span class="caixa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Adicionar produto</span></label>
+              </div>
+              <div class="checkout-bump cursor-pointer" data-bump="58">
+                <div class="checkout-bump-head">Uma História do Polo Norte</div>
+                <div class="checkout-bump-body">
+                  <img src="https://recado.mundocentral.online/media/recado/bumps/historia-v3.jpg" alt="Recado · Uma História do Polo Norte" loading="lazy">                  <div><h3>Recado · Uma História do Polo Norte</h3><p>Um livrinho ilustrado de 9 páginas em que a criança é quem salva o Natal: ela ajuda o Papai Noel a acender a Estrela do Polo Norte. Para ler junto ou imprimir.</p></div>
+                </div>
+                <div class="checkout-bump-price tabular-nums"><s>R$ 14,90</s><strong>R$ 2,99</strong></div>
+                <label class="checkout-bump-cta"><input type="checkbox" name="bump" value="58" style=""><span class="caixa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Adicionar produto</span></label>
+              </div>
+            </section>
+          </div>
+        </form>
+
+      </div></div>
+
+      <aside class="checkout-summary">
+        <div class="checkout-summary-head"><h2>Resumo do pedido</h2><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Seguro</span></div>
+        <div class="checkout-summary-product">
+          <img src="https://mundocentral.online/media/recado/banner/checkout.jpg" alt="Recado do Papai Noel">          <div><h3>Recado do Papai Noel</h3><s>R$ 49,90</s>            <strong class="tabular-nums">R$ 9,90<small>−80%</small></strong></div>
+        </div>
+        <div class="checkout-summary-lines tabular-nums" id="linhas">
+          <div><span>Subtotal</span><span>R$ 49,90</span></div>
+          <div class="checkout-discount"><span>Desconto</span><span>− R$ 40,00</span></div>        </div>
+        <div class="checkout-total tabular-nums"><span>Total</span><div><strong id="total">R$&nbsp;9,90</strong><small>à vista no Pix</small></div></div>
+        <div id="alerta" class="checkout-alerta" role="alert" hidden=""></div>
+        <button class="checkout-pay-button" id="pagar" form="checkout-order-form" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>FINALIZAR PAGAMENTO</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+      </aside>
+    </div>
+    <footer class="checkout-footer">
+      <div class="checkout-footer-badges"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Pagamento seguro</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Dados protegidos</span></div>
+            <p>Pagamento processado com segurança</p>
+            <small>© 2026 Mundo Central. Todos os direitos reservados.</small>
+    </footer>
+  </div>
+</div>
+<!-- Tela do Pix gerado (igual à do checkout Segurus do dono): substitui a página inteira. -->
+<div class="tela-pix" id="telaPix" hidden="">
+  <div class="tp-topo"><div class="tp-in"><span class="tp-alerta"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg></span>
+    <div><h1>Pix gerado</h1><p>Efetue o pagamento para finalizar sua compra.</p></div></div></div>
+  <div class="tp-expira"><p>O pagamento expira em <b id="venc">--:--</b></p></div>
+  <div class="tp-corpo">
+    <div class="tp-card tp-status" id="tpStatus" aria-live="polite">
+      <div class="tp-st"><span class="tp-gira"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg></span><b id="espTxt">Aguardando pagamento...</b></div>
+      <p id="espSub">Assim que o pagamento for aprovado você será redirecionado automaticamente.</p>
+    </div>
+    <div class="tp-card tp-passos">
+      <h2>Siga os passos abaixo para pagar</h2>
+      <div class="tp-p1">
+        <div class="tp-passo c"><span>1</span><p class="m">Copie o código PIX</p></div>
+        <div class="tp-codigo"><p id="copiaTxt">Carregando...</p><textarea id="copia" readonly="" aria-label="Pix copia e cola" tabindex="-1" style=""></textarea></div>
+        <button type="button" class="tp-copiar" id="copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copiar código PIX</span></button>
+        <div class="tp-qr"><img id="qr" alt="QR Code PIX"></div>
+      </div>
+      <div class="tp-passo"><span>2</span><p>Abra o app do seu banco preferido e selecione a opção <b>PIX</b></p></div>
+      <div class="tp-passo"><span>3</span><p>Selecione a opção <b>Pix Copia e Cola</b> com o código do pix copiado e cole o código</p></div>
+      <div class="tp-passo"><span>4</span><p>Por fim, clique em confirmar pagamento</p></div>
+    </div>
+  </div>
+  <p class="tp-rodape">© 2026 Mundo Central - Todos os direitos reservados.</p>
+</div><script>window.MP_CFG={"oferta":"GYMAKT","gateway":"woovi","pk":"","ft":"eyJmIjoiZm9ybSIsImQiOnsibyI6IkdZTUFLVCJ9LCJlIjoxNzk2Mjc1MTU2fQ.jTPd-qx-KiRYt0Bxt3QKSfHIUlE3m13i96JeXscicpg","previa":false,"modo":"producao","preco":990,"original":4990,"bumps":[{"id":41,"preco":490,"nome":"Recado do Papai Noel · 2ª criança","imagem":"https://mundocentral.online/media/recado/banner/checkout.jpg"},{"id":54,"preco":490,"nome":"Recado do Papai Noel · 3ª criança","imagem":"https://mundocentral.online/media/recado/banner/checkout.jpg"},{"id":55,"preco":299,"nome":"Recado · Livro de Colorir do Papai Noel (personalizado)","imagem":"https://recado.mundocentral.online/media/recado/bumps/colorir-v3.jpg"},{"id":56,"preco":299,"nome":"Recado · Carta do Papai Noel para imprimir","imagem":"https://recado.mundocentral.online/media/recado/bumps/carta-v3.jpg"},{"id":57,"preco":299,"nome":"Recado · Receber o vídeo no WhatsApp","imagem":"https://recado.mundocentral.online/media/recado/bumps/whatsapp-v3.jpg"},{"id":58,"preco":299,"nome":"Recado · Uma História do Polo Norte","imagem":"https://recado.mundocentral.online/media/recado/bumps/historia-v3.jpg"}],"rastreio":"stape","produto":"Recado do Papai Noel","contador":8,"contador_s":526,"botao":"FINALIZAR PAGAMENTO","imagem":"https://mundocentral.online/media/recado/banner/checkout.jpg"};</script>
+<script>/* MuskPay — página de checkout. O preço mostrado aqui é só exibição: o servidor recalcula. */
+(function () {
+  'use strict';
+  var C = window.MP_CFG || {};
+  var $ = function (s) { return document.querySelector(s); };
+  var brl = function (c) { return (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+  var KEY = 'muskpay_pix_' + C.oferta;
+  var form = $('#checkout-order-form'), raiz = $('#pc');
+
+  /* ── rastreio vindo do link (UTMs do anúncio, visitante da Stape, variante do A/B) ── */
+  var P = new URLSearchParams(location.search);
+  function cookie(n) { var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + n + '=([^;]+)')); return m ? decodeURIComponent(m[1]) : ''; }
+  var rast = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'src', 'tw_v', 'rc'].forEach(function (k) { var v = P.get(k); if (v) rast[k] = v.slice(0, 255); });
+  if (!/^[A-Za-z0-9._-]{1,64}$/.test(rast.src || '')) {
+    var ix = ''; try { ix = cookie('index') || localStorage.getItem('index') || ''; } catch (e) {}
+    if (/^[A-Za-z0-9._-]{1,64}$/.test(ix)) rast.src = ix; else delete rast.src;
+  }
+
+  function evento(nome, dados) {
+    try {
+      if (C.rastreio === 'pixel' && window.fbq) {
+        if (nome === 'checkout') fbq('track', 'InitiateCheckout', { value: dados.valor / 100, currency: 'BRL', content_name: C.produto }, { eventID: 'ic-' + C.oferta + '-' + (rast.src || Date.now()) });
+        if (nome === 'compra') fbq('track', 'Purchase', { value: dados.valor / 100, currency: 'BRL', content_name: C.produto }, { eventID: dados.tid });
+      }
+      if (C.rastreio === 'gtm') {
+        window.dataLayer = window.dataLayer || [];
+        dataLayer.push({ event: nome === 'compra' ? 'muskpay_purchase' : 'muskpay_checkout', mp_oferta: C.oferta,
+          ecommerce: { value: dados.valor / 100, currency: 'BRL', transaction_id: dados.tid || undefined, items: [{ item_name: C.produto }] } });
+      }
+    } catch (e) {}
+  }
+
+  /* ── máscaras ── */
+  function mascara(el, fn) { if (el) el.addEventListener('input', function () { el.value = fn(el.value.replace(/\D/g, '')); }); }
+  mascara($('#cpf'), function (d) { d = d.slice(0, 11); return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); });
+  mascara($('#telefone'), function (d) { d = d.replace(/^0+/, ''); if (d.length > 11 && d.slice(0, 2) === '55') d = d.slice(2); d = d.slice(0, 11); if (!d) return ''; if (d.length > 10) return d.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3'); return d.replace(/(\d{2})(\d{0,4})(\d{0,4})/, function (_, a, b, c) { return '(' + a + (a.length === 2 ? ') ' : '') + b + (c ? '-' + c : ''); }); });
+
+  /* ── order bumps: o cartão inteiro marca/desmarca ── */
+  function marcados() { return Array.prototype.map.call(document.querySelectorAll('input[name=bump]:checked'), function (i) { return +i.value; }); }
+  function total() {
+    var t = C.preco, sel = marcados();
+    document.querySelectorAll('[data-linha-bump]').forEach(function (l) { l.remove(); });
+    (C.bumps || []).forEach(function (b) {
+      if (sel.indexOf(b.id) < 0) return;
+      t += b.preco;
+      var d = document.createElement('div'); d.setAttribute('data-linha-bump', b.id);
+      var a = document.createElement('span'); a.textContent = b.nome; var v = document.createElement('span'); v.textContent = brl(b.preco);
+      d.appendChild(a); d.appendChild(v); $('#linhas').appendChild(d);
+    });
+    $('#total').textContent = brl(t);
+    return t;
+  }
+  document.querySelectorAll('.checkout-bump').forEach(function (card) {
+    var cx = card.querySelector('input[name=bump]');
+    var pinta = function () { card.classList.toggle('is-selected', cx.checked); total(); };
+    card.addEventListener('click', function (ev) { if (ev.target.closest('label')) return; cx.checked = !cx.checked; pinta(); });
+    cx.addEventListener('change', pinta);
+  });
+
+  /* ── contador da oferta (só visual; o preço não muda) ── */
+  if (C.contador > 0 && $('#cont')) {
+    var fim; try { fim = +sessionStorage.getItem('muskpay_cont_' + C.oferta); } catch (e) {}
+    if (!fim || fim < Date.now()) { fim = Date.now() + (C.contador_s || C.contador * 60) * 1000; try { sessionStorage.setItem('muskpay_cont_' + C.oferta, fim); } catch (e) {} }
+    (function tic() { var s = Math.max(0, Math.round((fim - Date.now()) / 1000)); $('#cont').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); if (s > 0) setTimeout(tic, 1000); })();
+  }
+
+  /* ── validação ── */
+  function cpfOk(c) {
+    c = c.replace(/\D/g, ''); if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+    for (var t = 9; t < 11; t++) { var s = 0; for (var i = 0; i < t; i++) s += +c[i] * (t + 1 - i); if (+c[t] !== ((10 * s) % 11) % 10) return false; }
+    return true;
+  }
+  function marcar(campo, msg) { var el = document.getElementById(campo); if (!el) return; var box = el.closest('.checkout-field'); box.classList.toggle('erro', !!msg); box.querySelector('.msg').textContent = msg || ''; }
+  function validar(d) {
+    var e = {};
+    if (d.nome.trim().split(/\s+/).length < 2) e.nome = 'Digite seu nome completo';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) e.email = 'E-mail inválido';
+    var t = d.telefone.replace(/\D/g, ''); if (t.length < 10 || t.length > 11) e.telefone = 'Celular com DDD'; else if (t.length === 11 && t.slice(0, 2) === '55' && t[2] !== '9') e.telefone = 'Digite só o DDD e o número, sem o 55 do país';
+    if ($('#cpf') && !cpfOk(d.cpf)) e.cpf = 'CPF inválido';   // oferta sem CPF: o campo nem existe
+    ['nome', 'email', 'telefone', 'cpf'].forEach(function (k) { marcar(k, e[k]); });
+    return e;
+  }
+  ['nome', 'email', 'telefone', 'cpf'].forEach(function (k) { var el = document.getElementById(k); if (el) el.addEventListener('input', function () { marcar(k, ''); }); });
+
+  /* Sem zoom de pinça no iPhone (o Safari ignora user-scalable=no) e sem duplo toque ampliando. */
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  var ultimoToque = 0;
+  document.addEventListener('touchend', function (e) { var a = Date.now(); if (a - ultimoToque < 300 && !(e.target.closest && e.target.closest('input,select,textarea,button,a,label'))) e.preventDefault(); ultimoToque = a; }, { passive: false });
+
+  /* ── Pix gerado: tela própria (igual à do checkout Segurus), no lugar da página ── */
+  var poll = null, conferir = null, pagou = false;
+  // Voltou do app do banco (ou a internet voltou): confere na hora, sem esperar o próximo ciclo.
+  function voltou() { if (conferir && !document.hidden) conferir(); }
+  document.addEventListener('visibilitychange', voltou); window.addEventListener('pageshow', voltou); window.addEventListener('online', voltou);
+  function fimPix(msg, sub) { $('#espTxt').textContent = msg; if (sub) $('#espSub').textContent = sub; try { sessionStorage.removeItem(KEY); } catch (e) {} }
+  function mostrarPix(p) {
+    document.body.classList.add('com-pix'); $('#telaPix').hidden = false; window.scrollTo(0, 0);
+    if (p.qr_base64) { $('#qr').src = 'data:image/png;base64,' + p.qr_base64; $('#qr').style.display = ''; }
+    else if (p.qr_imagem) { $('#qr').src = p.qr_imagem; $('#qr').style.display = ''; }
+    else $('#qr').style.display = 'none';
+    $('#copia').value = p.qr_code; $('#copiaTxt').textContent = p.qr_code || 'Carregando...';
+    $('#total').textContent = brl(p.total);
+    (function venc() { var s = Math.max(0, Math.round(p.expira - Date.now() / 1000)); $('#venc').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); if (s > 0) setTimeout(venc, 1000); else if (!pagou) fimPix('Este Pix venceu', 'Volte e gere um novo código para concluir a compra.'); })();
+    var indo = false, fimEm = p.expira * 1000 + 600000;   // pago no último segundo: segue conferindo 10 min depois de vencer
+    clearInterval(poll);
+    conferir = function () {
+      if (indo || pagou) return;
+      if (Date.now() > fimEm) { clearInterval(poll); return; }
+      indo = true;
+      fetch('/api/status/' + p.token, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        indo = false;
+        if (pagou) return;
+        if (j.status === 'pago') {
+          pagou = true; clearInterval(poll);
+          fimPix('Pagamento confirmado!', 'Redirecionando você automaticamente...'); $('#tpStatus').classList.add('ok');
+          $('#tpStatus .tp-gira').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>';
+          evento('compra', { valor: p.total, tid: p.tid });
+          setTimeout(function () { location.href = j.proximo; }, 1200);
+        } else if (j.status === 'expirado' || j.status === 'cancelado') fimPix('Este Pix venceu', 'Volte e gere um novo código para concluir a compra.');
+      }).catch(function () { indo = false; });   // sem internet não desiste: continua tentando
+    };
+    poll = setInterval(conferir, 3000); conferir();
+  }
+  $('#copiar').addEventListener('click', function () {
+    var t = $('#copia'), btn = $('#copiar'), b = btn.querySelector('span');
+    var ok = function () { btn.classList.add('ok'); b.textContent = 'Código copiado!'; setTimeout(function () { btn.classList.remove('ok'); b.textContent = 'Copiar código PIX'; }, 2500); };
+    var velho = function () { t.select(); t.setSelectionRange(0, 99999); try { document.execCommand('copy'); } catch (e) {} ok(); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok, velho); else velho();
+  });
+
+  // Recarregou com um Pix em aberto: volta direto para ele.
+  try {
+    var salvo = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    // Só reabre o Pix guardado se for do mesmo modo (teste × produção), do mesmo gateway e ainda estiver em aberto.
+    if (salvo && (salvo.modo !== C.modo || (salvo.gateway || 'mercadopago') !== C.gateway || salvo.expira * 1000 <= Date.now())) { sessionStorage.removeItem(KEY); salvo = null; }
+    if (salvo) {
+      (salvo.bumps || []).forEach(function (id) { var cx = document.querySelector('input[name=bump][value="' + (+id) + '"]'); if (cx) { cx.checked = true; cx.closest('.checkout-bump').classList.add('is-selected'); } });
+      total(); mostrarPix(salvo);
+    }
+  } catch (e) {}
+
+  /* ── envio ── */
+  var btn = $('#pagar'), btxt = btn.querySelector('span');
+  // Página aberta há horas: renova o token e segue sozinho. Se o preço ou os adicionais mudaram, recarrega para a pessoa ver.
+  function renovar() {
+    return fetch('/api/oferta/' + C.oferta, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      var id = function (b) { return b.id + ':' + b.preco; };
+      if (!j.ok || !j.ft || j.preco !== C.preco || (j.bumps || []).map(id).join() !== (C.bumps || []).map(id).join()) return false;
+      C.ft = j.ft; if (j.gateway) C.gateway = j.gateway; return true;
+    });
+  }
+  function livre() { btn.disabled = false; btn.removeAttribute('aria-busy'); btxt.textContent = C.botao || 'FINALIZAR PAGAMENTO'; }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (C.previa) { var ap = $('#alerta'); ap.textContent = 'Prévia do editor: no checkout de verdade este botão gera o Pix.'; ap.hidden = false; return; }
+    var d = { nome: $('#nome').value, email: $('#email').value, cpf: $('#cpf') ? $('#cpf').value : '', telefone: $('#telefone').value };
+    var e = validar(d), al = $('#alerta'); al.hidden = true;
+    if (Object.keys(e).length) { var p1 = document.getElementById(Object.keys(e)[0]); if (p1) { p1.focus(); p1.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; }
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btxt.textContent = 'Gerando Pix...';
+    var corpo = Object.assign({ oferta: C.oferta, metodo: 'pix', bumps: marcados(), site: $('#site').value, device_id: window.MP_DEVICE_SESSION_ID || '' }, d, rast);
+    // Falha de rede: tenta mais uma vez sozinho (o servidor devolve o MESMO Pix, nunca cobra duas vezes).
+    function pedir(tentar) {
+      corpo.ft = C.ft;
+      return fetch('/api/pedido', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Erro temporário. Tente de novo.' }; }); },
+          function (x) { if (!tentar) throw x; return new Promise(function (ok) { setTimeout(ok, 800); }).then(function () { return pedir(false); }); })
+        .then(function (j) { return j.recarregar && tentar ? renovar().then(function (ok) { return ok ? pedir(false) : j; }) : j; });
+    }
+    pedir(true)
+      .then(function (j) {
+        if (j.ok && j.pix) {
+          var p = { modo: C.modo, gateway: j.gateway || C.gateway, token: j.token, tid: j.tid, qr_code: j.pix.qr_code, qr_base64: j.pix.qr_base64, qr_imagem: j.pix.qr_imagem, expira: j.pix.expira, total: j.total || total(), bumps: marcados() };
+          try { sessionStorage.setItem(KEY, JSON.stringify(p)); } catch (x) {}
+          livre(); mostrarPix(p); return;
+        }
+        if (j.recarregar) { location.reload(); return; }
+        if (j.campos) Object.keys(j.campos).forEach(function (k) { marcar(k, j.campos[k]); });
+        al.textContent = j.error || 'Não foi possível gerar o Pix.'; al.hidden = false; livre();
+      })
+      .catch(function () { al.textContent = 'Sem conexão. Confira a internet e tente de novo.'; al.hidden = false; livre(); });
+  });
+
+  if (!document.body.classList.contains('com-pix')) total();
+  if (!C.previa) evento('checkout', { valor: C.preco });
+})();
+</script>
+</body></html>

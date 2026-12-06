@@ -1,0 +1,28 @@
+/* Recado do Papai Noel — player + formulário (usado na página da carta e na página de venda). */
+[hidden]{display:none!important}
+.rn-palco{position:relative;width:100%;aspect-ratio:16/9;background:#081426;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.rn-canvas{display:block;width:100%;height:100%}
+.rn-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(5,12,30,.25);border:0;cursor:pointer;color:#fff;font:700 20px/1.2 system-ui,sans-serif}
+.rn-play span.b{width:96px;height:96px;border-radius:50%;background:#c8102e;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(200,16,46,.25),0 10px 30px rgba(0,0,0,.4);animation:rnpulso 1.6s infinite}
+.rn-play span.b:after{content:"";border-left:30px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
+.rn-play[hidden]{display:none}
+@keyframes rnpulso{50%{box-shadow:0 0 0 18px rgba(200,16,46,.12),0 10px 30px rgba(0,0,0,.4)}}
+.rn-palco:fullscreen{border-radius:0;background:#000}
+.rn-palco:fullscreen .rn-canvas{object-fit:contain}
+
+.rf{display:flex;flex-direction:column;gap:8px;text-align:left}
+.rf-l{display:flex;flex-direction:column;gap:6px;font:700 15px/1.3 system-ui,sans-serif;color:#2b1a0a;margin-top:6px}
+.rf-op{font-weight:400;color:#7a6a55;font-size:13px}
+.rf-i{font:400 17px/1.2 system-ui,sans-serif;padding:13px 14px;border:2px solid #e3cfa5;border-radius:12px;background:#fff;color:#222;width:100%;box-sizing:border-box}
+.rf-i:focus{outline:none;border-color:#c8102e}
+.rf-gen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rf-b,.rf-chip{font:600 15px/1.2 system-ui,sans-serif;border:2px solid #e3cfa5;background:#fff;color:#3b2a12;border-radius:12px;padding:12px;cursor:pointer}
+.rf-b.on,.rf-chip.on{border-color:#c8102e;background:#fdecee;color:#9b1c1c}
+.rf-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rf-chip{padding:9px 12px;border-radius:999px;font-size:14px}
+.rf-foto{display:flex;align-items:center;gap:12px;border:2px dashed #e3cfa5;border-radius:12px;padding:12px;cursor:pointer;background:#fff;font:600 15px system-ui,sans-serif;color:#3b2a12}
+.rf-foto img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.rf-err{color:#c8102e;font:600 13px system-ui,sans-serif;min-height:0}
+.rf-err:empty{display:none}
+.rf-nota{font:400 13px/1.4 system-ui,sans-serif;color:#7a6a55;margin:4px 0 0}
+.rf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}

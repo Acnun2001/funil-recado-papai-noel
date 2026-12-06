@@ -1,0 +1,60 @@
+# Netlify: páginas do funil + funções (pagamento Disrupty e entrega do recado).
+# O build monta a pasta "dist" com as páginas e só os vídeos/imagens que a landing usa.
+
+[build]
+  command = "mkdir -p dist/02_videos dist/03_imagens && cp -r 01_paginas_e_codigo dist/ && cp -r 02_videos/pagina_inicial dist/02_videos/ && cp -r 03_imagens/pagina_inicial 03_imagens/checkout_e_order_bumps dist/03_imagens/"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Link pessoal do vídeo: https://seusite/?r=CODIGO abre a página de entrega
+[[redirects]]
+  from = "/"
+  query = { r = ":r" }
+  to = "/01_paginas_e_codigo/entrega_video.html?r=:r"
+  status = 200
+
+# Página inicial
+[[redirects]]
+  from = "/"
+  to = "/01_paginas_e_codigo/landing_page.html"
+  status = 200
+
+[[redirects]]
+  from = "/quiz"
+  to = "/01_paginas_e_codigo/quiz.html"
+  status = 200
+
+[[redirects]]
+  from = "/quiz.html"
+  to = "/01_paginas_e_codigo/quiz.html"
+  status = 200
+
+[[redirects]]
+  from = "/entrega_video.html"
+  to = "/01_paginas_e_codigo/entrega_video.html"
+  status = 200
+
+# Arquivos que a página de entrega pede na raiz
+[[redirects]]
+  from = "/recado.css"
+  to = "/01_paginas_e_codigo/recado.css"
+  status = 200
+
+[[redirects]]
+  from = "/dados.json"
+  to = "/01_paginas_e_codigo/json/dados.json"
+  status = 200
+
+[[redirects]]
+  from = "/vendor/*"
+  to = "/01_paginas_e_codigo/js/:splat"
+  status = 200
+
+# Link de "pagar em outra página" do quiz: volta para o quiz (não há checkout separado)
+[[redirects]]
+  from = "/c/*"
+  to = "/quiz"
+  status = 302

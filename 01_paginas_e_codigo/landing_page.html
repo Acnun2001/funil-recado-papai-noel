@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recado do Papai Noel: ele fala o nome da sua criança</title>
+<meta name="description" content="Um vídeo do Papai Noel feito só para a sua criança: ele lê a cartinha, fala o nome dela e mostra o presente que ela pediu. Veja a prévia grátis.">
+<meta property="og:title" content="Recado do Papai Noel com o nome da sua criança">
+<meta property="og:image" content="../03_imagens/pagina_inicial/vsl.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Visual da página validada do Kit Natal (carinhas-natal, 27/11/2026): Archivo nos títulos, Inter no texto, fundo creme,
+   topo claro, verde de apoio e botão vermelho com relevo. Só o visual mudou; textos e blocos são os mesmos. */
+:root{--green:#167a3e;--green-2:#0f5c2e;--green-dark:#0b3d20;--green-soft:#e8f5ec;--cream:#fbf7f0;--paper:#fff;--red:#dc2626;--red-dark:#a51b1b;
+  --ink:#1b211d;--muted:#5d6862;--line:#e8e1d4;--shadow:0 18px 40px -20px rgba(11,61,32,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+.w{max-width:560px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(28px,7.4vw,40px);margin:0 0 12px;color:var(--ink);font-weight:900;text-align:center}
+h1>span{display:block}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-size:clamp(26px,6.4vw,34px);margin:0 0 14px;font-weight:900;color:var(--ink)}
+p{margin:0 0 14px}
+/* topo claro (como o hero do Kit) e fim verde com neve */
+.topo{background:linear-gradient(180deg,#fff 0%,var(--cream) 100%);padding:26px 0 34px;text-align:center;border-bottom:1px solid var(--line)}
+.natal{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1.2px 1.2px at 50% 50%,rgba(255,255,255,.14) 98%,transparent) 0 0/22px 22px,linear-gradient(180deg,var(--green) 0%,var(--green-dark) 100%)}
+.natal canvas.neve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.sub{color:var(--muted);font-size:16px;line-height:1.45;margin:0 auto 20px;max-width:420px}
+.sub b{color:var(--ink)}
+/* vídeo num selo postal */
+.selo{position:relative;margin:0 auto 22px;width:min(100%,320px)}
+.selo .tela{position:relative;aspect-ratio:9/16;overflow:hidden;background:#123;border-radius:26px;border:4px solid #fff;
+  box-shadow:0 18px 36px rgba(11,61,32,.28);-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+.selo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ouvir{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.35));border:0;color:#fff;cursor:pointer;font:800 15px Inter,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.ouvir .bola{width:72px;height:72px;border-radius:50%;background:var(--green);border:0;box-shadow:0 0 0 8px rgba(255,255,255,.22);display:grid;place-items:center;animation:pulsa 1.8s ease-in-out infinite}
+.ouvir .bola svg{width:32px;height:32px}
+.mudo{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font:700 12px Inter,sans-serif;border-radius:99px;padding:4px 10px}
+.exemplo{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font:600 12px Inter,sans-serif;border-radius:99px;padding:4px 10px}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+/* botão do Kit: vermelho, maiúsculo, com relevo */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--red);color:#fff;font:900 16px/1.15 Archivo,sans-serif;letter-spacing:.03em;text-transform:uppercase;border:0;border-radius:14px;padding:18px 20px;box-shadow:0 7px 0 var(--red-dark),0 16px 30px -10px rgba(220,38,38,.55);transition:transform .15s,box-shadow .15s;animation:pulse 2.2s infinite}
+.btn:after{content:"→";font-size:19px;line-height:1}
+.btn:active{transform:translateY(3px);box-shadow:0 4px 0 var(--red-dark),0 10px 22px -10px rgba(220,38,38,.55)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.mini{text-align:center;font-size:13.5px;font-weight:600;color:var(--muted);margin:14px 0 0}
+.mini:before{content:"✓ ";color:var(--green);font-weight:800}
+/* seções */
+.sec{padding:44px 0 8px}
+.ital{font:800 19px/1.35 Archivo,sans-serif;color:var(--green)}
+.passos{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px}
+.passos li{display:grid;grid-template-columns:46px 1fr;gap:4px 14px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px}
+.passos b.n{width:46px;height:46px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font:900 19px Archivo,sans-serif}
+.passos strong{display:block;font:800 17px/1.3 Archivo,sans-serif;color:var(--ink);margin-bottom:2px}
+.passos span{color:var(--muted);font-size:14.5px}
+/* oferta = o plano em destaque do Kit */
+.caixa{position:relative;background:linear-gradient(180deg,#f3fbf5 0%,#fff 40%);border:3px solid var(--green);border-radius:24px;box-shadow:0 30px 60px -28px rgba(11,61,32,.55);margin:6px 0 34px}
+.caixa .in{padding:26px 22px 22px}
+.caixa h3{font:900 23px/1.15 Archivo,sans-serif;margin:0 0 10px;color:var(--ink);text-transform:uppercase;text-align:center}
+.lista{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:11px}
+.lista li{position:relative;padding-left:32px;font-size:15px;line-height:1.4}
+.lista li:before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font:900 12px/22px Archivo,sans-serif;text-align:center}
+.lista li b{color:var(--red)}
+.preco-de{color:var(--muted);font-size:14px;margin:0;text-align:center}
+.preco-de s{color:#9aa39e;font:700 15px Archivo,sans-serif}
+.preco{font:900 56px/1 Archivo,sans-serif;margin:10px 0 2px;color:var(--green-dark);text-align:center}
+.preco small{display:block;font:700 14px Archivo,sans-serif;color:var(--muted);margin-bottom:4px}
+.preco-sub{color:var(--muted);font-size:13px;margin:0 0 18px;text-align:center}
+.garantia{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;margin-top:20px;background:var(--green-soft);border:2px solid #cbe7d4;border-radius:18px;padding:14px 16px;font-size:14.5px;color:var(--muted)}
+.garantia b{color:var(--ink)}
+.garantia i{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;text-align:center;font:900 20px/1 Archivo,sans-serif;font-style:normal}
+.garantia i small{display:block;font:800 10px Inter,sans-serif}
+/* perguntas = FAQ do Kit */
+.faq{margin:0 0 40px;display:grid;gap:12px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.faq summary{list-style:none;cursor:pointer;padding:17px 0;font:800 16.5px/1.3 Archivo,sans-serif;display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:26px;color:var(--red);transition:transform .2s;line-height:1;flex:0 0 auto}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;margin:0;color:var(--muted);font-size:15px}
+/* fim (verde com neve) */
+.fim{padding:46px 0 48px;text-align:center}
+.fim h2{color:#fff}
+.fim p{color:rgba(255,255,255,.88)}
+.fim .ital{color:#fff}
+.fim .mini{color:rgba(255,255,255,.85)}.fim .mini:before{color:#fff}
+.rodape{text-align:center;color:#a9c9b4;background:var(--green-dark);font-size:13px;padding:22px 0;margin:0}
+/* barra fixa */
+.fixa{position:fixed;left:0;right:0;bottom:0;background:rgba(251,247,240,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 0 calc(12px + env(safe-area-inset-bottom));z-index:20;transform:translateY(110%);transition:transform .3s}
+.fixa.on{transform:none}
+.fixa .btn{font-size:15px;padding:15px 18px;animation:none}
+@media (prefers-reduced-motion:reduce){.ouvir .bola,.btn{animation:none}}
+</style>
+
+<!-- TW tracking (injetado pelo router) -->
+<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
+<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"mp_pixel":"2942519286106610","mp_pixels":"2942519286106610","mp_oferta":"recado-papai-noel","mp_funil":22,"mp_variante":"v1-original"});</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://track.mundocentral.online/9195bfmerjkns.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','2aj=GgpWLSYoQFM7PyEsNDVYQAVTWURDQwkITgMeBBYKDgMdGhkLHksCCB8HBQ8%3D');</script>
+<!-- End Google Tag Manager -->
+<script>
+(function(){var P=new URLSearchParams(location.search);function sid(){try{var k='tw_sid',v=localStorage.getItem(k);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem(k,v);}return v;}catch(e){return 'nojs';}}var TW=window.TW={funnel:22,variant:"v1-original",url:"/api/track.php",cta:"",sent:{},utms:{utm_source:P.get('utm_source'),utm_medium:P.get('utm_medium'),utm_campaign:P.get('utm_campaign'),utm_content:P.get('utm_content'),utm_term:P.get('utm_term'),fbclid:P.get('fbclid'),xcod:P.get('xcod')}};window.VARIANTE=TW.variant;try{TW.dev={screen:(screen.width+'x'+screen.height),viewport:(window.innerWidth+'x'+window.innerHeight),platform:(navigator.platform||''),language:(navigator.language||''),ua:navigator.userAgent,ref:document.referrer};}catch(e){TW.dev={};}function ix(){var v='';try{v=(document.cookie.match(/(?:^|;\s*)index=([^;]+)/)||[])[1]||localStorage.getItem('index')||'';}catch(e){}return /^[A-Za-z0-9._-]{1,64}$/.test(v)?v:'';}TW.ix=ix;function send(e){if(TW.sent[e])return;TW.sent[e]=1;var b=Object.assign({funnel:TW.funnel,variant:TW.variant,etapa:e,sid:sid(),ix:ix()},TW.utms);try{fetch(TW.url,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});}catch(x){}}var hasUTM=P.has('utm_source')||P.has('fbclid')||P.has('xcod')||P.has('utm_campaign');window.track=function(e){if(e===1){if(location.search.indexOf('preview=1')>-1)return;setTimeout(function(){send(1);},3000);return;}send(e);};window.trackResultado=function(){send(9998);};TW._mix=function(d){if(!d||d==='#')return d||'#';var _twv=TW.funnel+'.'+TW.variant;try{var u=new URL(d,location.href),p=u.searchParams;new URLSearchParams(location.search).forEach(function(v,k){if(!p.has(k))p.set(k,v);});var _ix=ix();var _hk=/(^|\.)(hotmart|kiwify)\./i.test(u.hostname);p.set('tw_v',_twv);if(_ix){p.set('src',_ix);if(_hk)p.set('sck',_ix);}else if(!/^\d{10,16}$/.test(p.get('src')||''))p.delete('src');var q=new URLSearchParams(),vis={};p.forEach(function(v,k){if(!vis[k]){vis[k]=1;q.append(k,v);}});u.search=q.toString();return u.toString();}catch(x){return d;}};window.trackCTA=function(btn,url){if(btn)btn.disabled=true;var _h=btn&&btn.getAttribute?btn.getAttribute('href'):'';if(_h==='#'||_h==='')_h='';var d=TW._mix(url||_h||TW.cta||'#');send(9999);setTimeout(function(){location.href=d;},120);};TW.link=function(url){return TW._mix(url||TW.cta||'#');};TW.answer=function(step,perg,resp){var b={funnel:TW.funnel,variant:TW.variant,sid:sid(),step:step,pergunta:perg,resposta:resp,utms:TW.utms,dev:TW.dev};try{fetch('/api/answer.php',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});}catch(x){}};TW.checkoutClick=function(href){send(9999);};var CK=/(hotmart|payt|kiwify|cakto|greenn|wiapy|hubla|eduzz|monetizze|ticto|pepper|kirvano|perfectpay)\./i;function ehCheckout(a){if(!a||!a.getAttribute)return false;var h=a.getAttribute('href')||'';if(!h||h.charAt(0)==='#'||a.hasAttribute('payt_action'))return false;return a.hasAttribute('data-tw-cta')||a.hasAttribute('data-tw-plan')||CK.test(h);}function tagLink(a){if(ehCheckout(a)){var n=TW._mix(a.getAttribute('href'));if(n&&n!==a.getAttribute('href'))a.setAttribute('href',n);}}function tagLinks(){try{document.querySelectorAll('a[href]').forEach(tagLink);}catch(e){}}function noGesto(ev){try{var a=ev.target&&ev.target.closest&&ev.target.closest('a[href]');tagLink(a);}catch(e){}}['click','pointerdown','touchstart','auxclick','contextmenu'].forEach(function(t){document.addEventListener(t,noGesto,{capture:true,passive:true});});document.addEventListener('click',function(e){try{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||ehCheckout(a)||a.hasAttribute('payt_action'))return;var h=a.getAttribute('href')||'',i=h.indexOf('#');if(i<0)return;var id=h.slice(i+1);if(!id)return;var u=new URL(a.href,location.href);if(u.host!==location.host)return;var b=document.querySelector('base'),bp=b?new URL(b.href,location.href).pathname:'';if(u.pathname!==location.pathname&&u.pathname!==bp)return;var alvo=document.getElementById(id);if(!alvo)return;e.preventDefault();alvo.scrollIntoView({behavior:'smooth',block:'start'});try{history.replaceState(null,'',location.pathname+location.search+'#'+id);}catch(x){}}catch(x){}});if(window.addEventListener)window.addEventListener('load',function(){tagLinks();setTimeout(tagLinks,1500);});if(document.readyState!=='loading'){tagLinks();track(1);}else{document.addEventListener('DOMContentLoaded',function(){tagLinks();track(1);});}})();
+</script>
+<!-- /TW tracking -->
+</head>
+<body>
+
+<header class="topo">
+  <div class="w">
+    <h1><span>O <em>Papai Noel</em> vai dizer</span> <span>o <em>nome da sua criança</em></span> <span>neste Natal</span></h1>
+    <p class="sub">Um vídeo do Papai Noel feito só para ela: você monta <b>em 2 minutinhos</b> e vê a prévia antes de pagar.</p>
+
+    <div style="position:relative;width:min(100%,336px);margin:0 auto">
+      <div class="selo">
+        <div class="tela">
+          <video id="vsl" data-previa="../02_videos/pagina_inicial/vsl-previa.mp4" data-src="../02_videos/pagina_inicial/vsl-completo.mp4" poster="../03_imagens/pagina_inicial/vsl-capa.webp" muted playsinline autoplay loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback"></video>
+          <span class="mudo" id="mudo">🔇 sem som</span>
+          <button class="ouvir" id="ouvir" aria-label="Ouvir o recado do Papai Noel">
+            <span class="bola"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></span>
+            Toque para ouvir o recado<br>do Papai Noel
+          </button>
+          <span class="exemplo">Exemplo: o recado da Sofia</span>
+        </div>
+      </div>
+    </div>
+
+    <a class="btn tw-cta" id="cta-topo" data-tw-cta="checkout" data-tw-plan="quiz" href="quiz.html" onclick="if(window.TW && TW.checkoutClick) TW.checkoutClick(this.href)">Criar o recado da minha criança</a>
+    <p class="mini">Leva 2 minutinhos · Prévia grátis antes de pagar</p>
+  </div>
+</header>
+
+<main class="claro">
+  <section class="sec">
+    <div class="w">
+      <h2>O brinquedo vai parar no fundo do armário. Esse momento, não.</h2>
+      <p>O carrinho quebra, a boneca some debaixo da cama, o jogo cansa em duas semanas. O que fica é o dia em que o Papai Noel abriu a cartinha, chamou a sua criança pelo nome e contou o que ela conquistou no ano.</p>
+      <p class="ital">É o Natal que ela vai contar para os filhos dela um dia. E quem faz essa mágica acontecer é você.</p>
+
+      <h2 style="margin-top:34px">Como funciona</h2>
+      <ol class="passos">
+        <li><b class="n">1</b><div><strong>Você conta sobre a criança</strong><span>Nome, idade, o que ela conquistou no ano e o presente que pediu. Uma foto, se quiser. São 2 minutinhos no celular.</span></div></li>
+        <li><b class="n">2</b><div><strong>Você assiste à prévia na hora</strong><span>O Papai Noel abre a cartinha e fala o nome dela. Você vê antes de pagar.</span></div></li>
+        <li><b class="n">3</b><div><strong>O vídeo completo chega na hora</strong><span>Num link só seu, para assistir no celular, no computador ou na TV, baixar e mandar para os avós no WhatsApp.</span></div></li>
+      </ol>
+
+      <div class="caixa"><div class="in">
+        <h3>Tudo o que a sua criança recebe</h3>
+        <ul class="lista">
+          <li>O Papai Noel lendo a cartinha e falando o nome dela</li>
+          <li>O Livro Mágico do Polo Norte com o nome, a idade e a foto</li>
+          <li>O Relatório dos Duendes com o que ela conquistou no ano</li>
+          <li>O presente que ela pediu saindo do saco do Papai Noel</li>
+          <li><b>Bônus:</b> Certificado Oficial de Criança Bem-Comportada</li>
+        </ul>
+        <p class="preco-de">Custa menos que um brinquedo que vai parar no armário em janeiro. <s>R$ 29,90</s></p>
+        <p class="preco"><small>a partir de</small> R$ 4,90</p>
+        <p class="preco-sub">Pagamento único no Pix</p>
+        <a class="btn tw-cta" id="cta-oferta" data-tw-cta="checkout" data-tw-plan="quiz" href="quiz.html" onclick="if(window.TW && TW.checkoutClick) TW.checkoutClick(this.href)">Criar o recado da minha criança</a>
+        <p class="mini">Você vê a prévia grátis antes de pagar</p>
+        <div class="garantia"><i>7<small>dias</small></i><div><b>Garantia do Polo Norte.</b> Se o vídeo não emocionar a sua família, é só avisar em até 7 dias e devolvemos todo o seu dinheiro.</div></div>
+      </div></div>
+
+      <h2>Dúvidas</h2>
+      <div class="faq">
+        <details><summary>Quanto tempo demora para ficar pronto?</summary><p>Na hora. Assim que o Pix é confirmado, o vídeo completo abre no seu link e também chega no seu e-mail.</p></details>
+        <details><summary>Funciona no celular e na TV?</summary><p>Sim. O link abre no celular, no computador e no navegador da Smart TV. Também dá para espelhar o celular na TV.</p></details>
+        <details><summary>Para que idade é?</summary><p>Para qualquer idade. Do bebê ao vovô, o Papai Noel chama pelo nome e deixa o Natal de todo mundo mais mágico.</p></details>
+        <details><summary>Preciso mandar foto?</summary><p>Não. A foto é opcional: se você mandar, ela aparece no Livro Mágico do Papai Noel. Sem foto, entra uma estrela dourada.</p></details>
+        <details><summary>Dá para baixar o vídeo?</summary><p>Sim. Na página do vídeo tem o botão "Baixar": ele salva o vídeo no celular para você guardar e mandar no WhatsApp.</p></details>
+        <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se não emocionar a sua família, devolvemos todo o seu dinheiro.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="fim natal"><canvas class="neve"></canvas>
+    <div class="w">
+      <h2>A fase da magia passa rápido. A lembrança fica.</h2>
+      <p>Um dia a sua criança vai descobrir o segredo do Papai Noel. Mas vai guardar para sempre o Natal em que ele falou o nome dela.</p>
+      <p class="ital">Com carinho, do Polo Norte.</p>
+      <a class="btn tw-cta" id="cta-fim" data-tw-cta="checkout" data-tw-plan="quiz" href="quiz.html" onclick="if(window.TW && TW.checkoutClick) TW.checkoutClick(this.href)">Criar o recado por R$ 4,90</a>
+      <p class="mini">Leva 2 minutinhos · Garantia de 7 dias</p>
+    </div>
+  </section>
+  <p class="rodape">Recado do Papai Noel · Correio do Polo Norte</p>
+</main>
+
+<div class="fixa" id="fixa"><div class="w"><a class="btn tw-cta" id="cta-fixo" data-tw-cta="checkout" data-tw-plan="quiz" href="quiz.html" onclick="if(window.TW && TW.checkoutClick) TW.checkoutClick(this.href)">Criar o recado por R$ 4,90</a></div></div>
+
+<script>
+(function () {
+  var v = document.getElementById('vsl'), o = document.getElementById('ouvir'), m = document.getElementById('mudo');
+  v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+  // Página leve: prévia de 5 s sem som (≈150 KB) só quando o vídeo aparece na tela; o vídeo inteiro só baixa no toque.
+  var completo = false;
+  function previa() {
+    if (completo || v.dataset.ok) return; v.dataset.ok = '1';
+    v.muted = true; v.loop = true; v.src = v.getAttribute('data-previa'); v.load();
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { previa(); if (!completo || !v.ended) v.play().catch(function () {}); } else v.pause();
+  }, { threshold: 0.3 }).observe(v); else previa();
+  // iPhone (modo economia de bateria) bloqueia o autoplay: o 1º toque ou rolagem da pessoa já solta a prévia sem som
+  function destrava() {
+    if (completo) return; previa();
+    var p = v.paused ? v.play() : null;   // rolagem não conta como toque no iOS: só desliga quando tocou de verdade
+    (p && p.then ? p : Promise.resolve()).then(function () {
+      ['touchstart', 'touchend', 'scroll', 'click'].forEach(function (ev) { removeEventListener(ev, destrava, true); });
+    }).catch(function () {});
+  }
+  ['touchstart', 'touchend', 'scroll', 'click'].forEach(function (ev) { addEventListener(ev, destrava, { capture: true, passive: true }); });
+  // toque: troca para o vídeo inteiro, do começo, com som
+  o.addEventListener('click', function () {
+    completo = true; v.loop = false; v.muted = false; v.preload = 'auto';
+    v.src = v.getAttribute('data-src'); v.load();
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    o.style.display = 'none'; m.style.display = 'none';
+  });
+  // terminou: volta para a prévia sem som
+  v.addEventListener('ended', function () {
+    if (!completo) return; completo = false; delete v.dataset.ok; previa(); o.style.display = ''; m.style.display = '';
+  });
+  // barra fixa aparece depois que o botão do topo sai da tela
+  var f = document.getElementById('fixa'), topo = document.getElementById('cta-topo');
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { f.classList.toggle('on', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(topo);
+  // Neve: flocos brancos de tamanhos variados caindo devagar e balançando (só anima com a seção visível)
+  var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('canvas.neve').forEach(function (cv) {
+    var g = cv.getContext('2d'), fl = [], vis = false, ult = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+    function medir() {
+      var r = cv.parentNode.getBoundingClientRect(); cv.width = r.width * dpr; cv.height = r.height * dpr;
+      var n = Math.round(r.width * r.height / 9000); fl = [];
+      for (var i = 0; i < n; i++) fl.push({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: (0.8 + Math.random() * 2.6) * dpr, v: (14 + Math.random() * 32) * dpr, f: Math.random() * 6, a: 0.45 + Math.random() * 0.5 });
+    }
+    function quadro(t) {
+      if (!vis) return;
+      var dt = ult ? Math.min(0.05, (t - ult) / 1000) : 0; ult = t;
+      g.clearRect(0, 0, cv.width, cv.height);
+      for (var i = 0; i < fl.length; i++) {
+        var p = fl[i]; p.y += p.v * dt; p.x += Math.sin(t / 1600 + p.f) * 0.25 * dpr;
+        if (p.y > cv.height + 6) { p.y = -6; p.x = Math.random() * cv.width; }
+        g.globalAlpha = p.a; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = '#fff'; g.fill();
+      }
+      requestAnimationFrame(quadro);
+    }
+    medir(); window.addEventListener('resize', medir);
+    if (reduz) { vis = true; quadro(0); vis = false; return; }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !vis) { vis = true; ult = 0; requestAnimationFrame(quadro); } vis = v; }).observe(cv.parentNode);
+    else { vis = true; requestAnimationFrame(quadro); }
+  });
+})();
+</script>
+</body>
+</html>

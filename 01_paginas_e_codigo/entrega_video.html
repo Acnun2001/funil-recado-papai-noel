@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Seu recado do Papai Noel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;800&family=Baloo+2:wght@600;800&family=Dancing+Script:wght@600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/recado.css?v=3">
+<style>
+*{box-sizing:border-box}
+/* Tema da página de venda (27/11/2026, pedido do dono): claro, Archivo + Inter, vermelho em relevo, verde do Natal */
+:root{--green:#167a3e;--green-dark:#0b3d20;--green-soft:#e8f5ec;--cream:#fbf7f0;--red:#dc2626;--red-dark:#a51b1b;--ink:#1b211d;--muted:#5d6862;--line:#ece4d6}
+body{margin:0;min-height:100vh;background:radial-gradient(1.2px 1.2px at 50% 50%,rgba(22,122,62,.08) 98%,transparent) 0 0/22px 22px,var(--cream);color:var(--ink);font:400 16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.faixa-top{background:linear-gradient(180deg,var(--green),var(--green-dark));color:#fff;text-align:center;font:800 13.5px Inter,system-ui;padding:9px 12px;letter-spacing:.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+.cab{text-align:center;margin:6px 0 18px}
+.selo-top{display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);color:var(--green);font:800 13px Inter;padding:6px 13px;border-radius:999px;margin-bottom:10px}
+h1{font:900 clamp(28px,6.4vw,44px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px;color:var(--ink);text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.sub{color:var(--muted);margin:0;font-size:16px}
+.abas{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 16px}
+.aba{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font:800 15px Inter;cursor:pointer}
+.aba.on{background:var(--red);border-color:var(--red);color:#fff}
+a.aba{text-decoration:none;display:inline-block}
+.abas-tit{flex-basis:100%;text-align:center;font:800 14px Inter;color:var(--ink);opacity:.75}
+.grade{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+@media (min-width:900px){.grade{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px}.grade .col-a{padding-top:4px}}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.acoes[hidden]{display:none}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 12px;border-radius:14px;border:2px solid var(--line);font:800 15px/1.2 Inter,system-ui;cursor:pointer;text-decoration:none;color:var(--ink);background:#fff;text-align:center;transition:transform .12s,box-shadow .12s}
+.bt:active{transform:translateY(2px)}
+.bt.pri{grid-column:1/-1;background:var(--red);border-color:var(--red);color:#fff;font:900 17px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:17px 14px;box-shadow:0 6px 0 var(--red-dark),0 14px 26px -10px rgba(220,38,38,.55)}
+.bt.pri:active{box-shadow:0 2px 0 var(--red-dark)}
+.bt.zap{grid-column:1/-1;background:#1fa35a;border-color:#1fa35a;color:#fff;box-shadow:0 5px 0 #11632f}
+.bt[hidden]{display:none}
+.caixa{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;box-shadow:0 10px 30px -18px rgba(30,20,10,.25)}
+.caixa h2{margin:0 0 4px;font:900 21px/1.15 Archivo,sans-serif;color:var(--ink)}
+.caixa h2 em{font-style:normal;color:var(--red)}
+.caixa > p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.pres{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px) and (max-width:899px){.pres{grid-template-columns:1fr 1fr}}
+.pre{display:flex;align-items:center;gap:12px;padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--cream);text-decoration:none;color:var(--ink);cursor:pointer;font:inherit;text-align:left;width:100%;transition:border-color .15s,transform .12s}
+.pre:hover{border-color:var(--green)}.pre:active{transform:translateY(2px)}
+.pre .ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:#fff;box-shadow:0 3px 0 var(--line)}
+.pre b{display:block;font:800 15.5px/1.2 Archivo,sans-serif}.pre small{display:block;color:var(--muted);font-size:13px;line-height:1.3;margin-top:2px}
+.pre .ab{margin-left:auto;flex:none;background:var(--green);color:#fff;font:800 13px Inter;padding:7px 12px;border-radius:999px}
+.msg{text-align:center;padding:60px 10px;color:var(--muted)}
+.priv{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}.priv a,.priv .lk{color:var(--muted);text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer;padding:0}
+.dica{color:var(--muted);font-size:13.5px;text-align:center;margin:14px 0 0;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:10px 12px}
+#cert{display:none}
+.rn2-palco{position:relative;height:min(calc(100svh - 170px),720px);min-height:420px;aspect-ratio:9/16;max-width:100%;margin:0 auto;border-radius:24px;overflow:hidden;background:#0b1830;border:5px solid #fff;box-shadow:0 22px 44px -16px rgba(11,61,32,.45)}
+.rn2-palco canvas{width:100%;height:100%;display:block}
+.rn-play{z-index:5}
+.caixa .acoes{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.caixa .bt.pri{grid-column:auto}
+/* suporte no WhatsApp (27/11/2026, pedido do dono): botão flutuante + cartão "Teve algum problema?" */
+.zap-flut{position:fixed;right:16px;bottom:16px;z-index:50;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);animation:zapPulo 2.6s ease-in-out infinite}
+.zap-flut svg{width:34px;height:34px;fill:#fff}
+@keyframes zapPulo{0%,80%,100%{transform:none}88%{transform:translateY(-5px)}}
+/* janela de confirmação da correção (01/12/2026) */
+.jan{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:0;border-radius:24px;padding:24px 20px 18px;margin:auto;color:#2b1a0a;background:#fff;font:500 15.5px/1.5 Inter,sans-serif;box-shadow:0 24px 70px rgba(30,12,0,.35)}
+.jan::backdrop{background:rgba(26,12,4,.62)}
+.jan-ic{display:block;font-size:38px;line-height:1;text-align:center}.jan h2{font:800 23px/1.2 Archivo,sans-serif;text-align:center;margin:10px 0 12px}.jan p{margin:0 0 16px;text-align:center}
+.jan dl{margin:0 0 14px;border:1px solid #eadfce;border-radius:16px;overflow:hidden}.jan dl div{display:flex;gap:12px;padding:9px 13px;border-top:1px solid #f1e8da}.jan dl div:first-child{border-top:0}
+.jan dt{flex:0 0 104px;color:#6b5a48}.jan dd{margin:0;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.jan-foto{display:block;width:96px;height:96px;object-fit:cover;border-radius:50%;margin:0 auto 14px;border:3px solid #e3b23c}
+.jan .jan-av{background:#fff4dc;border-radius:14px;padding:12px 14px;text-align:left}
+.jan .bt{width:100%;box-sizing:border-box;margin:0 0 10px}.jan .jan-v{color:#2b1a0a;background:#f3ede4}
+.ajuda{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:14px}
+.ajuda .ic{flex:none;font-size:30px}.ajuda b{display:block;font:800 15.5px/1.2 Archivo,sans-serif}.ajuda small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
+.ajuda a{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#fff;font:800 14px Inter;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 0 #1a9c4d}
+@media (max-width:420px){.ajuda{flex-wrap:wrap}.ajuda a{margin-left:0;width:100%;justify-content:center}}
+/* recompra com 10% (01/12/2026, pedido do dono) */
+.recompra{position:relative;overflow:hidden;margin-top:18px;border-radius:24px;padding:22px 18px 24px;text-align:center;color:#fff;background:radial-gradient(1.6px 1.6px at 50% 50%,rgba(255,255,255,.1) 98%,transparent) 0 0/26px 26px,linear-gradient(160deg,#1c8c49,var(--green-dark));border:2px solid #f0c75e;box-shadow:0 16px 34px -16px rgba(11,61,32,.75)}
+.recompra .rs{display:inline-block;background:#ffd45c;color:#4a2b00;font:900 14px Archivo,sans-serif;letter-spacing:.03em;padding:7px 14px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 3px 0 #c8941b}
+.recompra h2{margin:14px 0 6px;font:900 25px/1.15 Archivo,sans-serif;text-wrap:balance}.recompra p{margin:0 auto 18px;max-width:34em;font-size:15.5px;line-height:1.45}
+.recompra a{position:relative;display:block;overflow:hidden;text-wrap:balance;background:var(--red);color:#fff;font:900 18px/1.2 Archivo,sans-serif;text-decoration:none;padding:18px 14px;border-radius:16px;box-shadow:0 6px 0 var(--red-dark);animation:rcPulsa 1.5s ease-in-out infinite}
+.recompra a::after{content:"";position:absolute;inset:0 auto 0 0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-120%);animation:rcBrilho 3s ease-in-out infinite}
+.recompra a:active{box-shadow:0 2px 0 var(--red-dark);animation:none;transform:translateY(4px)}.recompra a:focus-visible{outline:3px solid #ffd45c;outline-offset:3px}
+@keyframes rcPulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.035);box-shadow:0 6px 0 var(--red-dark),0 0 0 9px rgba(255,212,92,.24)}}
+@keyframes rcBrilho{0%,55%{transform:translateX(-120%)}100%{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){.zap-flut,.recompra a,.recompra a::after{animation:none}}
+@media print{
+  body{background:#fff}.wrap>*:not(#cert),.faixa-top,.zap-flut{display:none!important}
+  @page{size:A4 portrait;margin:0}
+  /* certificado colorido (27/11/2026, igual ao do quiz/anúncio): moldura vermelha e verde, azevinhos, Papai Noel, rena e presentes */
+  #cert{display:flex!important;position:relative;flex-direction:column;align-items:center;text-align:center;width:210mm;height:297mm;padding:30mm 18mm 0;overflow:hidden;
+    background:radial-gradient(circle at 50% 30%,#fffaf0,#fbeacb);border:9mm solid #c8102e;outline:3mm solid #1f7a3e;outline-offset:-12mm;color:#3b1d0c;font-family:system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cert .az{position:absolute;top:2mm;width:30mm}#cert .az.e{left:2mm;transform:scaleX(-1)}#cert .az.d{right:2mm}
+  #cert .pn{font:800 15pt system-ui;letter-spacing:.3em;color:#1f7a3e;margin:6mm 0 0;text-transform:uppercase}
+  #cert h3{font:800 40pt/1.05 system-ui;margin:3mm 0 4mm;color:#c8102e}
+  #cert .fx{display:inline-block;background:#1f7a3e;color:#fff;font:800 14pt system-ui;padding:3mm 9mm;border-radius:99px;margin-bottom:8mm}
+  #cert p{font-size:17pt;margin:2mm 0}
+  #cert .n{font:800 56pt/1.1 system-ui;margin:5mm 0;color:#c8102e;border-bottom:1mm dashed #e3b23c;padding:0 8mm 3mm}
+  #cert .rod{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10mm;padding:0 10mm}
+  #cert .ass{font:700 26pt "Dancing Script",cursive;color:#c8102e;border-top:.5mm solid #3b1d0c;padding-top:2mm}#cert .ass small{display:block;font:600 10pt system-ui;color:#6b5a48}
+  #cert .s{width:42mm;height:42mm;border-radius:50%;background:radial-gradient(#fff1b8,#e3b23c 60%,#a8741a);display:flex;align-items:center;justify-content:center;font:800 13pt/1.2 system-ui;color:#5a1a0a;box-shadow:0 0 0 2mm #c8102e;transform:rotate(-8deg)}
+  #cert .bx{position:absolute;bottom:4mm}#cert .bx.no{left:6mm;width:52mm}#cert .bx.pr{left:50%;transform:translateX(-50%);width:58mm}#cert .bx.re{right:6mm;width:46mm}
+}
+</style>
+</head>
+<body>
+<div class="faixa-top">🎄 Direto do Polo Norte para a sua família</div>
+<div class="wrap">
+  <div class="cab"><span class="selo-top">🎅 Recado do Papai Noel</span><h1 id="tit">O seu recado <em>chegou!</em></h1><p class="sub" id="sub">Abrindo o correio do Polo Norte...</p></div>
+  <div class="abas" id="abas" hidden></div>
+  <div class="grade">
+    <div class="col-v"><div id="area"><div class="msg" id="msg">Carregando...</div></div></div>
+    <div class="col-a">
+      <div class="acoes" id="acoes" hidden>
+        <button class="bt pri" id="b-baixar" hidden>⬇️ Baixar o vídeo</button>
+        <button class="bt zap" id="b-wa-refazer" hidden>📲 Gerar de novo e mandar no WhatsApp</button>
+        <a class="bt zap" id="b-zap" target="_blank" rel="noopener">💬 Enviar o link pelo WhatsApp</a>
+        <button class="bt" id="b-tela">⛶ Tela cheia</button>
+        <button class="bt" id="b-editar">✏️ Corrigir os dados</button>
+        <button class="bt" id="b-cert" hidden>🖨️ Certificado</button>
+      </div>
+      <div class="caixa" id="adic" hidden></div>
+      <div class="recompra" id="recompra" hidden><span class="rs">🎁 10% DE DESCONTO</span><h2>Faça o Natal de outra criança mais feliz!</h2><p>Crie mais um vídeo do Papai Noel. O desconto já está aplicado.</p><a id="b-recompra" href="https://recado-papai-noel.mundocentral.online/quiz-recompra?utm_source=recompra_pagina&amp;utm_medium=pagina&amp;utm_campaign=recompra&amp;utm_content=recompra_pagina">🎅 Quero meu vídeo com 10% OFF</a></div>
+      <div class="ajuda" id="ajuda"><span class="ic">🙋</span><span><b>Teve algum problema?</b><small>Não conseguiu baixar, algo saiu errado ou ficou com dúvida? Chama a gente no WhatsApp que resolvemos rapidinho.</small></span><a class="zap-link" href="#" target="_blank" rel="noopener">💬 Falar com o suporte</a></div>
+      <p class="priv" id="priv" hidden><button type="button" class="lk" id="b-apagar-foto" hidden>🗑️ Apagar a foto da criança</button><span id="priv-sep" hidden> · </span><a href="/privacidade" target="_blank" rel="noopener">Privacidade e uso das fotos</a></p>
+      <p class="dica" id="dica" hidden>📺 Dica: abra este mesmo link na TV (navegador da Smart TV) ou espelhe o celular. Guarde o link: ele também chegou no seu e-mail.</p>
+    </div>
+  </div>
+  <div class="caixa" id="editor" hidden></div>
+  <div id="cert"></div>
+</div>
+<a class="zap-flut zap-link" href="#" target="_blank" rel="noopener" aria-label="Falar com o suporte no WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 1.9 6.8L3 29l6.8-2.2c1.9 1 4 1.6 6.2 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4a10.4 10.4 0 0 1-1.7-5.7C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<!-- Mesmos scripts que o quiz usa (servidor do pacote original): cenas, vozes e enfeites vêm de lá. -->
+<script src="https://recado.mundocentral.online/carregando.js?v=2"></script>
+<script src="https://recado.mundocentral.online/form.js?v=5"></script>
+<script src="https://recado.mundocentral.online/player.js?v=3"></script>
+<script src="https://recado.mundocentral.online/player2.js?v=20"></script>
+<script>
+(function () {
+  'use strict';
+  // WhatsApp do SEU suporte, só números com DDI e DDD (ex.: '5511999999999'). Vazio = os botões de suporte somem.
+  var SUPORTE = '';
+  var DECO = 'https://recado.mundocentral.online/media/recado/deco/';
+  var P = new URLSearchParams(location.search), r = P.get('r') || '';
+  try { if (/^[a-f0-9]{24}$/.test(r)) localStorage.setItem('recado_r', r); else r = localStorage.getItem('recado_r') || ''; } catch (e) {}
+  var $ = function (s) { return document.getElementById(s); };
+  var dados, rec, atual = 0, player = null, tentativas = 0, carregando = null, refazendo = false;
+  if (r && !P.get('r')) history.replaceState(null, '', '?r=' + r);
+  if (/^[a-f0-9]{24}$/.test(r)) carregando = RecadoCarregando.mostrar(null, { minimo: 3800, instantaneo: true });
+  function fecharCarregando() { if (carregando) { carregando.sumir(); carregando = null; } }
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (x) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[x]; }); }
+  function msg(t) { $('area').innerHTML = '<div class="msg">' + t + '</div>'; }
+  function api(acao, corpo) {
+    return fetch('/api/' + acao + (corpo ? '' : '?r=' + r), corpo ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) } : { cache: 'no-store' })
+      .then(function (x) { return x.json(); });
+  }
+  if (!/^[a-f0-9]{24}$/.test(r)) { msg('Não achamos o seu recado neste aparelho. Abra o link que chegou no seu e-mail.'); $('sub').textContent = ''; return; }
+
+  /* aparelho e navegador (27/11/2026): grava no servidor quem abriu/baixou e se deu erro, para entender falhas */
+  function log(ev, m) { try { var b = JSON.stringify({ r: r, ev: ev, msg: m || '' }); if (navigator.sendBeacon) navigator.sendBeacon('/api/log', new Blob([b], { type: 'application/json' })); else fetch('/api/log', { method: 'POST', body: b, keepalive: true }); } catch (e) {} }
+  var UA = navigator.userAgent || '', NAV_APP = /; wv\)|FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok/i.test(UA),
+      // Navegador de dentro do WhatsApp no Android ("WA4A/" no fim, sem "; wv)"): window.print() não faz nada nele (28/11/2026,
+      // cliente tocou 23 vezes em Imprimir do certificado). Só para imprimir; o download do MP4 segue como está.
+      SEM_PRINT = NAV_APP || /WA4A\/|WhatsApp/i.test(UA), ANDROID = /Android/i.test(UA);
+  var logouAbriu = false;
+  function carregar() {
+    return Promise.all([dados ? dados : fetch('/dados.json', { cache: 'no-cache' }).then(function (x) { return x.json(); }), api('ver')]).then(function (v) {
+      dados = v[0]; rec = v[1];
+      if (!rec.ok) { fecharCarregando(); msg('Não achamos este recado. Confira o link do e-mail.'); return; }
+      if (!rec.pago) {
+        fecharCarregando();
+        if (tentativas++ < 30) { msg('Confirmando o pagamento com o Polo Norte... ✨'); setTimeout(carregar, 2000); return; }
+        msg('O pagamento ainda não foi confirmado. Se você já pagou, espere 1 minuto e atualize a página.'); return;
+      }
+      // Pago e ainda sem nenhuma criança (30/11/2026: as respostas do quiz não foram salvas): abre o formulário, sem cobrar.
+      if (!rec.criancas.length) { fecharCarregando(); preencher(); return; }
+      // gravador (gravar=1&c=N): abre direto na criança N do recado
+      if (P.get('gravar') === '1' && !logouAbriu) { var ci = +P.get('c') || 0; if (rec.criancas[ci]) atual = ci; }
+      if (!logouAbriu) { logouAbriu = true; log('abriu', (rec.plano || '') + (rec.mp4 ? ' mp4' : '') + (NAV_APP ? ' navegador-de-app' : '')); }
+      var c0 = rec.criancas[atual] || rec.criancas[0] || {};
+      var tit = refazendo ? 'O Noel está refazendo<br>o recado ' + (c0.genero === 'f' ? 'da ' : 'do ') + String(c0.nome || '').split(' ')[0] : null;
+      if (!carregando) carregando = RecadoCarregando.mostrar(null, { nome: c0.nome, genero: c0.genero, minimo: 3800, titulo: tit });
+      else carregando.texto(c0.nome, c0.genero, tit);
+      montar();
+    }).catch(function () { fecharCarregando(); msg('Sem conexão. Atualize a página.'); });
+  }
+
+  function montar() {
+    $('sub').textContent = rec.criancas.length > 1 ? 'Escolha a criança e aperte o play' : 'Aperte o play e chame a criança!';
+    var cc = rec.criancas[atual] || rec.criancas[0] || {};
+    $('tit').innerHTML = 'O recado ' + (cc.genero === 'f' ? 'da ' : 'do ') + esc(String(cc.nome || '').split(' ')[0]) + ' <em>chegou!</em>';
+    var abas = $('abas');
+    // Recados de outras compras da mesma pessoa (uma compra por criança, 28/11/2026): aparecem como abas que abrem o link de cada um.
+    var irm = (rec.irmaos || []).filter(function (x) { return /^[a-f0-9]{24}$/.test(x.r); });
+    abas.hidden = rec.criancas.length < 2 && rec.limite < 2 && !irm.length;
+    abas.innerHTML = (irm.length ? '<div class="abas-tit">🎅 Seus recados</div>' : '') +
+      rec.criancas.map(function (c, i) { return '<button class="aba' + (i === atual ? ' on' : '') + '" data-i="' + i + '">' + c.nome + '</button>'; }).join('') +
+      irm.map(function (x) { return x.nomes.map(function (n) { return '<a class="aba" href="/?r=' + x.r + '">' + esc(n) + '</a>'; }).join(''); }).join('') +
+      (rec.criancas.length < rec.limite ? '<button class="aba" data-novo="1">+ Adicionar criança</button>' : '');
+    abas.querySelectorAll('[data-i]').forEach(function (b) { b.onclick = function () { atual = +b.dataset.i; var cx = rec.criancas[atual]; carregando = RecadoCarregando.mostrar(null, { nome: cx.nome, genero: cx.genero, minimo: 1800 }); montar(); }; });
+    var nv = abas.querySelector('[data-novo]'); if (nv) nv.onclick = function () { editar(rec.criancas.length); };
+    var c = rec.criancas[atual];
+    var v2 = rec.versao === 2, P = v2 ? RecadoNoel2 : RecadoNoel;
+    $('area').innerHTML = '<div class="' + (v2 ? 'rn2-palco' : 'rn-palco') + '" id="palco"><button class="rn-play" id="play" hidden><span class="b"></span><span>Abrir o recado</span></button></div>';
+    if (player) player.parar();
+    P.criar($('palco'), { crianca: c, dados: dados, previa: false, curto: v2 && rec.plano === 'basico' && ((rec.curto_novo || [])[atual] ? 2 : 1), aoFim: function () { $('play').hidden = false; $('play').lastChild.textContent = 'Assistir de novo'; } })
+      .then(function (p) {
+        player = p;
+        // Gravador da VPS (ferramentas/render-recado): no Linux o Chrome não tem codificador AAC; ele chama o exportador direto.
+        if (new URLSearchParams(location.search).get('gravar') === '1') window.__recadoPlayer = p;
+        $('play').onclick = function () { $('play').hidden = true; p.tocar(); };
+        var ld = carregando; carregando = null; refazendo = false;
+        (ld ? ld.concluir() : Promise.resolve()).then(function () { $('play').hidden = false; });
+      });
+    $('acoes').hidden = false; $('dica').hidden = false;   // bloco de recompra com desconto fica escondido (não há cupom configurado)
+    $('priv').hidden = false; $('b-apagar-foto').hidden = $('priv-sep').hidden = !(rec.pago && c && c.tem_foto);
+    // Pedido (para a equipe ler) + código do vídeo (8 primeiros caracteres do link pessoal): nome de criança repete e o número do
+    // pedido é sequencial (dá para chutar); o código não. A Cecília acha o recado por ele (core/zap/ia.php, zap_recado_citado).
+    var ped = (rec.pedidos || []).slice(-1)[0] || '';
+    var zapTxt = 'Oi! Preciso de ajuda com o meu vídeo do Papai Noel.' + (ped ? ' Pedido: ' + ped + ' ·' : '') + ' Código do vídeo: ' + r.slice(0, 8);
+    document.querySelectorAll('.zap-link').forEach(function (a) { if (!SUPORTE) { a.hidden = true; a.style.display = 'none'; return; } a.href = 'https://wa.me/' + SUPORTE + '?text=' + encodeURIComponent(zapTxt); a.onclick = function () { log('suporte', ''); }; });
+    if (!SUPORTE) $('ajuda').hidden = true;
+    $('b-zap').href = 'https://wa.me/?text=' + encodeURIComponent('🎅 Recado do Papai Noel para ' + c.nome + ': ' + location.origin + '/?r=' + r);
+    $('b-cert').hidden = rec.plano === 'basico';
+    // Presentes (27/11/2026): certificado (plano completo) + adicionais comprados, em cartões. /extra/{tipo}
+    var ad = (rec.adicionais || []).filter(function (x) { return x !== 'whatsapp'; }), n1 = esc(String(c.nome || '').split(' ')[0]), od = c.genero === 'f' ? 'da ' : 'do ';
+    var NM = { colorir: ['🖍️', 'Livro de Colorir', '10 desenhos de Natal para pintar'], carta: ['💌', 'Carta do Papai Noel', 'Escrita para ' + n1 + ', para imprimir'], historia: ['📖', 'História do Polo Norte', n1 + ' e a Estrela do Natal'] };
+    // Certificado: impresso pela própria página (b-cert). Os PDFs dos adicionais (/extra/...) eram gerados pelo servidor original.
+    var cartoes = (rec.plano !== 'basico' ? ['<a class="pre" id="p-cert" href="#"><span class="ic">🏅</span><span><b>Certificado oficial</b><small>Lista dos Bem-Comportados</small></span><span class="ab">Baixar PDF</span></a>'] : [])
+      .concat(ad.map(function (k) { return '<a class="pre" href="/extra/' + k + '?r=' + r + '&i=' + atual + '"><span class="ic">' + NM[k][0] + '</span><span><b>' + NM[k][1] + '</b><small>' + NM[k][2] + '</small></span><span class="ab">Baixar PDF</span></a>'; }));
+    $('adic').hidden = !cartoes.length;
+    $('b-cert').hidden = true;
+    $('b-baixar').hidden = v2 ? !rec.pago : rec.plano !== 'familia';   // v2: grava o MP4 no próprio aparelho
+    mostrarWaRefazer();
+    if (cartoes.length) {
+      $('adic').innerHTML = '<h2>🎁 Os presentes ' + od + '<em>' + n1 + '</em></h2><p>Feitos com o nome ' + od + n1 + '. Toque para ver e baixar o PDF (para imprimir em A4).</p><div class="pres">' + cartoes.join('') + '</div>';
+      var pc = $('p-cert'); if (pc) pc.onclick = function (e) { e.preventDefault(); $('b-cert').onclick(); };
+    }
+  }
+
+  $('b-recompra').onclick = function () { log('recompra', ''); };   // só conta o toque; o link abre normal
+  $('b-tela').onclick = function () { var p = $('palco'); if (!p) return; (p.requestFullscreen || p.webkitRequestFullscreen || function () {}).call(p); };
+  $('b-cert').onclick = function () {
+    if (SEM_PRINT && !avisouPrint) { avisouPrint = true; log('certificado_app', ''); avisoApp(true); return; }
+    var c = rec.criancas[atual], ano = new Date().getFullYear();
+    var D = DECO;
+    $('cert').innerHTML = '<img class="az e" src="' + D + 'azevinho.png" alt=""><img class="az d" src="' + D + 'azevinho.png" alt=""><p class="pn">Polo Norte</p><h3>Certificado Oficial</h3><span class="fx">Lista dos Bem-Comportados</span>' +
+      '<p>O Papai Noel certifica que</p><div class="n">' + c.nome + '</div><p>' + (c.genero === 'f' ? 'é uma menina muito bem-comportada' : 'é um menino muito bem-comportado') +
+      '</p><p>e está na Lista das Crianças Bem-Comportadas do Natal de ' + ano + '!</p><div class="rod"><span class="ass">Papai Noel<small>assinatura</small></span><span class="s">★ APROVADO ★<br>' + ano + '</span></div>' +
+      '<img class="bx no" src="' + D + 'papai-noel.png" alt=""><img class="bx pr" src="' + D + 'presentes.png" alt=""><img class="bx re" src="' + D + 'rena.png" alt="">';
+    log('certificado', '');
+    setTimeout(function () { window.print(); }, 700);   // espera as figuras carregarem
+  };
+  /* Baixar (28/11/2026, decisão do dono): todo recado pago ganha o MP4 pronto, gravado na nuvem (fila /api/fila-mp4). O botão
+     só baixa o arquivo; o celular não grava mais. Ainda não ficou pronto (acabou de pagar ou corrigiu os dados): espera aqui. */
+  $('b-baixar').onclick = function () {
+    if (!player) return;
+    // Sem o gravador na nuvem do servidor original: o próprio aparelho monta o MP4 (player.exportar + Mediabunny).
+    if (NAV_APP && !avisouApp) { avisouApp = true; log('baixar_app', ''); avisoApp(); return; }
+    if (player.exportar) { baixarV2(); return; }
+    alertar('Não foi possível gravar o vídeo neste aparelho. Tente em outro navegador (Chrome ou Safari). O link continua funcionando.');
+  };
+  /* Vídeo que já saiu do site (02/12/2026, pedido do dono): grava de novo e manda no WhatsApp do pedido, UMA vez por vídeo, sem
+     gastar a correção. O servidor confere a vez (POST /api/preparar?wa=1); o Baixar continua funcionando junto. */
+  var waPedido = {};
+  function mostrarWaRefazer() {
+    var b = $('b-wa-refazer'); if (!b) return;
+    b.hidden = P.get('gravar') === '1' || $('b-baixar').hidden || !(rec.vencidos || [])[atual] || !!(rec.mp4s || [])[atual] || !!waPedido[atual];
+  }
+  $('b-wa-refazer').onclick = function () {
+    var b = this, eu = atual, txt = b.textContent;
+    b.disabled = true; b.textContent = '⏳ Pedindo...';
+    log('wa_refazer', String(eu));
+    fetch('/api/preparar?r=' + r + '&i=' + eu + '&wa=1', { method: 'POST' }).then(function (x) { return x.json(); }).then(function (j) {
+      b.disabled = false; b.textContent = txt;
+      if (!j || !j.ok) { alertar(j && /^Muitos/.test(j.error || '') ? j.error : 'Não conseguimos pedir agora. Tente de novo em alguns minutos ou chame a gente no WhatsApp.'); return; }
+      waPedido[eu] = true; mostrarWaRefazer();
+      alertar(j.pronto ? 'O vídeo já está pronto: toque em Baixar.' : j.wa ? '✅ Pedido feito! Estamos gravando o vídeo de novo e vamos mandar no WhatsApp do pedido assim que ficar pronto (alguns minutos).'
+        : 'Este vídeo já foi pedido no WhatsApp antes. Ele está sendo gravado de novo: deixe esta página aberta e toque em Baixar quando ficar pronto.');
+      if (!j.pronto && !esperando) esperarMp4(true);
+    }).catch(function () { b.disabled = false; b.textContent = txt; alertar('Sem conexão. Tente de novo.'); });
+  };
+  var esperando = false;
+  function esperarMp4(jaPedido) {
+    if (esperando) return;
+    esperando = true;
+    var b = $('b-baixar'), eu = atual, n = 0, txt = b.textContent;
+    var venc = !!(rec.vencidos || [])[eu];
+    b.disabled = true; b.textContent = venc ? '⏳ Estamos preparando o seu vídeo...' : '⏳ O Noel está terminando o seu vídeo...';
+    // Vídeo novo (02/12/2026, pedido do dono): o "vídeo para todos" manda o MP4 no WhatsApp quando fica pronto. Vencido: só pelo botão.
+    if (!jaPedido) alertar(venc ? 'O seu vídeo fica pronto em alguns minutos. Pode deixar esta página aberta: o botão avisa quando terminar.' + (!$('b-wa-refazer').hidden ? ' Se preferir, toque em "Gerar de novo e mandar no WhatsApp".' : '')
+      : 'O seu vídeo está sendo gerado e fica pronto em cerca de 1 minuto. Assim que ficar pronto, a gente manda no seu WhatsApp. Se preferir, deixe esta página aberta: o botão avisa quando terminar.');
+    if (!jaPedido) log(venc ? 'baixar_refazer' : 'baixar_espera', String(eu));
+    var teto = venc ? 240 : 72;   // vencido: até 20 min (a regravação espera os vídeos novos); novo: 6 min
+    function falhou(t) { esperando = false; b.disabled = false; b.textContent = txt; alertar(t); }
+    // Passou do prazo de 1 dia: pede para gravar de novo e espera aqui, como no vídeo novo.
+    if (venc && !jaPedido) fetch('/api/preparar?r=' + r + '&i=' + eu, { method: 'POST' }).then(function (x) { return x.json(); }).then(function (j) {
+      if (j && j.ok) olhar(); else falhou(j && /^Muitos/.test(j.error || '') ? j.error : 'Não conseguimos preparar o vídeo agora. Tente de novo em alguns minutos ou chame a gente no WhatsApp.');
+    }).catch(function () { falhou('Sem conexão. Tente de novo.'); });
+    else olhar();
+    function olhar() {
+      api('ver').then(function (v) {
+        if (v && v.mp4s) { rec.mp4s = v.mp4s; rec.vencidos = v.vencidos; }
+        if ((rec.mp4s || [])[eu]) {
+          esperando = false; b.disabled = false; b.textContent = '✅ Vídeo pronto! Toque para baixar'; $('dica').hidden = true; mostrarWaRefazer(); return;
+        }
+        if (++n < teto) setTimeout(olhar, 5000);
+        else { esperando = false; b.disabled = false; b.textContent = txt; alertar('O vídeo está demorando mais que o normal. Tente de novo em alguns minutos ou chame a gente no WhatsApp.'); }
+      }).catch(function () { if (++n < teto) setTimeout(olhar, 5000); else { esperando = false; b.disabled = false; b.textContent = txt; } });
+    }
+  }
+  /* Navegador de dentro do Instagram/Facebook/WhatsApp não salva arquivo: manda abrir no navegador de verdade */
+  var avisouApp = false;
+  // imprimir = true: aviso do certificado (imprimir/salvar PDF). Senão, do vídeo. "Tentar aqui mesmo" segue o caminho normal.
+  function avisoApp(imprimir) {
+    var ed = $('editor');
+    var intent = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;end';
+    var oque = imprimir ? 'imprimir ou salvar o certificado em PDF' : 'salvar vídeos', bt = imprimir ? 'Imprimir' : 'Baixar o vídeo';
+    ed.hidden = false;
+    ed.innerHTML = '<h2>📲 Para ' + (imprimir ? 'imprimir' : 'baixar') + ', abra no navegador</h2><p style="margin:0 0 12px">Este link abriu dentro de outro aplicativo (WhatsApp, Instagram…), que não deixa ' + oque + '. ' +
+      (ANDROID ? 'Toque no botão abaixo para abrir no <b>Chrome</b> e depois em <b>' + bt + '</b>.' : 'Toque nos <b>três pontinhos</b> (ou no ícone de compartilhar) e escolha <b>Abrir no Safari</b>. Depois toque em <b>' + bt + '</b>.') + '</p>' +
+      '<div class="acoes">' + (ANDROID ? '<a class="bt pri" href="' + intent + '">🌐 Abrir no Chrome</a>' : '') +
+      '<button class="bt" id="v-tentar" style="color:#2b1a0a;background:#eee">Tentar aqui mesmo</button></div>';
+    ed.scrollIntoView({ behavior: 'smooth' });
+    $('v-tentar').onclick = function () { ed.hidden = true; if (imprimir) { avisouPrint = true; $('b-cert').onclick(); } else $('b-baixar').onclick(); };   // MP4 pronto (não grava mais no celular)
+  }
+  var avisouPrint = false;
+  /* Baixar (v2): o aparelho monta o MP4 quadro a quadro (player.exportar + Mediabunny) e oferece "Salvar no celular". */
+  function baixarV2() {
+    var c = rec.criancas[atual], t0 = Date.now(), nome1 = String(c.nome || '').split(' ')[0];
+    $('play').hidden = true;
+    var ld = RecadoCarregando.mostrar(null, { minimo: 0, titulo: 'O Noel está gravando<br>o vídeo ' + (c.genero === 'f' ? 'da ' : 'do ') + nome1 });
+    import('/vendor/mediabunny-1.66.5.min.js')
+      .then(function (mb) { return player.exportar(mb, function (x) { ld.progresso(x); }); })
+      .then(function (blob) { var seg = Math.round((Date.now() - t0) / 1000); log('baixar_ok', (blob.size / 1048576).toFixed(1) + ' MB em ' + seg + ' s'); return ld.concluir().then(function () { videoPronto(blob, seg, nome1); }); })
+      .catch(function (e) { log('baixar_erro', (e && e.message) || String(e)); ld.sumir(); $('play').hidden = false; alertar((e && e.message) || 'Não foi possível gravar o vídeo neste aparelho. O link continua funcionando.'); });
+  }
+  function videoPronto(blob, seg, nome1) {
+    var arq = 'recado-papai-noel-' + RecadoNoel2.slug(nome1) + '.mp4', url = URL.createObjectURL(blob), file = null;
+    try { file = new File([blob], arq, { type: 'video/mp4' }); } catch (e) {}
+    var ed = $('editor'); ed.hidden = false;
+    ed.innerHTML = '<h2>🎬 Vídeo pronto!</h2><p style="margin:0 0 12px">' + (blob.size / 1048576).toFixed(1).replace('.', ',') + ' MB · gravado em ' + seg + ' s</p>' +
+      '<div class="acoes"><button class="bt pri" id="v-salvar">📲 Salvar no celular</button><a class="bt" id="v-arq" style="color:#2b1a0a;background:#eee" download="' + arq + '" href="' + url + '">⬇️ Baixar o arquivo</a></div>' +
+      '<p class="dica" style="color:#6b5a48">No iPhone: toque em "Salvar no celular" e escolha <b>Salvar vídeo</b> (vai para o app Fotos) ou mande direto no WhatsApp.</p>';
+    ed.scrollIntoView({ behavior: 'smooth' });
+    $('play').hidden = false;
+    $('v-salvar').onclick = function () {   // precisa ser um toque NOVO: o compartilhar só abre a partir de um toque
+      log('salvar', navigator.canShare ? 'share' : 'link');
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: 'Recado do Papai Noel' }).catch(function () {});
+      else $('v-arq').click();
+    };
+  }
+  function alertar(t) {
+    if (rec && rec.criancas && !rec.criancas.length && $('f')) {   // preenchendo: a dica fica escondida, o erro vai junto do botão
+      var e = $('erro-pr'); if (!e) { e = document.createElement('p'); e.id = 'erro-pr'; e.style.cssText = 'color:#b3122a;font-weight:700;margin:10px 0'; $('f').insertAdjacentElement('afterend', e); }
+      e.textContent = t || 'Não conseguimos salvar agora. Tente de novo.'; return;
+    }
+    $('dica').hidden = false; $('dica').textContent = t;
+  }
+  // Apagar a foto (01/12/2026, pedido do dono): a foto sai dos nossos servidores; o vídeo que a pessoa já tem não muda.
+  $('b-apagar-foto').onclick = function () {
+    var i = atual, c = rec.criancas[i] || {}, n1 = esc(String(c.nome || '').split(' ')[0]);
+    var j = janela('<span class="jan-ic">🗑️</span><h2 id="jan-t">Apagar a foto ' + (c.genero === 'f' ? 'da ' : 'do ') + n1 + '?</h2>' +
+      '<p>A foto sai dos nossos servidores agora e <b>não dá para desfazer</b>. O vídeo que você já baixou ou recebeu continua igual.</p>' +
+      '<p>Depois disso, nesta página, o Papai Noel mostra uma estrela no lugar da foto. O vídeo não é feito de novo.</p>' +
+      '<button class="bt pri" id="jan-sim">Apagar a foto</button><button class="bt jan-v" id="jan-voltar">Voltar</button>');
+    j.querySelector('#jan-voltar').onclick = j.fechar;
+    j.querySelector('#jan-sim').onclick = function () {
+      var b = this; b.disabled = true; b.textContent = 'Apagando...';
+      api('apagar-foto', { r: r, i: i, confirmo: true }).catch(function () { return { ok: false, error: 'Sem conexão. Tente de novo.' }; }).then(function (x) {
+        log('apagar_foto', x && x.ok ? 'ok' : String((x && x.error) || 'erro').slice(0, 60));
+        j.fechar();
+        var k = janela(x && x.ok ? '<span class="jan-ic">✅</span><h2 id="jan-t">Pronto! A foto foi apagada.</h2><p>O vídeo que você já tem continua igual.</p><button class="bt jan-v" id="jan-voltar">OK</button>'
+          : '<span class="jan-ic">⚠️</span><h2 id="jan-t">Não deu para apagar agora</h2><p>' + esc((x && x.error) || 'Tente de novo em instantes.') + '</p><button class="bt jan-v" id="jan-voltar">Voltar</button>', x && x.ok ? function () { location.reload(); } : null);
+        k.querySelector('#jan-voltar').onclick = k.fechar;
+      });
+    };
+  };
+  $('b-editar').onclick = function () { var c = rec.criancas[atual]; if (c && c.pode_corrigir === false) semCorrecao(); else editar(atual); };
+
+  /* Uma correção por criança pela página (01/12/2026). Janela de verdade: foco preso, Esc fecha e o foco volta. */
+  function janela(html, aoFechar) {
+    var antes = document.activeElement, j = document.createElement('dialog');
+    j.className = 'jan'; j.setAttribute('aria-labelledby', 'jan-t'); j.innerHTML = html;
+    document.body.appendChild(j);
+    j.addEventListener('close', function () { j.remove(); if (antes && antes.focus) antes.focus(); if (aoFechar) aoFechar(); });
+    j.fechar = function () { if (j.open && j.close) j.close(); else j.dispatchEvent(new Event('close')); };
+    if (j.showModal) j.showModal(); else j.setAttribute('open', '');   // navegador antigo: abre sem prender o foco
+    var v = j.querySelector('#jan-voltar'); if (v) v.focus({ preventScroll: true });
+    j.scrollTop = 0;   // o nome da criança aparece primeiro, mesmo em tela pequena
+    return j;
+  }
+  function zapCorrigir() {   // com "corrigir" no texto, o suporte lê o pedido em vez de reenviar o vídeo
+    var ped = (rec.pedidos || []).slice(-1)[0] || '';
+    if (!SUPORTE) return '#';
+    return 'https://wa.me/' + SUPORTE + '?text=' + encodeURIComponent('Oi! Quero corrigir o meu vídeo do Papai Noel.' + (ped ? ' Pedido: ' + ped + ' ·' : '') + ' Código do vídeo: ' + r.slice(0, 8) + '\nO que precisa mudar: ');
+  }
+  function semCorrecao() {
+    var j = janela('<span class="jan-ic">🎅</span><h2 id="jan-t">Precisa corrigir mais alguma coisa?</h2>' +
+      '<p>A correção pelo site já foi usada para este vídeo. Chame a gente no WhatsApp e conte o que está errado. <b>A gente te ajuda!</b></p>' +
+      '<a class="bt zap" id="jan-zap" target="_blank" rel="noopener" href="' + esc(zapCorrigir()) + '">💬 Falar com o suporte</a><button class="bt jan-v" id="jan-voltar">Voltar</button>');
+    j.querySelector('#jan-zap').onclick = function () { log('suporte', 'corrigir'); };
+    j.querySelector('#jan-voltar').onclick = j.fechar;
+  }
+  function confirmarCorrecao(d, i, sim) {
+    var c = d.crianca, a = rec.criancas[i] || {};
+    var rot = function (lista, id) { var x = (dados[lista] || []).filter(function (y) { return y.id === id; })[0]; return x ? x.rotulo : ''; };
+    var tem = function (k) { return Object.prototype.hasOwnProperty.call(c, k) ? c[k] : a[k]; };
+    var completo = rec.plano !== 'basico', surpresa = (tem('presente_modo') || (c.presente === (a.presente || '') ? a.presente_modo : '')) === 'surpresa';
+    var linhas = [['Nome', c.nome], ['Criança', c.genero === 'f' ? 'Menina' : 'Menino'], ['Idade', c.idade ? c.idade + (c.idade === 1 ? ' ano' : ' anos') : 'Não informada']];
+    if (completo) linhas.push(['Foto', d.foto ? 'Foto nova ✅' : a.tem_foto ? 'A mesma foto' : 'Sem foto'],
+      ['Conquistas', (c.conquistas || []).map(function (x) { return rot('conquistas', x); }).filter(Boolean).join(', ') || 'Nenhuma'],
+      ['Presente', surpresa ? 'Surpresa' : c.presente || 'Não informado'],
+      ['Combinado', (tem('combinados') || []).map(function (x) { return rot('combinados', x); }).filter(Boolean).join(', ') || 'Nenhum'],
+      ['Quem mandou', rot('remetentes', tem('remetente')) || 'Não informado']);
+    var feito = false;
+    var j = janela('<span class="jan-ic">📝</span><h2 id="jan-t">Está tudo certinho?</h2><dl>' + linhas.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(String(x[1])) + '</dd></div>'; }).join('') + '</dl>' +
+      (d.foto ? '<img class="jan-foto" alt="Foto nova da criança">' : '') +
+      '<p class="jan-av">⚠️ Pelo site, você pode corrigir e refazer este vídeo <b>só uma vez</b>. Confira com calma antes de confirmar.</p>' +
+      '<button class="bt pri" id="jan-sim">Sim, refazer o vídeo</button><button class="bt jan-v" id="jan-voltar">Voltar e conferir</button>');
+    if (d.foto) j.querySelector('.jan-foto').src = d.foto;
+    j.querySelector('#jan-voltar').onclick = j.fechar;
+    j.querySelector('#jan-sim').onclick = function () { if (feito) return; feito = true; j.fechar(); sim(); };
+  }
+
+  function preencher() {
+    $('tit').innerHTML = 'Vamos fazer o <em>seu recado!</em>';
+    $('sub').textContent = 'Seu pagamento já está confirmado. Não precisa pagar de novo.';
+    msg('🙏 Desculpa pelo transtorno! Suas respostas não foram salvas por uma falha nossa.<br><br>Preencha os dados da criança e toque em <b>Salvar</b>. O vídeo fica pronto em alguns minutos.');
+    document.querySelectorAll('.col-v ~ *, #cert, #dica').forEach(function (x) { x.hidden = true; });
+    editar(0); $('cancelar').hidden = true;
+    $('editor').querySelector('h2').innerHTML = 'Dados da criança<br><small style="font-size:15px;color:#1f7a3d">✅ Já está pago, é só preencher</small>';
+    setTimeout(function () { window.scrollTo(0, 0); }, 60);
+  }
+  function editar(i) {
+    var ed = $('editor'), c = rec.criancas[i] || {};
+    ed.hidden = false;
+    ed.innerHTML = '<h2>' + (rec.criancas[i] ? 'Corrigir os dados' : 'Nova criança') + '</h2><div id="f"></div><div class="acoes"><button class="bt pri" id="salvar">Salvar</button><button class="bt" id="cancelar" style="color:#2b1a0a;background:#eee">Cancelar</button></div>';
+    var f = RecadoForm.montar($('f'), { dados: dados, crianca: c, completo: rec.plano !== 'basico' });
+    ed.scrollIntoView({ behavior: 'smooth' });
+    $('cancelar').onclick = function () { ed.hidden = true; };
+    $('salvar').onclick = function () {
+      if (!f.validar()) return;
+      var d = f.ler();
+      if (rec.criancas[i]) confirmarCorrecao(d, i, function () { salvar(d); }); else salvar(d);   // preencher uma vaga vazia não gasta a correção
+    };
+    function salvar(d) {
+      var b = $('salvar'); b.disabled = true; b.textContent = 'Salvando...';
+      api('editar', { r: r, i: i, crianca: d.crianca, foto: d.foto, site: d.site }).then(function (j) {
+        b.disabled = false; b.textContent = 'Salvar';
+        if (j.limite) { if (rec.criancas[i]) rec.criancas[i].pode_corrigir = false; ed.hidden = true; semCorrecao(); return; }
+        if (!j.ok) { f.erros(j.campos); if (!j.campos) alertar(j.error); return; }
+        if (j.igual) { ed.hidden = true; alertar('Nada mudou, então o vídeo continua o mesmo. Você não usou a sua correção.'); return; }
+        if (!rec.criancas.length) { location.reload(); return; }   // primeira criança: a página abre de novo, completa
+        ed.hidden = true; atual = i; tentativas = 0; refazendo = true; window.scrollTo({ top: 0, behavior: 'smooth' }); carregar();
+      }).catch(function () { b.disabled = false; b.textContent = 'Salvar'; alertar('Sem conexão. Atualize a página e confira se a correção foi salva antes de tentar de novo.'); });
+    }
+  }
+  carregar();
+})();
+</script>
+</body>
+</html>
