@@ -353,6 +353,7 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
     it.push([C.plano === 'curto' && !C.upgrade ? 'Recadinho ' + quem : 'Vídeo completo ' + quem, of.preco, of.preco_original || 0]);
     for (var n = 2; n <= C.qtd; n++) { var kb = kidBump(of, n); if (kb) { it.push(['Vídeo ' + ((crianca(n - 1).genero === 'f' ? 'da ' : 'do ') + (primeiroNome(crianca(n - 1)) || n + 'ª criança')), kb.preco, kb.preco_original || 0]); ids.push(kb.id); } }
     bumpsDe(of).forEach(function (b) { if (C.extras.indexOf(b.codigo) >= 0) { it.push([b.titulo, b.preco, b.preco_original || 0]); ids.push(b.id); } });
+    if (of.taxa > 0) it.push([of.taxa_titulo || 'Taxa da plataforma de pagamento', of.taxa, 0]);   // a Disrupty soma essa taxa ao Pix
     var total = it.reduce(function (a, x) { return a + x[1]; }, 0), cheio = it.reduce(function (a, x) { return a + Math.max(x[1], x[2] || 0); }, 0);
     return { of: of, it: it, ids: ids, total: total, cheio: cheio, desconto: cheio - total };
   }

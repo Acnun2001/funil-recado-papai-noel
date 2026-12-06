@@ -1,7 +1,7 @@
 // POST /api/pedido — cria a venda Pix na Disrupty e devolve o Pix para o quiz mostrar.
 // O preço é sempre o do servidor (config.mjs); o que o navegador manda serve só para escolher a oferta e os adicionais.
 import QRCode from 'qrcode';
-import { oferta, offerIdDisrupty, adicional, PIX_EXPIRA_MIN } from '../lib/config.mjs';
+import { oferta, offerIdDisrupty, adicional, PIX_EXPIRA_MIN, PRODUTO_ID_DISRUPTY, TAXA_PIX } from '../lib/config.mjs';
 import { criarVendaPix } from '../lib/disrupty.mjs';
 import { json, lerCorpo, novoCodigo, codigoValido, lerRecado, salvarRecado, lerPedido, salvarPedido, pedidos, cpfValido, conferirPedido } from '../lib/util.mjs';
 
@@ -62,6 +62,7 @@ export default async (req) => {
     externalId: token,
     metadata: { recado: rec.r, oferta: b.oferta },
   };
+  if (PRODUTO_ID_DISRUPTY > 0) corpo.productId = PRODUTO_ID_DISRUPTY;   // toda venda Pix vinculada ao produto 11211
   const offerId = offerIdDisrupty(of);
   if (offerId) corpo.offerId = offerId;
   Object.keys(UTMS).forEach((k) => { const v = txt(b[k] || q.get(k), 200); if (v) corpo[UTMS[k]] = v; });
@@ -93,7 +94,7 @@ export default async (req) => {
 
   const p = {
     token, r: rec.r, saleId: sale.id, oferta: b.oferta, plano: of.plano, qtd, bumps: usados, adicionais,
-    total: sale.totalAmount || totalCentavos, pix, status: 'pendente', assinatura,
+    total: sale.totalAmount || totalCentavos + TAXA_PIX, pix,   // totalAmount da Disrupty já inclui a taxa status: 'pendente', assinatura,
     email, nome, telefone: tel, criadoEm: new Date().toISOString(),
   };
   await salvarPedido(p);

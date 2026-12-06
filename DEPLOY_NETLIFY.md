@@ -53,6 +53,7 @@ Em **Site configuration → Environment variables**:
 | `DISRUPTY_OFFER_CURTO` | id da oferta Recadinho |
 | `DISRUPTY_OFFER_UPGRADE` | id da oferta Upgrade |
 | `WEBHOOK_SECRET` | (opcional) uma senha qualquer, para o webhook |
+| `DISRUPTY_PRODUCT_ID` | (opcional) id do produto enviado em toda venda; sem ela vale `11211` |
 
 Depois de salvar, rode **Deploys → Trigger deploy**.
 

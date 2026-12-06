@@ -30,7 +30,12 @@ export const OFERTAS = {
 };
 
 export const PRODUTO = 'Recado do Papai Noel';
+// Id do produto na Disrupty, enviado em toda venda Pix (campo productId). Pode ser trocado pela variável DISRUPTY_PRODUCT_ID.
+export const PRODUTO_ID_DISRUPTY = parseInt(process.env.DISRUPTY_PRODUCT_ID || '11211', 10);
 export const PIX_EXPIRA_MIN = 30;
+// Taxa que a Disrupty acrescenta ao Pix (centavos). Só para MOSTRAR no resumo do quiz: a Disrupty soma sozinha
+// (customerFeeAmount); por isso ela NÃO entra no "amount" enviado, senão o cliente pagaria a taxa duas vezes.
+export const TAXA_PIX = 98;
 
 export function oferta(codigo) {
   return Object.prototype.hasOwnProperty.call(OFERTAS, codigo) ? OFERTAS[codigo] : null;
