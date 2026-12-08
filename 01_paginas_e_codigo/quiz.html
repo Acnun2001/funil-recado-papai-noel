@@ -592,7 +592,7 @@ src="https://www.facebook.com/tr?id=1693106755686196&ev=PageView&noscript=1"
       return '<div class="pago"><span class="grande">🎉</span><h1>Pagamento aprovado!</h1><p class="sub">O vídeo d' + o() + ' ' + nomeTxt() + ' está liberado. Mandamos o link para ' + esc(C.email) + ' também.</p>' +
         (C.qtd > 1 ? '<p class="sub">Os vídeos ' + nomesDaCompra() + ' estão no mesmo link: é só tocar no nome no alto do vídeo.</p>' : '') +
         noelVid('s9-tchau', true) + '</div>';
-    }, ligar: function () { esquecerPix(); som('festa'); compraPixel(); }, botao: function () { return '▶ Assistir ao vídeo agora'; }, acao: function () { location.href = '/?r=' + token; }, verde: true },
+    }, ligar: function () { esquecerPix(); som('festa'); }, botao: function () { return '▶ Assistir ao vídeo agora'; }, acao: function () { location.href = '/?r=' + token; }, verde: true },
   ];
   var TOTAL = 8;
   // Nº da etapa no MuskPage (eventos.etapa). 1 = visita (automático). Crianças a mais: +100 / +200. Os nomes ficam no
@@ -629,14 +629,7 @@ src="https://www.facebook.com/tr?id=1693106755686196&ev=PageView&noscript=1"
      ("begin_checkoutt") nunca disparava, e sem IC a Stape não grava a ficha do visitante: a compra não ia para a Meta.
      Agora o quiz empurra "quiz_checkout" (acionador do GTM web ligado às tags de IC da Meta, GA4/servidor e TikTok)
      uma vez por sessão: ao entrar na escolha do plano (depois de "Quero o vídeo") ou, se faltou, ao gerar o Pix. */
-  /* Purchase no Pixel da Meta: uma vez por pedido (a tela de pago pode abrir de novo ao recarregar) */
-  function compraPixel() {
-    try {
-      var tk = (C.pedido && C.pedido.token) || token, k = 'recado_compra_' + tk;
-      if (!tk || localStorage.getItem(k)) return; localStorage.setItem(k, '1');
-      if (window.fbq) fbq('track', 'Purchase', { value: ((C.pedido && C.pedido.total) || 0) / 100, currency: 'BRL', content_name: 'Recado do Papai Noel' }, { eventID: 'compra-' + tk });
-    } catch (e) {}
-  }
+  /* Purchase NÃO é enviado pelo quiz: a Disrupty já manda a compra finalizada para o Pixel (evita duplicar). */
   function ic() {
     try { if (sessionStorage.getItem('recado_ic')) return; sessionStorage.setItem('recado_ic', '1'); } catch (e) { if (ic.foi) return; }
     ic.foi = true;
