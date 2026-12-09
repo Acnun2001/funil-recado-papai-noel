@@ -7,6 +7,7 @@
     precoCentavos: 1490,               // só exibição; o valor cobrado é definido na função do servidor
     precoDescontoCentavos: 790,        // oferta de desconto (link com ?oferta=desconto)
     prazoEntrega: "assim que ficar pronto",
+    whatsapp: "",                      // número de VOCÊS que recebe a foto pelo WhatsApp, só dígitos com DDI (ex.: "5511999999999"). Vazio = cliente escolhe o contato na hora
     pixelId: "1693106755686196",       // Meta Pixel (deixe "" para desativar)
     intervaloStatusMs: 4000
   };
@@ -67,6 +68,7 @@
     step: 0,
     dica: "boa",
     foto: null,          // {blob, url, width, height}
+    fotoDepois: false,   // cliente marcou que vai mandar a foto pelo WhatsApp
     cliente: ini.cliente,
     tracking: ini.tracking,
     venda: (function (v) { return v && v.oferta === OFERTA ? v : null; })(load("venda")), // Pix aberto da mesma oferta
@@ -149,7 +151,7 @@
   window.addEventListener("popstate", function (e) {
     var s = e.state && e.state.step != null ? e.state.step : 0;
     if (state.venda && s < 2) s = 2;          // Pix já gerado: não volta para editar
-    if (s >= 1 && !state.foto && !state.venda) s = 0;
+    if (s >= 1 && !state.foto && !state.fotoDepois && !state.venda) s = 0;
     irPara(s, false);
   });
   $("#btn-voltar").addEventListener("click", function () { state.step === 0 ? location.assign("../") : history.back(); });
@@ -231,6 +233,27 @@
   }
   $("#dz-icone").dataset.svg = $("#dz-icone").innerHTML;
 
+  // cliente prefere mandar a foto depois, pelo WhatsApp
+  $("#btn-depois").addEventListener("click", function () {
+    state.fotoDepois = true;
+    track("AddToCart", { content_name: "Upsell Noel entrando (foto depois)", currency: "BRL", value: CONFIG.precoCentavos / 100 });
+    irPara(1);
+  });
+  $("#btn-foto-agora").addEventListener("click", function () {
+    state.fotoDepois = false;
+    irPara(0);
+  });
+  function semFoto() {
+    state.fotoDepois = true;
+    $("#bloco-foto").hidden = true;
+    $("#aviso-sem-foto").hidden = false;
+  }
+  function comFoto() {
+    state.fotoDepois = false;
+    $("#aviso-sem-foto").hidden = true;
+    $("#bloco-foto").hidden = false;
+  }
+
   ["#in-camera", "#in-galeria"].forEach(function (id) {
     $(id).addEventListener("change", function (e) { receberFoto(e.target.files && e.target.files[0]); e.target.value = ""; });
   });
@@ -249,7 +272,8 @@
   var CAMPOS = { name: "#c-nome", email: "#c-email", phone: "#c-tel", document: "#c-cpf" };
   function renderRevisar() {
     var f = state.foto;
-    if (!f) return;
+    if (!f) { semFoto(); } else { comFoto(); }
+    if (!f) { atualizarNota(); return; }
     $("#preview-img").src = f.url;
     var horiz = f.width >= f.height, res = Math.max(f.width, f.height) >= 1000;
     $("#checks-foto").innerHTML =
@@ -281,7 +305,7 @@
     $("#nota-revisar").textContent = !local ? "Conte onde o Noel deve deixar o presente."
       : !dadosOkForm() ? "Preencha os seus dados para continuar."
       : !$("#consent").checked ? "Marque a autorização para continuar."
-      : "Próximo passo: pagamento único de " + brl(CONFIG.precoCentavos) + " no Pix.";
+      : semFotoTexto();
     $("#btn-continuar").disabled = !ok;
   }
   function dadosOkForm() {
@@ -305,6 +329,23 @@
     });
   });
   $("#local").addEventListener("blur", function () { $("#err-local").hidden = $("#local").value.trim().length >= 3; });
+  function semFotoTexto() {
+    return state.fotoDepois ? "Você combinou de mandar a foto pelo WhatsApp depois de pagar."
+      : "Próximo passo: pagamento único de " + brl(CONFIG.precoCentavos) + " no Pix.";
+  }
+  function enviarFotoWhatsapp(vendaId) {
+    var msg = "Oi! Acabei de pagar o Flagra do Noel" + (vendaId && vendaId !== "#" ? " (pedido " + vendaId + ")" : "") + " e vou mandar a foto do lugar do presente aqui. O lugar é: " + ((state.pedido || {}).local || "(vou dizer na sequência)");
+    return CONFIG.whatsapp
+      ? "https://wa.me/" + dig(CONFIG.whatsapp) + "?text=" + encodeURIComponent(msg)
+      : "https://wa.me/?text=" + encodeURIComponent(msg);
+  }
+  function ajustarOk() {
+    var depois = state.fotoDepois || !state.foto;
+    $("#btn-zap-foto").hidden = !depois;
+    $("#nota-zap-foto").hidden = !depois;
+    if (depois) $("#btn-zap-foto").href = enviarFotoWhatsapp("#");
+    $("#li-foto-ok").innerHTML = depois ? "Combinado: foto do lugar chega pelo WhatsApp" : "Foto e instruções recebidas";
+  }
   $("#btn-continuar").addEventListener("click", function () {
     lerCampos();
     if (!dadosOk()) { atualizarNota(); return; }
@@ -319,7 +360,8 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function renderPagar() {
     var v = state.venda, p = state.pedido || (v && v.pedido) || {};
-    $("#resumo-thumb").src = state.foto ? state.foto.url : (v && v.thumb) || "";
+    var thumb = state.foto ? state.foto.url : (v && v.thumb) || "";
+    $("#resumo-thumb").src = thumb || "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="10" fill="#efe6dc"/><text x="40" y="46" text-anchor="middle" font-size="30">📷</text></svg>');
     $("#resumo-lista").innerHTML =
       '<li><span class="mark ok">✓</span>O Noel entra e deixa o presente: ' + esc(p.local || "no lugar indicado") + "</li>" +
       '<li><span class="mark ok">✓</span>' + (p.crianca ? "Sussurra “Feliz Natal, " + esc(p.crianca) + "”" : "Faz “shhh” para ninguém contar") + "</li>" +
@@ -361,6 +403,8 @@
         });
       }
       state.venda = { id: d.id, token: d.token, totalCents: d.totalCents, pix: d.pix, pedido: p, oferta: OFERTA, criadoEm: Date.now() };
+      state.venda.fotoDepois = state.fotoDepois || !state.foto;
+      if (state.venda.fotoDepois) $("#btn-zap-foto").href = enviarFotoWhatsapp(d.id);
       state.venda.thumb = state.foto ? await miniatura(state.foto.url) : "";
       store("venda", state.venda);
       track("InitiateCheckout", { content_name: "Upsell Noel entrando", currency: "BRL", value: CONFIG.precoCentavos / 100, num_items: 1 }, d.id);
@@ -457,8 +501,10 @@
       nome_cliente: state.cliente.name,
       whatsapp: fmtTel(state.cliente.phone),
       local_presente: (v.pedido || {}).local || "",
-      nome_crianca: (v.pedido || {}).crianca || ""
+      nome_crianca: (v.pedido || {}).crianca || "",
+      foto_enviar: v.fotoDepois ? "sim (pelo WhatsApp)" : ""
     });
+    ajustarOk();
     $("#ok-tel").textContent = fmtTel(state.cliente.phone);
     store("venda", null);
     store("concluido", { id: v.id, phone: state.cliente.phone });
@@ -492,6 +538,7 @@
       cpf: c.document,
       local_presente: p.local || "",
       nome_crianca: p.crianca || "",
+      foto_enviar: state.fotoDepois ? "sim (pelo WhatsApp)" : "",
       utm: JSON.stringify(state.tracking || {})
     }, state.foto && state.foto.blob);
   }
@@ -507,6 +554,7 @@
 
     var feito = load("concluido");
     if (state.venda) {                // voltou do app do banco com o Pix em aberto
+      if (state.venda.fotoDepois) semFoto();
       history.replaceState({ step: 2 }, "", location.pathname + location.search + "#pagar");
       irPara(2, false);
     } else if (feito && location.hash === "#pronto") {

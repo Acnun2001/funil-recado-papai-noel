@@ -56,19 +56,32 @@
     <button class="btn ghost block" type="button" id="btn-galeria">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Escolher da galeria
     </button>
+    <div class="ou-divider"><span>ou</span></div>
+    <button class="btn ghost block" type="button" id="btn-depois">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Não tenho a foto agora: vou mandar depois pelo WhatsApp
+    </button>
+    <p class="note">Pode concluir o pedido sem a foto e nos enviar por lá quando puder.</p>
     <p class="alert" role="alert" data-erro hidden></p>
   </section>
 
   <!-- ETAPA 1: REVISAR -->
   <section class="stack step-anim" data-step="1" aria-labelledby="t-revisar" hidden>
     <h1 id="t-revisar">Ficou boa a <em>foto?</em></h1>
-    <div class="preview">
-      <img id="preview-img" alt="Prévia da foto do lugar do presente"/>
-      <button class="btn light small" type="button" id="btn-trocar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14.3-4.3L4 10M4 14a8 8 0 0 0 14.3 4.3L20 14"/></svg> Trocar foto
-      </button>
+    <div id="bloco-foto">
+      <div class="preview">
+        <img id="preview-img" alt="Prévia da foto do lugar do presente"/>
+        <button class="btn light small" type="button" id="btn-trocar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14.3-4.3L4 10M4 14a8 8 0 0 0 14.3 4.3L20 14"/></svg> Trocar foto
+        </button>
+      </div>
+      <ul class="checklist" id="checks-foto"></ul>
     </div>
-    <ul class="checklist" id="checks-foto"></ul>
+    <div class="panel stack" id="aviso-sem-foto" hidden>
+      <strong>Combinado: você manda a foto pelo WhatsApp</strong>
+      <p class="sub" style="margin:0">Assim que o pagamento for confirmado, vamos te levar direto para o WhatsApp com a mensagem pronta — é só anexar a foto do lugar do presente e enviar.</p>
+      <button class="btn ghost small" type="button" id="btn-foto-agora">Prefiro enviar a foto agora</button>
+    </div>
 
     <div class="field">
       <label for="local">Onde o Noel deve deixar o presente?</label>
@@ -168,12 +181,17 @@
     <p class="sub">O Noel já está a caminho da sua casa. Você recebe o vídeo do Papai Noel entrando e deixando o presente no seu WhatsApp <strong id="ok-tel"></strong> <span data-prazo></span>.</p>
     <div class="panel">
       <ul class="checklist" style="font-size:.93rem;color:var(--ink-soft)">
-        <li><span class="mark ok">✓</span>Foto e instruções recebidas</li>
+        <li><span class="mark ok">✓</span><span id="li-foto-ok">Foto e instruções recebidas</span></li>
         <li><span class="mark ok">✓</span>Pagamento aprovado</li>
         <li><span class="mark ok">✓</span>Fique de olho no WhatsApp</li>
       </ul>
     </div>
     <a class="btn block" href="/" data-video-recado hidden>▶ Assistir agora ao recado do Papai Noel</a>
+    <a class="btn block" id="btn-zap-foto" target="_blank" rel="noopener" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Enviar a foto pelo WhatsApp
+    </a>
+    <p class="note" id="nota-zap-foto" hidden>Toque no botão acima e anexe a foto do lugar do presente na conversa que abrir. É rapidinho.</p>
     <p class="note" data-sem-video>Pode fechar esta página.</p>
   </section>
 
@@ -193,6 +211,7 @@
   <textarea name="local_presente"></textarea>
   <input name="nome_crianca"/>
   <input name="foto" type="file"/>
+  <input name="foto_enviar"/>
   <input name="utm"/>
 </form>
 <form name="upsell-pagos" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -205,6 +224,7 @@
   <input name="whatsapp"/>
   <textarea name="local_presente"></textarea>
   <input name="nome_crianca"/>
+  <input name="foto_enviar"/>
 </form>
 
 <script src="../assets/upsell.js"></script>

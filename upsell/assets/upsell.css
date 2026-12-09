@@ -17,6 +17,12 @@
   cursor:pointer;padding:10px;justify-self:center;text-align:center}
 .up-recusar:hover{color:var(--ink)}
 
+/* ===== Enviar foto depois pelo WhatsApp ===== */
+.ou-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.88rem;margin:2px 0}
+.ou-divider::before,.ou-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+#btn-zap-foto{display:flex;align-items:center;justify-content:center;gap:10px}
+#btn-zap-foto svg{width:22px;height:22px}
+
 .field textarea{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:10px;
   padding:12px 14px;font-size:16px;resize:vertical;min-height:70px}
 .field textarea:focus{border-color:var(--wine);outline:none;box-shadow:0 0 0 3px #8b1e2b26}
