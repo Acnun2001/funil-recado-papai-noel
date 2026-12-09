@@ -73,6 +73,26 @@ O aviso não é usado como prova de pagamento: a função sempre confere a venda
 4. Na Disrupty, a venda aparece como paga, vinculada à oferta.
 5. Se algo falhar: **Netlify → Logs → Functions** mostra a resposta da Disrupty.
 
+## Upsell: Flagra do Noel (`/upsell/`)
+
+Depois do Pix aprovado, o quiz mostra "Pagamento aprovado!" e, em cerca de 2,5 s, abre `/upsell/` (uma vez por pedido).
+O nome, o e-mail, o WhatsApp, o CPF e as UTMs vão na URL. O upsell guarda esses dados, tira tudo da barra de endereço antes de carregar o Pixel e já deixa os campos preenchidos no Pix dele.
+No fim do upsell, tanto quem comprou quanto quem recusou vê o botão **Assistir ao meu vídeo**, que volta para o recado (`/?r=…`).
+
+- **Funções:** `/api/pix` (cria o Pix do upsell) e `/api/pix-status`. Elas usam as mesmas `DISRUPTY_PUBLIC_KEY` e `DISRUPTY_PRIVATE_KEY`.
+- **Variáveis próprias do upsell:**
+
+| Nome | Valor |
+|---|---|
+| `DISRUPTY_OFFER_ID` | (opcional) id da oferta do upsell; padrão `27649` (produto `11234`) |
+| `UPSELL_PRECO` | (opcional) preço em reais; padrão `14.90` |
+| `DOWNSELL_PRECO` | (opcional) preço da oferta de desconto; padrão `7.90` |
+| `DISRUPTY_OFFER_ID_DESCONTO` | (opcional) id da oferta de desconto; sem ela usa a oferta do upsell (`27649`) |
+
+- **Pedidos do upsell:** chegam pelo Netlify Forms, com a foto e as instruções. Em **Forms**, clique em **Enable form detection** e faça um novo deploy. Depois, em **Form notifications**, cadastre o seu e-mail para os formulários `upsell-pedidos` e `upsell-pagos`. A entrega do vídeo do upsell é feita por você, no WhatsApp do cliente.
+- **Pixel:** 1693106755686196, com PageView, ViewContent e eventos próprios (UpsellAceito, UpsellRecusado...). O Purchase não sai daqui, porque quem envia é a Disrupty.
+- **Privacidade:** `upsell/privacidade/index.html` está sem empresa responsável. Inclua o nome, o CNPJ e um e-mail de contato (exigência da LGPD). As páginas de termos e privacidade da pasta `mirror` não foram copiadas, porque identificam outra empresa (Innovarte).
+
 ## Pendências (fora do código)
 
 - **Voz do nome**: as cenas, vozes e enfeites ainda vêm de `recado.mundocentral.online`. Esse servidor não é seu e pode sair do ar ou bloquear o acesso a qualquer momento. Para outros nomes além dos que estão nesse banco, o vídeo fala "minha querida/meu querido".

@@ -592,8 +592,24 @@ src="https://www.facebook.com/tr?id=1693106755686196&ev=PageView&noscript=1"
       return '<div class="pago"><span class="grande">🎉</span><h1>Pagamento aprovado!</h1><p class="sub">O vídeo d' + o() + ' ' + nomeTxt() + ' está liberado. Mandamos o link para ' + esc(C.email) + ' também.</p>' +
         (C.qtd > 1 ? '<p class="sub">Os vídeos ' + nomesDaCompra() + ' estão no mesmo link: é só tocar no nome no alto do vídeo.</p>' : '') +
         noelVid('s9-tchau', true) + '</div>';
-    }, ligar: function () { esquecerPix(); som('festa'); }, botao: function () { return '▶ Assistir ao vídeo agora'; }, acao: function () { location.href = '/?r=' + token; }, verde: true },
+    }, ligar: function () { esquecerPix(); som('festa'); if (!upsellVisto()) setTimeout(function () { if (TELAS[passo].id === 'pago') irUpsell(); }, 2500); },
+      botao: function () { return upsellVisto() ? '▶ Assistir ao vídeo agora' : 'Continuar'; },
+      acao: function () { if (upsellVisto()) location.href = '/?r=' + token; else irUpsell(); }, verde: true },
   ];
+  /* Upsell (Flagra do Noel, em /upsell/): depois do Pix aprovado, uma vez por pedido. Os dados do comprador vão na URL
+     para o upsell já preencher o Pix dele; a página do upsell tira esses dados da barra de endereço ao abrir. */
+  function upsellChave() { return 'recado_upsell_' + ((C.pedido && C.pedido.token) || token); }
+  function upsellVisto() { try { return !!localStorage.getItem(upsellChave()); } catch (e) { return false; } }
+  function irUpsell() {
+    try { localStorage.setItem(upsellChave(), '1'); } catch (e) {}
+    var u = new URLSearchParams(), q = new URLSearchParams(location.search);
+    if (C.nome) u.set('nome', C.nome);
+    if (C.email) u.set('email', C.email);
+    if (C.tel) u.set('telefone', String(C.tel).replace(/\D/g, ''));
+    if (C.cpf) u.set('cpf', String(C.cpf).replace(/\D/g, ''));
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck', 'fbclid'].forEach(function (k) { if (q.get(k)) u.set(k, q.get(k)); });
+    location.href = '/upsell/?' + u.toString();
+  }
   var TOTAL = 8;
   // Nº da etapa no MuskPage (eventos.etapa). 1 = visita (automático). Crianças a mais: +100 / +200. Os nomes ficam no
   // JSON "tw-etapas" no fim da página, que o painel lê para mostrar o funil.
@@ -841,7 +857,7 @@ src="https://www.facebook.com/tr?id=1693106755686196&ev=PageView&noscript=1"
   var PIX_K = 'recado_pix';
   function guardarPix() {
     try { localStorage.setItem(PIX_K, JSON.stringify({ em: Date.now(), r: token, pedido: C.pedido, pix: { qr_code: C.pix.qr_code, qr_base64: C.pix.qr_base64, qr_imagem: C.pix.qr_imagem, expira: C.pix.expira },
-      email: C.email, qtd: C.qtd, criancas: RS.slice(0, C.qtd).map(function (c) { return { nome: c.nome, genero: c.genero }; }) })); } catch (e) {}
+      email: C.email, nome: C.nome, tel: C.tel, qtd: C.qtd, criancas: RS.slice(0, C.qtd).map(function (c) { return { nome: c.nome, genero: c.genero }; }) })); } catch (e) {}
   }
   function esquecerPix() { try { localStorage.removeItem(PIX_K); } catch (e) {} }
   function retomarPix() {
@@ -851,7 +867,7 @@ src="https://www.facebook.com/tr?id=1693106755686196&ev=PageView&noscript=1"
       var aberto = j.ok && j.status === 'pendente' && s.pix.expira * 1000 > Date.now();
       if (!j.ok || (j.status !== 'pago' && !aberto)) { if (j.ok && j.status !== 'pendente') esquecerPix(); return; }
       if (passo !== 0) return;   // já começou outro recado: não atrapalha
-      token = s.r; C.pedido = s.pedido; C.pix = s.pix; C.email = s.email || ''; C.qtd = s.qtd || 1; C.voltou = true;
+      token = s.r; C.pedido = s.pedido; C.pix = s.pix; C.email = s.email || ''; C.nome = s.nome || C.nome; C.tel = s.tel || C.tel; C.qtd = s.qtd || 1; C.voltou = true;
       (s.criancas || []).forEach(function (c, i) { var k = crianca(i); k.nome = c.nome || ''; k.genero = c.genero || ''; });
       irPara(j.status === 'pago' ? 'pago' : 'pix');
     }).catch(function () {});

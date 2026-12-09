@@ -1,0 +1,71 @@
+/* Estilos extras da página de upsell (o resto vem do CSS original do site) */
+[hidden]{display:none!important}
+
+.up-badge{display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px;border-radius:10px;
+  background:var(--green-bg);color:var(--green);font-weight:600;font-size:.92rem}
+.up-badge .mark{width:22px;height:22px}
+
+.up-h2{font-family:var(--serif);letter-spacing:-.02em;margin:10px 0 8px;font-size:clamp(1.5rem,5vw,1.9rem);font-weight:600;line-height:1.1}
+.up-h2 em{color:var(--wine)}
+
+.up-video{position:relative;border-radius:var(--radius);overflow:hidden;background:#2b211d;aspect-ratio:16/9;box-shadow:var(--shadow)}
+.up-video video{display:block;width:100%;height:100%;object-fit:cover}
+.up-video-tag{position:absolute;top:10px;left:10px;background:#000000a6;color:#fff;font-size:.78rem;font-weight:600;
+  padding:4px 10px;border-radius:999px}
+
+.up-recusar{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.9rem;
+  cursor:pointer;padding:10px;justify-self:center;text-align:center}
+.up-recusar:hover{color:var(--ink)}
+
+.field textarea{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:10px;
+  padding:12px 14px;font-size:16px;resize:vertical;min-height:70px}
+.field textarea:focus{border-color:var(--wine);outline:none;box-shadow:0 0 0 3px #8b1e2b26}
+.field [aria-invalid=true]{border-color:var(--wine)}
+.field .hint{color:var(--muted);font-size:.86rem}
+
+.up-dados{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+.up-pix{justify-items:center;text-align:center}
+.up-pix-status{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--wine)}
+.up-pix-qr{width:220px;height:220px;image-rendering:pixelated;background:#fff;border-radius:10px;padding:8px;border:1px solid var(--line)}
+.up-pix-passos{text-align:left;margin:0;padding-left:20px;color:var(--ink-soft);font-size:.93rem;display:grid;gap:4px;justify-self:stretch}
+.up-pix-codigo{width:100%;box-sizing:border-box;border:1.5px dashed var(--line);background:var(--paper);border-radius:10px;
+  padding:10px;font:13px/1.35 ui-monospace,Consolas,monospace;color:var(--ink-soft);resize:none;word-break:break-all}
+
+.up-ok-icone{display:flex;justify-content:center;margin-top:8px}
+.up-ok-icone .mark{width:64px;height:64px;font-size:2rem}
+
+/* ===== Página da oferta ===== */
+.of-flow{max-width:600px}
+.of-som{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;
+  border:0;border-radius:999px;padding:10px 16px;white-space:nowrap;background:#000000b3;color:#fff;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;
+  animation:ofPulse 1.8s ease-in-out infinite}
+.of-som svg{width:22px;height:22px}
+@keyframes ofPulse{0%,100%{box-shadow:0 0 0 0 #ffffff66}50%{box-shadow:0 0 0 8px #ffffff00}}
+.up-video video{cursor:pointer}
+.of-cta{font-size:1.05rem}
+.of-passos{margin:40px 0 28px}
+.of-passos .steps{grid-template-columns:1fr;max-width:none;gap:20px;margin-top:18px}
+.of-passos .step-art{overflow:hidden}
+.of-passos .step-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (min-width:700px){.of-flow{max-width:1080px}.of-flow>section#oferta,.of-flow>section#oferta-fim,.of-flow>section#recusa{max-width:600px;margin-left:auto;margin-right:auto}
+  .of-passos .steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.of-alerta{background:#f8e3e5;color:var(--wine-ink)}
+.of-eyebrow{margin:0 0 4px;color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.of-programa p{margin:0;color:var(--ink-soft)}
+.of-programa p+p,.of-programa h2+p{margin-top:6px}
+.of-imagine{margin:0;padding:16px 18px;border-left:4px solid var(--gold);background:var(--card);border-radius:0 var(--radius) var(--radius) 0;
+  color:var(--ink-soft);font-size:1.02rem;line-height:1.5;box-shadow:var(--shadow)}
+.of-imagine em{color:var(--wine);font-style:normal;font-weight:600}
+.of-imagine-fim{display:block;margin-top:10px;font-family:var(--serif);font-size:1.15rem;color:var(--ink);font-weight:600}
+.of-preco{display:grid;justify-items:center;gap:2px;text-align:center;padding:6px 0}
+.of-preco-label{color:var(--muted);font-size:.86rem}
+.of-preco .price{font-family:var(--serif);color:var(--wine);font-size:2.4rem;font-weight:600;line-height:1.1}
+/* vídeo estilo câmera de segurança (classes hf-* vêm do CSS original) */
+.of-cam{margin:0}
+.of-cam .hf-frame>video{cursor:pointer}
+.of-cam .hf-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.of-cam .hf-sound{z-index:2}
+.of-cam .hf-photo{z-index:2}
+.of-desconto-tag{margin-top:4px;background:var(--green-bg);color:var(--green);font-weight:700;font-size:.86rem;padding:4px 12px;border-radius:999px}
+.of-preco s{color:var(--muted)}

@@ -2,7 +2,7 @@
 # O build monta a pasta "dist" com as páginas e só os vídeos/imagens que a landing usa.
 
 [build]
-  command = "mkdir -p dist/02_videos dist/03_imagens && cp -r 01_paginas_e_codigo dist/ && cp -r 02_videos/pagina_inicial dist/02_videos/ && cp -r 03_imagens/pagina_inicial 03_imagens/checkout_e_order_bumps dist/03_imagens/"
+  command = "mkdir -p dist/02_videos dist/03_imagens && cp -r 01_paginas_e_codigo dist/ && cp -r 02_videos/pagina_inicial dist/02_videos/ && cp -r 03_imagens/pagina_inicial 03_imagens/checkout_e_order_bumps dist/03_imagens/ && cp -r upsell dist/"
   publish = "dist"
   functions = "netlify/functions"
 
@@ -52,6 +52,9 @@
   from = "/vendor/*"
   to = "/01_paginas_e_codigo/js/:splat"
   status = 200
+
+# Upsell (Flagra do Noel) fica em /upsell/ (pasta "upsell"). O quiz sempre manda para "/upsell/" com a barra no fim,
+# porque as páginas usam caminhos relativos. (Regra /upsell -> /upsell/ não é usada: o Netlify ignora a barra e entraria em loop.)
 
 # Link de "pagar em outra página" do quiz: volta para o quiz (não há checkout separado)
 [[redirects]]
