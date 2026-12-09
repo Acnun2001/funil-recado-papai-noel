@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<base href="/p/recado-papai-noel/quiz/">
+<base href="/">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,7 +9,7 @@
 <meta name="description" content="O Papai Noel chama a criança pelo nome, mostra a foto no Livro Mágico e fala das conquistas do ano. Responda 5 perguntas e veja a prévia grátis.">
 <meta property="og:title" content="O Papai Noel vai chamar o seu filho pelo nome 🎅">
 <meta property="og:description" content="Vídeo personalizado do Papai Noel. Veja a prévia grátis antes de pagar.">
-<meta property="og:image" content="https://recado.mundocentral.online/media/recado/v2/s1-ola.jpg">
+<meta property="og:image" content="/media/recado/v2/s1-ola.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Dancing+Script:wght@600;700&family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -253,15 +253,15 @@ src="https://www.facebook.com/tr?id=1693106755686196&ev=PageView&noscript=1"
 <!-- Plano B: se o Pix dentro do quiz falhar, a tela de dados oferece o checkout normal do MuskPay (com o rc). -->
 <a class="btn tw-cta" id="cta-video" data-tw-cta="checkout" data-tw-plan="video" hidden onclick="if(window.TW &amp;&amp; TW.checkoutClick) TW.checkoutClick(this.href)" href="/c/GYMAKT">🔓 Desbloquear o vídeo · R$ 9,90</a>
 
-<script src="https://recado.mundocentral.online/carregando.js?v=1"></script>
-<script src="https://recado.mundocentral.online/player2.js?v=10"></script>
+<script src="/01_paginas_e_codigo/js/carregando.js?v=1"></script>
+<script src="/01_paginas_e_codigo/js/player2.js?v=10"></script>
 <script>
 (function () {
   'use strict';
   var $ = function (s) { return document.getElementById(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var V = 'https://recado.mundocentral.online/media/recado/v2/';
-  var NOMES = []; fetch('https://recado.mundocentral.online/nomes-lista.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (l) { NOMES = l || []; }).catch(function () {});
+  var V = '/media/recado/v2/';
+  var NOMES = []; fetch('/01_paginas_e_codigo/json/nomes-lista.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (l) { NOMES = l || []; }).catch(function () {});
   function sl(n) { return String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
   function noBanco(n) { var x = sl(n); return NOMES.filter(function (z) { return sl(z) === x; })[0] || null; }
   /** "Davi Migue" (sobrenome ou composto que não temos) vira "Davi" quando o 1º nome tem voz. */
@@ -325,13 +325,13 @@ src="https://www.facebook.com/tr?id=1693106755686196&ev=PageView&noscript=1"
   function dadosCrianca(c) { return { nome: c.nome.trim(), genero: c.genero, idade: c.idade && c.idade <= 12 ? c.idade : null, conquistas: c.conquistas.slice(), presente: c.presente.trim(), brinquedo: c.brinquedo, cor: c.cor, foto: c.foto || '', presente_modo: c.pmodo === 'surpresa' ? 'surpresa' : null, remetente: c.remetente, combinado: c.combinados[0] || null, combinados: c.combinados.slice() }; }
   var dados = null, token = '', passo = 0, player = null, vozAudio = null, vozTimer = null;
   try { token = localStorage.getItem('recado_r') || ''; } catch (e) {}
-  fetch('https://recado.mundocentral.online/dados.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { dados = d; });
+  fetch('/dados.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { dados = d; });
   // pré-carrega a 1ª cena da prévia enquanto a pessoa responde
   [V + 's1-ola.mp4', V + 's2-cartinha.mp4', V + 's3-duendes.mp4'].forEach(function (u) { var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l); });
 
   // id, rótulo, gênero (para a cor: "bicicleta azul", "carrinho vermelho"), como aparece escrito no vídeo
-  var P_URL = 'https://recado.mundocentral.online/media/recado/presentes/';
-  var DECO = 'https://recado.mundocentral.online/media/recado/deco/';
+  var P_URL = '/media/recado/presentes/';
+  var DECO = '/media/recado/deco/';
   /* ── checkout dentro do quiz (MuskPay, 27/11/2026): o preço que vale é sempre o do servidor ── */
   var PAY = location.origin;   // funções do Netlify (/api/oferta, /api/pedido, /api/status) que falam com a Disrupty
   var OF = { curto: '9TWKVW', completo: 'GYMAKT', upgrade: '7F229N' };
@@ -386,7 +386,7 @@ src="https://www.facebook.com/tr?id=1693106755686196&ev=PageView&noscript=1"
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.op,.chip,.pr,.cor,.plano,.qtd,.extra')) som('toque'); }, true);
   // Papai Noel animado em cada etapa (27/11/2026): cenas do Flow recortadas em 4:5 (chapéu até as mãos), sem som,
   // as curtas em vai-e-volta. Feitas por ffmpeg a partir de media/recado/v2 (ver memória recado-papai-noel).
-  var QV = 'https://recado.mundocentral.online/media/recado/quiz/';
+  var QV = '/media/recado/quiz/';
   function noelVid(cena, grande) { return '<video class="noel' + (grande ? ' grande' : '') + '" src="' + QV + cena + '.mp4" muted autoplay loop playsinline preload="auto" disablepictureinpicture></video>'; }
   ['s1-ola', 's2-cartinha', 's3-duendes'].forEach(function (k) { var l = document.createElement('link'); l.rel = 'prefetch'; l.href = QV + k + '.mp4'; document.head.appendChild(l); });
   ['azevinho', 'papai-noel', 'presentes', 'rena'].forEach(function (k) { var i = new Image(); i.src = DECO + k + '.png'; });   // certificado sem esperar

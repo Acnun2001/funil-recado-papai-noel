@@ -119,7 +119,7 @@ a.aba{text-decoration:none;display:inline-block}
         <button class="bt" id="b-cert" hidden>🖨️ Certificado</button>
       </div>
       <div class="caixa" id="adic" hidden></div>
-      <div class="recompra" id="recompra" hidden><span class="rs">🎁 10% DE DESCONTO</span><h2>Faça o Natal de outra criança mais feliz!</h2><p>Crie mais um vídeo do Papai Noel. O desconto já está aplicado.</p><a id="b-recompra" href="https://recado-papai-noel.mundocentral.online/quiz-recompra?utm_source=recompra_pagina&amp;utm_medium=pagina&amp;utm_campaign=recompra&amp;utm_content=recompra_pagina">🎅 Quero meu vídeo com 10% OFF</a></div>
+      <div class="recompra" id="recompra" hidden><span class="rs">🎁 10% DE DESCONTO</span><h2>Faça o Natal de outra criança mais feliz!</h2><p>Crie mais um vídeo do Papai Noel. O desconto já está aplicado.</p><a id="b-recompra" href="/quiz?utm_source=recompra_pagina&amp;utm_medium=pagina&amp;utm_campaign=recompra&amp;utm_content=recompra_pagina">🎅 Quero meu vídeo com 10% OFF</a></div>
       <div class="ajuda" id="ajuda"><span class="ic">🙋</span><span><b>Teve algum problema?</b><small>Não conseguiu baixar, algo saiu errado ou ficou com dúvida? Chama a gente no WhatsApp que resolvemos rapidinho.</small></span><a class="zap-link" href="#" target="_blank" rel="noopener">💬 Falar com o suporte</a></div>
       <p class="priv" id="priv" hidden><button type="button" class="lk" id="b-apagar-foto" hidden>🗑️ Apagar a foto da criança</button><span id="priv-sep" hidden> · </span><a href="/privacidade" target="_blank" rel="noopener">Privacidade e uso das fotos</a></p>
       <p class="dica" id="dica" hidden>📺 Dica: abra este mesmo link na TV (navegador da Smart TV) ou espelhe o celular. Guarde o link: ele também chegou no seu e-mail.</p>
@@ -130,16 +130,16 @@ a.aba{text-decoration:none;display:inline-block}
 </div>
 <a class="zap-flut zap-link" href="#" target="_blank" rel="noopener" aria-label="Falar com o suporte no WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 1.9 6.8L3 29l6.8-2.2c1.9 1 4 1.6 6.2 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4a10.4 10.4 0 0 1-1.7-5.7C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <!-- Mesmos scripts que o quiz usa (servidor do pacote original): cenas, vozes e enfeites vêm de lá. -->
-<script src="https://recado.mundocentral.online/carregando.js?v=2"></script>
-<script src="https://recado.mundocentral.online/form.js?v=5"></script>
-<script src="https://recado.mundocentral.online/player.js?v=3"></script>
-<script src="https://recado.mundocentral.online/player2.js?v=20"></script>
+<script src="/01_paginas_e_codigo/js/carregando.js?v=2"></script>
+<script src="/01_paginas_e_codigo/js/form.js?v=5"></script>
+<script src="/01_paginas_e_codigo/js/player.js?v=3"></script>
+<script src="/01_paginas_e_codigo/js/player2.js?v=20"></script>
 <script>
 (function () {
   'use strict';
   // WhatsApp do SEU suporte, só números com DDI e DDD (ex.: '5511999999999'). Vazio = os botões de suporte somem.
   var SUPORTE = '';
-  var DECO = 'https://recado.mundocentral.online/media/recado/deco/';
+  var DECO = '/media/recado/deco/';
   var P = new URLSearchParams(location.search), r = P.get('r') || '';
   try { if (/^[a-f0-9]{24}$/.test(r)) localStorage.setItem('recado_r', r); else r = localStorage.getItem('recado_r') || ''; } catch (e) {}
   var $ = function (s) { return document.getElementById(s); };

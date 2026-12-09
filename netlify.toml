@@ -2,7 +2,7 @@
 # O build monta a pasta "dist" com as páginas e só os vídeos/imagens que a landing usa.
 
 [build]
-  command = "mkdir -p dist/02_videos dist/03_imagens && cp -r 01_paginas_e_codigo dist/ && cp -r 02_videos/pagina_inicial dist/02_videos/ && cp -r 03_imagens/pagina_inicial 03_imagens/checkout_e_order_bumps dist/03_imagens/ && cp -r upsell dist/"
+  command = "bash build.sh"
   publish = "dist"
   functions = "netlify/functions"
 
@@ -61,3 +61,15 @@
   from = "/c/*"
   to = "/quiz"
   status = 302
+
+# Recompra (10% off na 2ª compra): o mesmo quiz
+[[redirects]]
+  from = "/quiz-recompra"
+  to = "/01_paginas_e_codigo/quiz.html"
+  status = 200
+
+# Privacidade: página do upsell
+[[redirects]]
+  from = "/privacidade"
+  to = "/upsell/privacidade/"
+  status = 200
