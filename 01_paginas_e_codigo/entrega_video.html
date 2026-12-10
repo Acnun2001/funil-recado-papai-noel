@@ -80,6 +80,13 @@ a.aba{text-decoration:none;display:inline-block}
 .jan-foto{display:block;width:96px;height:96px;object-fit:cover;border-radius:50%;margin:0 auto 14px;border:3px solid #e3b23c}
 .jan .jan-av{background:#fff4dc;border-radius:14px;padding:12px 14px;text-align:left}
 .jan .bt{width:100%;box-sizing:border-box;margin:0 0 10px}.jan .jan-v{color:#2b1a0a;background:#f3ede4}
+/* Pix da antecipação dentro do popup (10/12/2026) */
+.jan-lb{display:block;text-align:left;font:700 13.5px Inter,sans-serif;color:#6b5a48;margin:0 0 4px}
+.jan-in{width:100%;box-sizing:border-box;font:600 16px Inter,sans-serif;color:#2b1a0a;background:#fff;border:1.5px solid #eadfce;border-radius:12px;padding:11px 12px;margin:0 0 10px}
+.jan-in:focus{outline:2px solid #1f7a3e;border-color:#1f7a3e}
+.jan-qr{display:block;width:min(240px,70vw);margin:0 auto 10px;border-radius:14px;border:1px solid #eadfce;background:#fff}
+.jan-cod{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 0 10px}
+.jan-cod span{font:600 12.5px/1.35 Inter,sans-serif;color:#2b1a0a;word-break:break-all;max-width:100%;text-align:left}
 .ajuda{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:14px}
 .ajuda .ic{flex:none;font-size:30px}.ajuda b{display:block;font:800 15.5px/1.2 Archivo,sans-serif}.ajuda small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
 .ajuda a{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#fff;font:800 14px Inter;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 0 #1a9c4d}
@@ -225,19 +232,91 @@ a.aba{text-decoration:none;display:inline-block}
     }
     var t = { f: setInterval(tick, 1000) };
     tick();
-    // Toque no botão de antecipar: popup com a oferta. Recusar só fecha: a pessoa fica na fila mesmo.
+    // Toque no botão de antecipar: popup com a oferta; "Sim" gera o Pix ali mesmo (dados do pedido; pede só o que faltar).
     $('f-pula').onclick = function (e) {
       e.preventDefault();
       log('antecipou_clique', '');
       var pop = janela('<span class="jan-ic">⚡</span><h2 id="jan-t">Quer pular a fila?</h2>' +
-        '<p>Pague <b>R$ 4,99</b> no Pix e o vídeo abre <b>agora</b>, em vez de esperar até 24h.</p>' +
-        '<a class="bt pri" id="jan-pular" href="/antecipacao/?r=' + encodeURIComponent(r) + '">⚡ Sim, quero pular a fila — R$ 4,99</a>' +
+        '<p id="jan-msg">Pague <b>R$ 4,99</b> no Pix e o vídeo abre <b>agora</b>, em vez de esperar até 24h.</p>' +
+        '<div id="jan-falta" hidden></div>' +
+        '<div id="jan-qr" hidden><img class="jan-qr" id="jan-qr-img" alt="QR Code do Pix" src="">' +
+        '<div class="cod jan-cod"><span id="jan-cod"></span><button class="bt" id="jan-copiar" style="width:auto;padding:10px 14px;margin:0">📋 Copiar</button></div></div>' +
+        '<button class="bt pri" id="jan-pular">⚡ Sim, quero pular a fila — R$ 4,99</button>' +
         '<button class="bt jan-v" id="jan-voltar">Não, obrigado. Vou esperar</button>', null);
-      pop.querySelector('#jan-pular').onclick = function () { log('antecipou_aceitou', ''); };
       pop.querySelector('#jan-voltar').onclick = pop.fechar;
+      gerarPixAntecip(pop, pop.querySelector('#jan-pular'));
     };
     // Antecipou em outra aba e voltou: confere se já pode abrir o vídeo.
     document.addEventListener('visibilitychange', function () { if (!document.hidden && rec && !rec.antecipado) api('ver').then(function (v) { if (v && v.ok && v.pago && v.antecipado) location.reload(); }); });
+  }
+
+  /* Popup da antecipação: consulta o servidor (GET) para saber o que falta no lead; se tudo estiver lá,
+     gera o Pix na hora; se faltar algo, pede só o que falta (POST) e salva no pedido para as próximas. */
+  function gerarPixAntecip(pop, sim) {
+    var msgP = pop.querySelector('#jan-msg'), falt = pop.querySelector('#jan-falta'), qr = pop.querySelector('#jan-qr'), cod = pop.querySelector('#jan-cod'), cop = pop.querySelector('#jan-copiar');
+    var rotulo = { nome: 'Nome completo', email: 'E-mail', cpf: 'CPF' };
+    var polling = null;
+    pop.addEventListener('close', function () { if (polling) clearInterval(polling); });
+    function mostrar(t) { msgP.innerHTML = esc(t); }
+    function erro(t) { msgP.innerHTML = t ? '<span style="color:#b3122a;font-weight:700">' + esc(t) + '</span>' : ''; }
+    function campos(j) {   // j.faltando = lista do que o servidor não tem
+      var fs = (j && j.lead && j.lead.faltando) || [];
+      if (!fs.length) return false;
+      falt.hidden = false;
+      falt.innerHTML = fs.map(function (k) {
+        return '<label class="jan-lb" for="jan-' + k + '">' + rotulo[k] + '</label>' +
+          '<input class="jan-in" id="jan-' + k + '" type="' + (k === 'email' ? 'email' : 'text') + '" ' +
+          'inputmode="' + (k === 'cpf' ? 'numeric' : 'text') + '" autocomplete="off" placeholder="' + rotulo[k] + '">';
+      }).join('');
+      sim.textContent = '⚡ Confirmar e gerar o Pix — R$ 4,99';
+      return true;
+    }
+    function pagar(j) {   // j = resposta com o Pix pronto
+      qr.hidden = false; sim.hidden = true; falt.hidden = true;
+      pop.querySelector('#jan-qr-img').src = 'data:image/png;base64,' + j.pix.qr_base64;
+      cod.textContent = j.pix.qr_code;
+      cop.onclick = function () {
+        (navigator.clipboard ? navigator.clipboard.writeText(cod.textContent) : Promise.reject())
+          .then(function () { cop.textContent = '✅ Copiado!'; setTimeout(function () { cop.textContent = '📋 Copiar'; }, 2000); })
+          .catch(function () {});
+      };
+      msgP.innerHTML = '⚡ Fila pulada! Pague o Pix abaixo e o vídeo abre <b>na hora</b> (esta tela confirma sozinha).';
+      polling = setInterval(function () {
+        api('antecipar').then(function (v) {
+          if (v && v.ok && v.status === 'pago') { clearInterval(polling); location.reload(); }
+        }).catch(function () {});
+        // Antecipou em outra aba e voltou: confere se já pode abrir o vídeo.
+      }, 4000);
+    }
+    sim.onclick = function () {
+      sim.disabled = true; sim.textContent = 'Gerando o Pix…'; erro('');
+      var corpo = {};
+      ['nome', 'email', 'cpf'].forEach(function (k) { var i = pop.querySelector('#jan-' + k); if (i && i.value.trim()) corpo[k] = i.value.trim(); });
+      api('antecipar', corpo).then(function (j) {
+        sim.disabled = false;
+        if (j && j.ok) {
+          if (j.status === 'pago') { location.reload(); return; }
+          if (j.status === 'pendente' && j.pix) { log('antecipou_pix', ''); pagar(j); return; }
+          if (j.status === 'novo' && j.lead) {
+            if (!j.lead.faltando.length) { erro(''); mostrar('Tudo pronto! Toque de novo para gerar o Pix.'); return; }
+            campos(j); mostrar('Só falta confirmar:'); return;
+          }
+        }
+        erro((j && j.error) || 'Não conseguimos gerar o Pix agora. Tente de novo em instantes.');
+        if (falt.hidden && !falt.innerHTML) campos({ lead: { faltando: ['nome', 'email', 'cpf'] } });
+      }).catch(function () { sim.disabled = false; erro('Sem conexão. Tente de novo.'); });
+    };
+    // Primeiro toque: já chama de uma vez (GET = o servidor diz o que falta).
+    sim.disabled = true; sim.textContent = 'Conferindo os seus dados…';
+    api('antecipar').then(function (j) {
+      sim.disabled = false;
+      if (!j || !j.ok) { erro((j && j.error) || 'Não conseguimos conferir agora. Tente de novo.'); return; }
+      if (j.status === 'pago') { location.reload(); return; }
+      if (j.status === 'pendente' && j.pix) { pagar(j); return; }
+      campos(j);
+      if (!(j.lead && j.lead.faltando.length)) { mostrar('Tudo pronto! Toque para gerar o Pix.'); sim.textContent = '⚡ Sim, quero pular a fila — R$ 4,99'; }
+      else mostrar('Só falta confirmar:');
+    }).catch(function () { sim.disabled = false; erro('Sem conexão. Tente de novo.'); });
   }
 
   function montar() {

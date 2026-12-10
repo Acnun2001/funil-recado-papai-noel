@@ -4,7 +4,7 @@
 //   ANTECIPACAO_PRECO (opcional, em reais; padrão 4.99)
 //   DISRUPTY_OFFER_ID_ANTECIPACAO (opcional: id da oferta da antecipação na Disrupty)
 import { createHmac } from "node:crypto";
-import { codigoValido, lerRecado, salvarRecado, lerPedido, pedidos } from "../lib/util.mjs";
+import { codigoValido, lerRecado, salvarRecado, lerPedido, salvarPedido, pedidos, cpfValido } from "../lib/util.mjs";
 import { PRODUTO_DISRUPTY } from "../lib/config.mjs";
 
 const API = "https://api-sellers.disruptybr.app";
@@ -51,16 +51,32 @@ export default async (req) => {
     return json({ ok: true, status: "pendente", pix: ant.pix, total: ant.total, id: ant.saleId, token: assinar(ant.saleId) });
   }
 
-  if (req.method !== "POST") return json({ ok: false, error: "Método não permitido." }, 405);
+  // GET sem Pix pendente: informa o que já sabemos do lead (sem criar venda), para a página pedir só o que falta.
+  if (req.method !== "POST") {
+    const p = rec.pedidoAtual ? await lerPedido(rec.pedidoAtual) : null;
+    if (!p) return json({ ok: false, error: "Pedido principal não encontrado. Avise o suporte." }, 400);
+    const nome = txt(p.nome, 120), email = txt(p.email, 160).toLowerCase(), cpf = dig(p.cpf);
+    return json({
+      ok: true, status: "novo",
+      lead: {
+        nome, email, cpf,
+        faltando: [!nome && "nome", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && "email", !cpfValido(cpf) && "cpf"].filter(Boolean),
+      },
+    });
+  }
 
-  // Dados do comprador: os mesmos do pedido principal (nome, e-mail e CPF exigidos pela Disrupty já estão lá).
+  // POST: completa os dados que faltam com o que a pessoa digitou e gera o Pix.
+  const corpo = await req.json().catch(() => ({}));
   const p = rec.pedidoAtual ? await lerPedido(rec.pedidoAtual) : null;
   if (!p) return json({ ok: false, error: "Pedido principal não encontrado. Avise o suporte." }, 400);
-  const nome = txt(p.nome, 120) || "Cliente do Polo Norte";
-  const email = txt(p.email, 160).toLowerCase();
-  const cpf = dig(p.cpf || "");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ ok: false, error: "E-mail do comprador não encontrado. Avise o suporte." }, 400);
-  if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return json({ ok: false, error: "CPF do pedido não encontrado. Avise o suporte." }, 400);
+  const nome = txt(corpo.nome || p.nome, 120) || "Cliente do Polo Norte";
+  const email = txt(corpo.email || p.email, 160).toLowerCase();
+  const cpf = dig(corpo.cpf || p.cpf);
+  if (!nome) return json({ ok: false, error: "Digite o seu nome completo." }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ ok: false, error: "Digite um e-mail válido." }, 400);
+  if (!cpfValido(cpf)) return json({ ok: false, error: "Digite um CPF válido (é exigido pelo banco para o Pix)." }, 400);
+  // Guarda os dados completos no pedido: a próxima antecipação (ou outro extra) já sai sem pedir nada.
+  if (nome !== p.nome || email !== p.email || cpf !== dig(p.cpf)) await salvarPedido({ ...p, nome, email, cpf });
 
   const preco = Math.round(Number(process.env.ANTECIPACAO_PRECO || "4.99") * 100) / 100;
   const venda = {
