@@ -96,7 +96,7 @@ export default async (req) => {
   const p = {
     token, r: rec.r, saleId: sale.id, oferta: b.oferta, plano: of.plano, qtd, bumps: usados, adicionais,
     total: sale.totalAmount || totalCentavos + TAXA_PIX, pix,   // totalAmount da Disrupty já inclui a taxa status: 'pendente', assinatura,
-    email, nome, telefone: tel, criadoEm: new Date().toISOString(),
+    email, nome, cpf, telefone: tel, criadoEm: new Date().toISOString(),
   };
   await salvarPedido(p);
   await pedidos().setJSON('venda-' + sale.id, { token });   // o webhook chega só com o id da venda

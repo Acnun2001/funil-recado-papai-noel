@@ -58,6 +58,7 @@ a.aba{text-decoration:none;display:inline-block}
 .fila-rel b{font:900 30px/1 Archivo,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
 .fila-quando{margin:8px 0 0;font:800 14.5px Inter;color:var(--ink)}
 .fila-aviso{margin:12px auto 4px;max-width:30em;font-size:13.5px;line-height:1.45;background:var(--green-soft);color:var(--green-dark);border-radius:14px;padding:12px 14px}
+.fila-pula{display:inline-block;margin:18px auto 6px;max-width:30em;width:100%;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){.fila-big{animation:none}}
 .priv{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}.priv a,.priv .lk{color:var(--muted);text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer;padding:0}
 .dica{color:var(--muted);font-size:13.5px;text-align:center;margin:14px 0 0;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:10px 12px}
@@ -165,9 +166,6 @@ a.aba{text-decoration:none;display:inline-block}
       .then(function (x) { return x.json(); });
   }
   if (!/^[a-f0-9]{24}$/.test(r)) { msg('Não achamos o seu recado neste aparelho. Abra o link que chegou no seu e-mail.'); $('sub').textContent = ''; return; }
-  // Veio do funil (quiz/upsell manda para /?r=CÓDIGO sem nada mais): com antecipação pendente, vê a oferta de R$ 4,99.
-  // Quem volta depois pelo link com a flag ?fila=1 (ou abrindo de novo o mesmo endereço com ?r= na mão) cai direto na fila.
-  var veioFunil = !P.get('r') || P.get('pago') === '1';
 
   /* aparelho e navegador (27/11/2026): grava no servidor quem abriu/baixou e se deu erro, para entender falhas */
   function log(ev, m) { try { var b = JSON.stringify({ r: r, ev: ev, msg: m || '' }); if (navigator.sendBeacon) navigator.sendBeacon('/api/log', new Blob([b], { type: 'application/json' })); else fetch('/api/log', { method: 'POST', body: b, keepalive: true }); } catch (e) {} }
@@ -211,6 +209,7 @@ a.aba{text-decoration:none;display:inline-block}
       '<p class="fila-tit">Os duendes já começaram o seu vídeo!</p>' +
       '<p class="fila-rel" aria-live="polite"><b id="f-h">--</b>h <b id="f-m">--</b>min <b id="f-s">--</b>s</p>' +
       '<p class="fila-quando" id="f-quando"></p>' +
+      '<a class="bt pri fila-pula" id="f-pula" href="#">⚡ Quero antecipar e receber agora — R$ 4,99</a>' +
       '<p class="fila-aviso">Pode fechar esta página e voltar depois: este mesmo link libera o vídeo sozinho quando o tempo acabar (chegará no seu e-mail também).</p>' +
       '</div>';
     var q = new Date(fim);
@@ -226,18 +225,17 @@ a.aba{text-decoration:none;display:inline-block}
     }
     var t = { f: setInterval(tick, 1000) };
     tick();
-    // Veio do funil: popup perguntando se quer pular a fila por R$ 4,99. Recusar só fecha: a pessoa fica na fila mesmo.
-    var jaViu = false;
-    try { jaViu = sessionStorage.getItem('antecip_perguntou') === '1'; } catch (e) {}
-    if (veioFunil && !jaViu) {
-      try { sessionStorage.setItem('antecip_perguntou', '1'); } catch (e) {}
+    // Toque no botão de antecipar: popup com a oferta. Recusar só fecha: a pessoa fica na fila mesmo.
+    $('f-pula').onclick = function (e) {
+      e.preventDefault();
+      log('antecipou_clique', '');
       var pop = janela('<span class="jan-ic">⚡</span><h2 id="jan-t">Quer pular a fila?</h2>' +
         '<p>Pague <b>R$ 4,99</b> no Pix e o vídeo abre <b>agora</b>, em vez de esperar até 24h.</p>' +
         '<a class="bt pri" id="jan-pular" href="/antecipacao/?r=' + encodeURIComponent(r) + '">⚡ Sim, quero pular a fila — R$ 4,99</a>' +
         '<button class="bt jan-v" id="jan-voltar">Não, obrigado. Vou esperar</button>', null);
-      pop.querySelector('#jan-pular').onclick = function () { log('antecipou_clique', ''); };
+      pop.querySelector('#jan-pular').onclick = function () { log('antecipou_aceitou', ''); };
       pop.querySelector('#jan-voltar').onclick = pop.fechar;
-    }
+    };
     // Antecipou em outra aba e voltou: confere se já pode abrir o vídeo.
     document.addEventListener('visibilitychange', function () { if (!document.hidden && rec && !rec.antecipado) api('ver').then(function (v) { if (v && v.ok && v.pago && v.antecipado) location.reload(); }); });
   }
