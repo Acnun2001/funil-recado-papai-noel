@@ -75,3 +75,15 @@
 .of-cam .hf-photo{z-index:2}
 .of-desconto-tag{margin-top:4px;background:var(--green-bg);color:var(--green);font-weight:700;font-size:.86rem;padding:4px 12px;border-radius:999px}
 .of-preco s{color:var(--muted)}
+
+/* ===== Popup da primeira recusa ===== */
+.pop{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px}
+.pop-fundo{position:absolute;inset:0;background:#2b211dd9}
+.pop-caixa{position:relative;z-index:1;width:100%;max-width:440px;max-height:90vh;overflow:auto;background:var(--card);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px;display:grid;gap:12px;justify-items:center;text-align:center;
+  animation:popEntra .25s ease-out}
+@keyframes popEntra{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.pop-x{position:absolute;top:8px;right:8px;background:none;border:0;font:inherit;font-size:1.1rem;color:var(--muted);cursor:pointer;padding:8px}
+.pop-x:hover{color:var(--ink)}
+.pop-caixa .up-badge{align-self:stretch;justify-content:center}
+.pop-caixa .sub{font-size:.95rem;line-height:1.5}

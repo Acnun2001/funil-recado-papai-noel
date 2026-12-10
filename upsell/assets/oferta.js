@@ -1,8 +1,8 @@
 /* Página da oferta (upsell): vídeo com som, passos e botões que levam ao funil da foto (criar/) */
 (function () {
   "use strict";
-  var PRECO_CENTAVOS = 1490;
-  var PRECO_DESCONTO_CENTAVOS = 790;  // oferta de desconto para quem clica em "Não, obrigado"
+  var PRECO_CENTAVOS = 790;
+  var PRECO_DESCONTO_CENTAVOS = 490;  // oferta de desconto para quem clica em "Não, obrigado"
   var PIXEL_ID = "1693106755686196"; // Meta Pixel ("" desativa)
 
   var $ = function (s) { return document.querySelector(s); };
@@ -75,7 +75,7 @@
   btnSom.addEventListener("click", function (e) { e.stopPropagation(); alternarSom(); });
   video.addEventListener("click", alternarSom);
 
-  // telas: oferta → (não) → desconto → (não) → recusa
+  // telas: oferta → (não) → popup → desconto → (não) → recusa
   function mostrar(tela) {
     var oferta = tela === "oferta";
     $("#oferta").hidden = $(".of-passos").hidden = $("#oferta-fim").hidden = !oferta;
@@ -89,7 +89,7 @@
       window.fbq("trackCustom", "UpsellRecusado");
       window.fbq("trackCustom", "DownsellVisto", { value: PRECO_DESCONTO_CENTAVOS / 100, currency: "BRL" });
     }
-    mostrar("desconto");
+    abrirPopup(); // popup com o desconto; "Quero" leva à tela do desconto
   });
   $("#btn-recusar-desconto").addEventListener("click", function () {
     if (window.fbq) window.fbq("trackCustom", "DownsellRecusado");
@@ -100,6 +100,32 @@
     mostrar("recusa"); // sem o código (outro aparelho/navegador): mostra a tela de agradecimento
   });
   $("#btn-reconsiderar").addEventListener("click", function () { mostrar("desconto"); });
+
+  // popup da primeira recusa: segura a atenção antes da tela do desconto
+  function abrirPopup() {
+    var pop = $("#popup-recusa");
+    pop.hidden = false;
+    document.body.style.overflow = "hidden";
+    function fechar() {
+      pop.hidden = true;
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", fecharEsc);
+      mostrar("desconto");
+    }
+    function fecharEsc(e) { if (e.key === "Escape") fechar(); }
+    document.addEventListener("keydown", fecharEsc);
+    ["#popup-fechar", "#popup-fechar-x", "#popup-fechar-btn"].forEach(function (id) {
+      $(id).addEventListener("click", fechar);
+    });
+    $("#popup-quero").addEventListener("click", function () {
+      if (window.fbq) window.fbq("trackCustom", "DownsellAceito", { value: PRECO_DESCONTO_CENTAVOS / 100, currency: "BRL" });
+      pop.hidden = true;
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", fecharEsc);
+      location.href = linkFunil("desconto");
+    });
+    $("#popup-fechar").addEventListener("click", fechar);
+  }
 
   // Meta Pixel (sem dados pessoais na URL enviada)
   if (PIXEL_ID && !LOCAL) {

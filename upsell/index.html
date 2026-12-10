@@ -71,7 +71,7 @@
         <span class="step-art"><img src="media/passos/passo-2-nome.avif" alt="Celular mostrando a foto da sala e o campo para escrever" loading="lazy" decoding="async"/></span>
         <span class="step-n" aria-hidden="true">2</span>
         <h3>Diga onde deixar o presente</h3>
-        <p>Escreva o lugar exato e pague <span data-preco>R$ 14,90</span> no Pix, aqui mesmo na página.</p>
+        <p>Escreva o lugar exato e pague <span data-preco>R$ 7,90</span> no Pix, aqui mesmo na página.</p>
       </li>
       <li class="step">
         <span class="step-art"><img src="media/passos/passo-3-video.avif" alt="Mãe e filhos de pijama vendo no tablet o Papai Noel deixando o presente" loading="lazy" decoding="async"/></span>
@@ -85,7 +85,7 @@
   <section class="stack" id="oferta-fim">
     <div class="of-preco">
       <span class="of-preco-label">Oferta exclusiva para quem acabou de comprar</span>
-      <span class="price" data-preco>R$ 14,90</span>
+      <span class="price" data-preco>R$ 7,90</span>
       <span class="of-preco-label">pagamento único no Pix · só nesta página</span>
     </div>
 
@@ -119,12 +119,12 @@
     </ul>
 
     <div class="of-preco">
-      <span class="of-preco-label">De <s data-preco>R$ 14,90</s> por apenas</span>
-      <span class="price" data-preco-desconto>R$ 7,90</span>
-      <span class="of-desconto-tag"><span data-pct-desconto>47%</span> de desconto · válido só nesta tela</span>
+      <span class="of-preco-label">De <s data-preco>R$ 7,90</s> por apenas</span>
+      <span class="price" data-preco-desconto>R$ 4,90</span>
+      <span class="of-desconto-tag"><span data-pct-desconto>38%</span> de desconto · válido só nesta tela</span>
     </div>
 
-    <a class="btn block of-cta" href="criar/" data-cta-desconto>Quero por <span data-preco-desconto>R$ 7,90</span>
+    <a class="btn block of-cta" href="criar/" data-cta-desconto>Quero por <span data-preco-desconto>R$ 4,90</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
     <p class="note">Se sair desta tela, o desconto não aparece de novo.</p>
@@ -140,6 +140,23 @@
     <button class="btn ghost block" type="button" id="btn-reconsiderar">Mudei de ideia, quero o Flagra do Noel</button>
     <p class="note" data-sem-video>Pode fechar esta página.</p>
   </section>
+</div>
+
+<!-- POPUP da primeira recusa -->
+<div class="pop" id="popup-recusa" hidden>
+  <div class="pop-fundo" id="popup-fechar"></div>
+  <div class="pop-caixa" role="dialog" aria-modal="true" aria-labelledby="pop-titulo">
+    <button class="pop-x" type="button" id="popup-fechar-x" aria-label="Fechar">✕</button>
+    <p class="up-badge of-alerta"><span class="mark no">!</span> Espere! Não vá embora ainda</p>
+    <h2 id="pop-titulo" class="up-h2" style="margin-top:0">A gente libera o <em>desconto na hora</em>, só nesta tela</h2>
+    <p class="sub" style="margin:0">Mesmo vídeo do Papai Noel entrando na sua casa e deixando o presente onde você escolher — mas por apenas <strong data-preco-desconto>R$ 4,90</strong>, hoje. Se sair desta tela, esse valor não aparece de novo.</p>
+    <div class="of-preco">
+      <span class="price" data-preco-desconto>R$ 4,90</span>
+      <span class="of-desconto-tag"><span data-pct-desconto>38%</span> de desconto · só agora</span>
+    </div>
+    <button class="btn block of-cta" type="button" id="popup-quero">Quero o desconto de <span data-preco-desconto>R$ 4,90</span></button>
+    <button class="up-recusar" type="button" id="popup-fechar-btn">Não, obrigado. Prefiro pagar o valor cheio depois.</button>
+  </div>
 </div>
 
 <script src="assets/oferta.js"></script>

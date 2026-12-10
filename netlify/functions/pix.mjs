@@ -3,8 +3,8 @@
 //   DISRUPTY_PUBLIC_KEY   (obrigatória)
 //   DISRUPTY_PRIVATE_KEY  (obrigatória)
 //   DISRUPTY_OFFER_ID     (recomendada: id da oferta do upsell na Disrupty; sem ela o tracking UTMify/Pixel da Disrupty não funciona)
-//   UPSELL_PRECO          (opcional, em reais; padrão 14.90)
-//   DOWNSELL_PRECO        (opcional, em reais; padrão 7.90: oferta de desconto para quem recusou)
+//   UPSELL_PRECO          (opcional, em reais; padrão 7.90)
+//   DOWNSELL_PRECO        (opcional, em reais; padrão 4.90: oferta de desconto para quem recusou)
 //   DISRUPTY_OFFER_ID_DESCONTO (opcional: id da oferta de R$ 7,90 na Disrupty; se faltar, usa DISRUPTY_OFFER_ID)
 import { createHmac } from "node:crypto";
 
@@ -60,7 +60,7 @@ export default async (req) => {
 
   // o preço é sempre decidido aqui no servidor: só existem as duas ofertas
   const desconto = b.oferta === "desconto";
-  const preco = Math.round(Number(desconto ? (process.env.DOWNSELL_PRECO || "7.90") : (process.env.UPSELL_PRECO || "14.90")) * 100) / 100;
+  const preco = Math.round(Number(desconto ? (process.env.DOWNSELL_PRECO || "4.90") : (process.env.UPSELL_PRECO || "7.90")) * 100) / 100;
   const venda = {
     amount: preco,
     paymentMethod: "PIX",

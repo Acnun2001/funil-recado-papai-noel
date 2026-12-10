@@ -4,8 +4,8 @@
 
   // ===== CONFIGURAÇÃO =====
   var CONFIG = {
-    precoCentavos: 1490,               // só exibição; o valor cobrado é definido na função do servidor
-    precoDescontoCentavos: 790,        // oferta de desconto (link com ?oferta=desconto)
+    precoCentavos: 790,                // só exibição; o valor cobrado é definido na função do servidor
+    precoDescontoCentavos: 490,        // oferta de desconto (link com ?oferta=desconto)
     prazoEntrega: "assim que ficar pronto",
     whatsapp: "",                      // número de VOCÊS que recebe a foto pelo WhatsApp, só dígitos com DDI (ex.: "5511999999999"). Vazio = cliente escolhe o contato na hora
     pixelId: "1693106755686196",       // Meta Pixel (deixe "" para desativar)
@@ -495,7 +495,7 @@
     // Purchase não é enviado aqui: a Disrupty já manda a compra para o Pixel (evita duplicar)
     enviarForm("upsell-pagos", {
       status: "PAGO",
-      oferta: OFERTA === "desconto" ? "Desconto (R$ 7,90)" : "Normal",
+      oferta: OFERTA === "desconto" ? "Desconto (R$ 4,90)" : "Normal",
       venda_id: v.id,
       valor: brl(v.totalCents || CONFIG.precoCentavos),
       nome_cliente: state.cliente.name,
@@ -529,7 +529,7 @@
     var v = state.venda, c = state.cliente, p = v.pedido || {};
     return enviarForm("upsell-pedidos", {
       status: "Pix gerado (aguardando pagamento)",
-      oferta: OFERTA === "desconto" ? "Desconto (R$ 7,90)" : "Normal",
+      oferta: OFERTA === "desconto" ? "Desconto (R$ 4,90)" : "Normal",
       venda_id: v.id,
       valor: brl(v.totalCents || CONFIG.precoCentavos),
       nome_cliente: c.name,
