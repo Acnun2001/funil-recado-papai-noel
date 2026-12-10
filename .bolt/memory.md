@@ -9,7 +9,7 @@
 
 ## Brand personality & voice
 
-- Comunicação em português (BR) com o usuário; copy do funil em PT-BR, tom informal/afetivo ("combinado", aviso do combinado), estilo de urgência/desconto nos CTAs.
+- Copy do funil em PT-BR, tom informal/afetivo ("combinado", aviso do combinado), estilo de urgência/desconto nos CTAs.
 
 ## Visual design & UX direction
 
@@ -21,17 +21,17 @@
 
 ## Decisions, constraints & rationale
 
-- **Upsell removido do fluxo automático do funil** (2024): após Pix aprovado, o lead vai direto da tela "Pagamento aprovado" para a tela de entrega (cronômetro 24h). Os dois pontos do quiz que redirecionavam ao upsell foram trocados pelo link de entrega e o código de redirecionamento sem uso foi removido.
-- A página `/upsell/` continua existindo e acessível por link direto, fora do caminho automático; pode ser reintegrada a pedido do usuário.
-- Precificação do upsell: R$ 7,90; downsell (após recusa): R$ 4,90. Preços atualizados na página da oferta, no funil de pagamento e no servidor do Pix; percentual de desconto recalculado automaticamente.
-- Antecipação na entrega (pular a fila): R$ 4,99 via Pix, ofertada como popup ("Quer pular a fila?") apenas para quem veio do funil; recusa fecha o popup e permanece na entrega. Popup aparece uma única vez (recusa persistida); reabrir pelo link mostra direto a fila, mas antecipação continua acessível pela página própria.
-- Entrega nunca redireciona para outra página: cronômetro roda na mesma tela e o vídeo abre nela ao zerar.
-- Fluxo da foto no upsell não é obrigatório: opção "enviar depois pelo WhatsApp" pula para revisão/pagamento; após pagamento, botão abre WhatsApp com mensagem pré-preenchida (nº do pedido + local escrito pelo lead).
-- Número de WhatsApp da equipe configurável via campo `whatsapp` no topo do script do upsell (formato 55+DDD, só números); se vazio, abre WhatsApp sem contato de destino.
-- Formulário do upsell (`upsell-pedidos`) tem campo `foto_enviar` para registrar quando a foto virá via WhatsApp — validar submissões no painel Netlify após o próximo publish.
-- Cadeia de mensagens usa função `atualizarNota`; cuidado com textos duplicados/quebrados e `renderRevisar` com foto nula.
-- Deploy alvo: Netlify via publicação direta do Bolt; projeto tem `netlify.toml`, `build.sh` e funções registradas.
-- ⚠️ Variáveis de pagamento no painel Netlify: se `UPSELL_PRECO`/`DOWNSELL_PRECO` existirem com valores antigos (14,90 / 7,90), o Pix sai com valores antigos — atualizar para 7,90 / 4,90 e republicar (verificar também a variável da antecipação de R$ 4,99).
+- **Upsell removido do fluxo automático do funil**: após Pix aprovado, o lead vai direto de "Pagamento aprovado" para a tela de entrega (cronômetro 24h). Pontos do quiz que redirecionavam ao upsell foram trocados pelo link de entrega; código de redirecionamento sem uso removido.
+- Página `/upsell/` continua acessível por link direto, fora do caminho automático; pode ser reintegrada a pedido.
+- Precificação: upsell R$ 7,90; downsell (após recusa) R$ 4,90; antecipação de fila R$ 4,99. Preços na página da oferta, no funil de pagamento e no servidor do Pix; desconto recalculado automaticamente.
+- Antecipação (pular a fila) ofertada como popup ("Quer pular a fila?") apenas para quem veio do funil; recusa fecha o popup e permanece na entrega. Popup aparece uma única vez (recusa persistida); reabrir pelo link mostra a fila, antecipação acessível pela página própria.
+- Entrega nunca redireciona: cronômetro roda na mesma tela e o vídeo abre nela ao zerar.
+- Foto no upsell não é obrigatória: "enviar depois pelo WhatsApp" pula para revisão/pagamento; após pagamento, botão abre WhatsApp com mensagem pré-preenchida (nº do pedido + local escrito pelo lead).
+- Número de WhatsApp configurável via campo `whatsapp` no topo do script do upsell (formato 55+DDD, só números); se vazio, abre WhatsApp sem destino.
+- Formulário do upsell (`upsell-pedidos`) tem campo `foto_enviar` para registrar foto via WhatsApp — validar的生命— validar submissões no painel Netlify após publish.
+- Cadeia de mensagens usa `atualizarNota`; cuidado com textos duplicados/quebrados e `renderRevisar` com foto nula.
+- Deploy alvo: Netlify via publicação direta do Bolt; projeto tem `netlify.tomenor`, `build.sh` e funções registradas.
+- ⚠️ Variáveis no painel Netlify: se `UPSELL_PRECO`/`DOWNSELL_PRECO` existirem com valores antigos (14,90 / 7,90), o Pix sai com valores antigos — atualizar para 7,90 / 4,90 e republicar (verificar também a variável da antecipação de R$ 4,99).
 - Seletor de hosting provider só disponível antes de publicar na hospedagem do Bolt; publicar exige despublicar antes, se aplicável.
 
 ## Open questions & assumptions
@@ -41,3 +41,4 @@
 - Não confirmado se as variáveis da Disrupty/preços (incluindo a da antecipação) já existem no painel Netlify ou precisam ser criadas/atualizadas.
 - Assumido que a conta Netlify do usuário ainda não está conectada ao Bolt.
 - Mecanismo de persistência da recusa do popup de antecipação (flag no pedido vs. storage local) ainda a validar.
+- Validação do TikTok Pixel pendente: conferir no Gerenciador de Anúncios se os eventos de página aparecem após publicar.
