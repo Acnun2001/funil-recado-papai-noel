@@ -58,6 +58,11 @@ a.aba{text-decoration:none;display:inline-block}
 .fila-rel b{font:900 30px/1 Archivo,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
 .fila-quando{margin:8px 0 0;font:800 14.5px Inter;color:var(--ink)}
 .fila-aviso{margin:12px auto 4px;max-width:30em;font-size:13.5px;line-height:1.45;background:var(--green-soft);color:var(--green-dark);border-radius:14px;padding:12px 14px}
+.fila-guardar{margin:16px auto 0;max-width:30em}
+.fila-guardar-tit{margin:0 0 8px;font:800 14.5px Inter,sans-serif;color:var(--ink)}
+.fila-link{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.fila-link span{flex:1 1 100%;font:600 12.5px/1.35 Inter,sans-serif;color:#2b1a0a;word-break:break-all;text-align:left;background:#fff;border:1px solid #eadfce;border-radius:10px;padding:9px 11px}
+.fila-guardar-aviso{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#6b5a48}
 .fila-pula{display:inline-block;margin:18px auto 6px;max-width:30em;width:100%;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){.fila-big{animation:none}}
 .priv{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}.priv a,.priv .lk{color:var(--muted);text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer;padding:0}
@@ -217,10 +222,20 @@ a.aba{text-decoration:none;display:inline-block}
       '<p class="fila-rel" aria-live="polite"><b id="f-h">--</b>h <b id="f-m">--</b>min <b id="f-s">--</b>s</p>' +
       '<p class="fila-quando" id="f-quando"></p>' +
       '<a class="bt pri fila-pula" id="f-pula" href="#">⚡ Quero antecipar e receber agora — R$ 4,99</a>' +
+      '<div class="fila-guardar"><p class="fila-guardar-tit">🔗 Guarde o link do seu pedido</p>' +
+      '<div class="fila-link"><span id="f-link"></span><button class="bt" id="f-copiar" type="button" style="width:auto;padding:10px 14px;margin:0">📋 Copiar</button></div>' +
+      '<p class="fila-guardar-aviso">Toque em copiar e salve (ou mande para você mesmo no WhatsApp) para abrir o vídeo quando quiser.</p></div>' +
       '<p class="fila-aviso">Pode fechar esta página e voltar depois: este mesmo link libera o vídeo sozinho quando o tempo acabar (chegará no seu e-mail também).</p>' +
       '</div>';
     var q = new Date(fim);
     $('f-quando').textContent = 'Liberação garantida até ' + ('0' + q.getHours()).slice(-2) + ':' + ('0' + q.getMinutes()).slice(-2) + ' de amanhã';
+    $('f-link').textContent = location.origin + '/?r=' + r;
+    $('f-copiar').onclick = function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText($('f-link').textContent) : Promise.reject())
+        .then(function () { b.textContent = '✅ Copiado!'; setTimeout(function () { b.textContent = '📋 Copiar'; }, 2000); })
+        .catch(function () {});
+    };
     function tick() {
       var s = Math.max(0, Math.round((fim - Date.now()) / 1000));
       var h = $('f-h');
