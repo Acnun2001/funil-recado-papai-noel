@@ -8,26 +8,29 @@
 
 ## Brand personality & voice
 
-- Comunicação em português (BR) com o usuário; copy do funil também em PT-BR, tom informal/afetivo ("combinado", aviso do combinado).
+- Comunicação em português (BR) com o usuário; copy do funil em PT-BR, tom informal/afetivo ("combinado", aviso do combinado), estilo de urgência/desconto nos CTAs.
 
 ## Visual design & UX direction
 
 - Upsell é um stepper por etapas (foto → revisão → pagamento → confirmação), com divisor "ou" entre alternativas (ex.: "Tirar foto" / "Escolher da galeria") e botão de ação alternativo para pular.
 - Confirmação usa botão de ação destaque (ex.: "Enviar a foto pelo WhatsApp") e notas de status do pedido ("Combinado: foto do lugar chega pelo WhatsApp").
-- Revisão mostra thumb/resumo do pedido; precisa renderizar bem quando não há foto (evitar imagem quebrada).
+- Revisão mostra thumb/resumo do pedido; renderizar bem quando não há foto (evitar imagem quebrada).
+- Recusa no upsell mostra popup de retenção sobre a página ("Espere! Não vá embora ainda") com preço do downsell em destaque; fechável via X, clique no fundo escuro, tecla Esc ou "Não, obrigado" — só depois leva à tela normal do downsell.
 
 ## Decisions, constraints & rationale
 
-- Fluxo da foto no upsell não é mais obrigatório: opção "enviar depois pelo WhatsApp" pula para revisão/pagamento; após pagamento, botão abre WhatsApp com mensagem pré-preenchida (nº do pedido + local escrito pelo lead).
+- Precificação do upsell: R$ 7,90; downsell (após recusa): R$ 4,90. Preços atualizados na página da oferta, no funil de pagamento e no servidor do Pix; percentual de desconto recalculado automaticamente.
+- Primeira recusa abre popup de retenção em vez de redirecionar direto ao downsell.
+- Fluxo da foto no upsell não é obrigatório: opção "enviar depois pelo WhatsApp" pula para revisão/pagamento; após pagamento, botão abre WhatsApp com mensagem pré-preenchida (nº do pedido + local escrito pelo lead).
 - Número de WhatsApp da equipe configurável via campo `whatsapp` no topo do script do upsell (formato 55+DDD, só números); se vazio, abre WhatsApp sem contato de destino.
-- Formulário de pedidos do upsell (`upsell-pedidos`) ganhou campo `foto_enviar` para registrar quando a foto virá via WhatsApp — validar submissões no painel Netlify após o próximo publish.
+- Formulário do upsell (`upsell-pedidos`) tem campo `foto_enviar` para registrar quando a foto virá via WhatsApp — validar submissões no painel Netlify após o próximo publish.
 - Cadeia de mensagens usa função `atualizarNota`; cuidado com textos duplicados/quebrados e `renderRevisar` com foto nula.
-- Deploy alvo: Netlify via publicação direta do Bolt; projeto tem `netlify.toml`, `build.sh` e funções registradas. Variáveis de pagamento (Disrupty, ids de ofertas) devem ser configuradas no painel Netlify após o primeiro publish, senão o Pix não funciona.
+- Deploy alvo: Netlify via publicação direta do Bolt; projeto tem `netlify.toml`, `build.sh` e funções registradas.
+- ⚠️ Variáveis de pagamento no painel Netlify: se `UPSELL_PRECO`/`DOWNSELL_PRECO` existirem com valores antigos (14,90 / 7,90), o Pix sai com valores antigos — usuário precisa atualizá-las para 7,90 / 4,90 e republicar.
 - Seletor de hosting provider só disponível antes de publicar na hospedagem do Bolt; publicar exige despublicar antes, se aplicável.
 
 ## Open questions & assumptions
 
-- Número de WhatsApp de atendimento ainda não definido pelo usuário (campo `whatsapp` vazio por padrão).
+- Número de WhatsApp de atendimento ainda não definido (campo `whatsapp` vazio por padrão).
+- Não confirmado se as variáveis da Disrupty/preços já existem no painel Netlify ou precisam ser criadas/atualizadas.
 - Assumido que a conta Netlify do usuário ainda não está conectada ao Bolt.
-- Não confirmado se as variáveis da Disrupty já existem em algum ambiente ou precisam ser criadas do zero.
-- Público, marca e estética visual detalhadas ainda não inferidos.
