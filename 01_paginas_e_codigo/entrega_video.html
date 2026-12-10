@@ -169,7 +169,7 @@ a.aba{text-decoration:none;display:inline-block}
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (x) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[x]; }); }
   function msg(t) { $('area').innerHTML = '<div class="msg">' + t + '</div>'; }
   function api(acao, corpo) {
-    return fetch('/api/' + acao + (corpo ? '' : '?r=' + r), corpo ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) } : { cache: 'no-store' })
+    return fetch('/api/' + acao + '?r=' + r, corpo ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) } : { cache: 'no-store' })
       .then(function (x) { return x.json(); });
   }
   if (!/^[a-f0-9]{24}$/.test(r)) { msg('Não achamos o seu recado neste aparelho. Abra o link que chegou no seu e-mail.'); $('sub').textContent = ''; return; }
