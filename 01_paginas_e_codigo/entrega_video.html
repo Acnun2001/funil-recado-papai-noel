@@ -57,9 +57,7 @@ a.aba{text-decoration:none;display:inline-block}
 .fila-rel{margin:0;font:700 15px Inter;color:var(--muted)}
 .fila-rel b{font:900 30px/1 Archivo,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
 .fila-quando{margin:8px 0 0;font:800 14.5px Inter;color:var(--ink)}
-.fila-aviso{margin:12px auto 18px;max-width:30em;font-size:13.5px;line-height:1.45;background:var(--green-soft);color:var(--green-dark);border-radius:14px;padding:12px 14px}
-.fila-pula{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;margin:0 auto;padding:16px 14px;border-radius:14px;background:var(--red);color:#fff;font:900 16px/1.2 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 0 var(--red-dark),0 14px 26px -10px rgba(220,38,38,.55)}
-.fila-pula:active{box-shadow:0 2px 0 var(--red-dark);transform:translateY(2px)}
+.fila-aviso{margin:12px auto 4px;max-width:30em;font-size:13.5px;line-height:1.45;background:var(--green-soft);color:var(--green-dark);border-radius:14px;padding:12px 14px}
 @media (prefers-reduced-motion:reduce){.fila-big{animation:none}}
 .priv{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}.priv a,.priv .lk{color:var(--muted);text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer;padding:0}
 .dica{color:var(--muted);font-size:13.5px;text-align:center;margin:14px 0 0;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:10px 12px}
@@ -187,8 +185,8 @@ a.aba{text-decoration:none;display:inline-block}
         if (tentativas++ < 30) { msg('Confirmando o pagamento com o Polo Norte... ✨'); setTimeout(carregar, 2000); return; }
         msg('O pagamento ainda não foi confirmado. Se você já pagou, espere 1 minuto e atualize a página.'); return;
       }
-      // Antecipação não paga: quem veio do funil vê a oferta de R$ 4,99; quem voltou depois, a fila com o cronômetro.
-      if (!rec.antecipado) { fecharCarregando(); if (veioFunil) location.replace('/antecipacao/?r=' + encodeURIComponent(r)); else mostrarFila(); return; }
+      // Antecipação não paga: fila com contagem de 24h (a oferta de pular a fila aparece como popup em cima dela).
+      if (!rec.antecipado) { fecharCarregando(); mostrarFila(); return; }
       // Pago e ainda sem nenhuma criança (30/11/2026: as respostas do quiz não foram salvas): abre o formulário, sem cobrar.
       if (!rec.criancas.length) { fecharCarregando(); preencher(); return; }
       // gravador (gravar=1&c=N): abre direto na criança N do recado
@@ -214,7 +212,6 @@ a.aba{text-decoration:none;display:inline-block}
       '<p class="fila-rel" aria-live="polite"><b id="f-h">--</b>h <b id="f-m">--</b>min <b id="f-s">--</b>s</p>' +
       '<p class="fila-quando" id="f-quando"></p>' +
       '<p class="fila-aviso">Pode fechar esta página e voltar depois: este mesmo link libera o vídeo sozinho quando o tempo acabar (chegará no seu e-mail também).</p>' +
-      '<a class="bt pri fila-pula" id="b-pular-fila" href="/antecipacao/?r=' + encodeURIComponent(r) + '">⚡ Não quero esperar: antecipar meu vídeo por R$ 4,99</a>' +
       '</div>';
     var q = new Date(fim);
     $('f-quando').textContent = 'Liberação garantida até ' + ('0' + q.getHours()).slice(-2) + ':' + ('0' + q.getMinutes()).slice(-2) + ' de amanhã';
@@ -229,8 +226,20 @@ a.aba{text-decoration:none;display:inline-block}
     }
     var t = { f: setInterval(tick, 1000) };
     tick();
+    // Veio do funil: popup perguntando se quer pular a fila por R$ 4,99. Recusar só fecha: a pessoa fica na fila mesmo.
+    var jaViu = false;
+    try { jaViu = sessionStorage.getItem('antecip_perguntou') === '1'; } catch (e) {}
+    if (veioFunil && !jaViu) {
+      try { sessionStorage.setItem('antecip_perguntou', '1'); } catch (e) {}
+      var pop = janela('<span class="jan-ic">⚡</span><h2 id="jan-t">Quer pular a fila?</h2>' +
+        '<p>Pague <b>R$ 4,99</b> no Pix e o vídeo abre <b>agora</b>, em vez de esperar até 24h.</p>' +
+        '<a class="bt pri" id="jan-pular" href="/antecipacao/?r=' + encodeURIComponent(r) + '">⚡ Sim, quero pular a fila — R$ 4,99</a>' +
+        '<button class="bt jan-v" id="jan-voltar">Não, obrigado. Vou esperar</button>', null);
+      pop.querySelector('#jan-pular').onclick = function () { log('antecipou_clique', ''); };
+      pop.querySelector('#jan-voltar').onclick = pop.fechar;
+    }
     // Antecipou em outra aba e voltou: confere se já pode abrir o vídeo.
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && !$('b-pular-fila')) return; if (!document.hidden && rec && !rec.antecipado) api('ver').then(function (v) { if (v && v.ok && v.pago && v.antecipado) location.reload(); }); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && rec && !rec.antecipado) api('ver').then(function (v) { if (v && v.ok && v.pago && v.antecipado) location.reload(); }); });
   }
 
   function montar() {
