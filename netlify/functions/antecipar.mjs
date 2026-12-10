@@ -4,6 +4,7 @@
 //   ANTECIPACAO_PRECO (opcional, em reais; padrão 4.99)
 //   DISRUPTY_OFFER_ID_ANTECIPACAO (opcional: id da oferta da antecipação na Disrupty)
 import { createHmac } from "node:crypto";
+import QRCode from 'qrcode';
 import { codigoValido, lerRecado, salvarRecado, lerPedido, salvarPedido, pedidos, cpfValido } from "../lib/util.mjs";
 import { PRODUTO_DISRUPTY } from "../lib/config.mjs";
 
@@ -41,6 +42,10 @@ export default async (req) => {
 
   // Mesmo Pix de volta enquanto ele estiver válido (rede caiu, F5, volta do app do banco).
   if (ant && ant.status === "pendente" && ant.saleId && ant.pix && ant.pix.expira * 1000 > Date.now() + 60000) {
+    if (!ant.pix.qr_base64) {   // Pix antigo salvo sem imagem: desenha a partir do copia e cola
+      ant.pix.qr_base64 = (await QRCode.toDataURL(ant.pix.qr_code, { margin: 1, width: 360 })).split(',')[1];
+      await salvarRecado({ ...rec, antecipacao: ant });
+    }
     let st = null;
     try { st = await statusVenda(ant.saleId); } catch (e) { console.error("antecipar status", e.message); }
     if (st === "PAGO") {
@@ -110,6 +115,7 @@ export default async (req) => {
 
   const s = d.sale, px = s.payment.pix;
   let base64 = typeof px.qrCodeBase64 === "string" ? px.qrCodeBase64.replace(/^data:image\/\w+;base64,/, "") : "";
+  if (!base64) base64 = (await QRCode.toDataURL(px.key, { margin: 1, width: 360 })).split(',')[1];   // a Disrupty às vezes não manda a imagem
   const expiraMs = Date.parse(px.expiresAt || "") || Date.now() + 30 * 60000;
   const pix = { qr_code: px.key, qr_base64: base64, expira: Math.floor(expiraMs / 1000) };
   const novo = { status: "pendente", saleId: s.id, total: s.totalAmount || Math.round(preco * 100), pix, criadoEm: new Date().toISOString() };
