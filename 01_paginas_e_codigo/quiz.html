@@ -593,23 +593,9 @@ src="https://www.facebook.com/tr?id=1693106755686196&ev=PageView&noscript=1"
         (C.qtd > 1 ? '<p class="sub">Os vídeos ' + nomesDaCompra() + ' estão no mesmo link: é só tocar no nome no alto do vídeo.</p>' : '') +
         noelVid('s9-tchau', true) + '</div>';
     }, ligar: function () { esquecerPix(); som('festa'); },
-      botao: function () { return upsellVisto() ? '▶ Assistir ao vídeo agora' : 'Continuar'; },
-      acao: function () { if (upsellVisto()) location.href = '/?r=' + token; else irUpsell(); }, verde: true },
+      botao: function () { return '▶ Assistir ao vídeo agora'; },
+      acao: function () { location.href = '/?r=' + token; }, verde: true },
   ];
-  /* Upsell (Flagra do Noel, em /upsell/): depois do Pix aprovado, uma vez por pedido. Os dados do comprador vão na URL
-     para o upsell já preencher o Pix dele; a página do upsell tira esses dados da barra de endereço ao abrir. */
-  function upsellChave() { return 'recado_upsell_' + ((C.pedido && C.pedido.token) || token); }
-  function upsellVisto() { try { return !!localStorage.getItem(upsellChave()); } catch (e) { return false; } }
-  function irUpsell() {
-    try { localStorage.setItem(upsellChave(), '1'); } catch (e) {}
-    var u = new URLSearchParams(), q = new URLSearchParams(location.search);
-    if (C.nome) u.set('nome', C.nome);
-    if (C.email) u.set('email', C.email);
-    if (C.tel) u.set('telefone', String(C.tel).replace(/\D/g, ''));
-    if (C.cpf) u.set('cpf', String(C.cpf).replace(/\D/g, ''));
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck', 'fbclid'].forEach(function (k) { if (q.get(k)) u.set(k, q.get(k)); });
-    location.href = '/upsell/?' + u.toString();
-  }
   var TOTAL = 8;
   // Nº da etapa no MuskPage (eventos.etapa). 1 = visita (automático). Crianças a mais: +100 / +200. Os nomes ficam no
   // JSON "tw-etapas" no fim da página, que o painel lê para mostrar o funil.
@@ -789,7 +775,6 @@ src="https://www.facebook.com/tr?id=1693106755686196&ev=PageView&noscript=1"
   function cookie(n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
   function fallback() { try { var u = new URL(PAY + '/c/' + (ofAtual().codigo || OF.completo)); u.search = location.search; if (/^[a-f0-9]{24}$/.test(token)) u.searchParams.set('rc', token); return u.toString(); } catch (e) { return PAY + '/c/' + OF.completo; } }
   function irPara(id) {
-    if (id === 'pago' && !upsellVisto()) { esquecerPix(); irUpsell(); return; }   // pagou: abre o upsell direto, sem a tela de obrigado
     passo = TELAS.map(function (x) { return x.id; }).indexOf(id); render(); }
   function recadoOk() { return /^[a-f0-9]{24}$/.test(token); }
   function semPagar(html) { C.gerando = false; atualizar(); $('pg-erro').innerHTML = html; $('pg-erro').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
