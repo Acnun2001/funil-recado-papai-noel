@@ -49,6 +49,18 @@ a.aba{text-decoration:none;display:inline-block}
 .pre b{display:block;font:800 15.5px/1.2 Archivo,sans-serif}.pre small{display:block;color:var(--muted);font-size:13px;line-height:1.3;margin-top:2px}
 .pre .ab{margin-left:auto;flex:none;background:var(--green);color:#fff;font:800 13px Inter;padding:7px 12px;border-radius:999px}
 .msg{text-align:center;padding:60px 10px;color:var(--muted)}
+/* fila de alta demanda (antecipação não paga): contagem regressiva de 24h */
+.fila-msg{padding:44px 8px}
+.fila-big{display:block;font-size:56px;line-height:1;margin-bottom:8px;animation:filaBalanca 2.6s ease-in-out infinite}
+@keyframes filaBalanca{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.fila-tit{font:900 21px/1.2 Archivo,sans-serif;color:var(--ink);margin:0 0 10px}
+.fila-rel{margin:0;font:700 15px Inter;color:var(--muted)}
+.fila-rel b{font:900 30px/1 Archivo,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.fila-quando{margin:8px 0 0;font:800 14.5px Inter;color:var(--ink)}
+.fila-aviso{margin:12px auto 18px;max-width:30em;font-size:13.5px;line-height:1.45;background:var(--green-soft);color:var(--green-dark);border-radius:14px;padding:12px 14px}
+.fila-pula{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;margin:0 auto;padding:16px 14px;border-radius:14px;background:var(--red);color:#fff;font:900 16px/1.2 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 0 var(--red-dark),0 14px 26px -10px rgba(220,38,38,.55)}
+.fila-pula:active{box-shadow:0 2px 0 var(--red-dark);transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){.fila-big{animation:none}}
 .priv{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}.priv a,.priv .lk{color:var(--muted);text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer;padding:0}
 .dica{color:var(--muted);font-size:13.5px;text-align:center;margin:14px 0 0;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:10px 12px}
 #cert{display:none}
@@ -155,6 +167,9 @@ a.aba{text-decoration:none;display:inline-block}
       .then(function (x) { return x.json(); });
   }
   if (!/^[a-f0-9]{24}$/.test(r)) { msg('Não achamos o seu recado neste aparelho. Abra o link que chegou no seu e-mail.'); $('sub').textContent = ''; return; }
+  // Veio do funil (quiz/upsell manda para /?r=CÓDIGO sem nada mais): com antecipação pendente, vê a oferta de R$ 4,99.
+  // Quem volta depois pelo link com a flag ?fila=1 (ou abrindo de novo o mesmo endereço com ?r= na mão) cai direto na fila.
+  var veioFunil = !P.get('r') || P.get('pago') === '1';
 
   /* aparelho e navegador (27/11/2026): grava no servidor quem abriu/baixou e se deu erro, para entender falhas */
   function log(ev, m) { try { var b = JSON.stringify({ r: r, ev: ev, msg: m || '' }); if (navigator.sendBeacon) navigator.sendBeacon('/api/log', new Blob([b], { type: 'application/json' })); else fetch('/api/log', { method: 'POST', body: b, keepalive: true }); } catch (e) {} }
@@ -172,6 +187,8 @@ a.aba{text-decoration:none;display:inline-block}
         if (tentativas++ < 30) { msg('Confirmando o pagamento com o Polo Norte... ✨'); setTimeout(carregar, 2000); return; }
         msg('O pagamento ainda não foi confirmado. Se você já pagou, espere 1 minuto e atualize a página.'); return;
       }
+      // Antecipação não paga: quem veio do funil vê a oferta de R$ 4,99; quem voltou depois, a fila com o cronômetro.
+      if (!rec.antecipado) { fecharCarregando(); if (veioFunil) location.replace('/antecipacao/?r=' + encodeURIComponent(r)); else mostrarFila(); return; }
       // Pago e ainda sem nenhuma criança (30/11/2026: as respostas do quiz não foram salvas): abre o formulário, sem cobrar.
       if (!rec.criancas.length) { fecharCarregando(); preencher(); return; }
       // gravador (gravar=1&c=N): abre direto na criança N do recado
@@ -183,6 +200,37 @@ a.aba{text-decoration:none;display:inline-block}
       else carregando.texto(c0.nome, c0.genero, tit);
       montar();
     }).catch(function () { fecharCarregando(); msg('Sem conexão. Atualize a página.'); });
+  }
+
+  /* Antecipação não paga: o vídeo fica na fila de alta demanda, com contagem até liberar sozinho (24h após o pagamento).
+     Quando o tempo acaba (ou a pessoa antecipa por R$ 4,99 e volta), o recarregar abre o vídeo normalmente. */
+  function mostrarFila() {
+    var fim = rec.espera_fim || Date.now() + 24 * 3600 * 1000;
+    $('tit').innerHTML = 'O seu recado <em>está sendo feito!</em>';
+    $('sub').textContent = 'Estamos com alta demanda no Polo Norte. Seu vídeo fica pronto no prazo abaixo.';
+    $('area').innerHTML = '<div class="msg fila-msg">' +
+      '<span class="fila-big">🧝</span>' +
+      '<p class="fila-tit">Os duendes já começaram o seu vídeo!</p>' +
+      '<p class="fila-rel" aria-live="polite"><b id="f-h">--</b>h <b id="f-m">--</b>min <b id="f-s">--</b>s</p>' +
+      '<p class="fila-quando" id="f-quando"></p>' +
+      '<p class="fila-aviso">Pode fechar esta página e voltar depois: este mesmo link libera o vídeo sozinho quando o tempo acabar (chegará no seu e-mail também).</p>' +
+      '<a class="bt pri fila-pula" id="b-pular-fila" href="/antecipacao/?r=' + encodeURIComponent(r) + '">⚡ Não quero esperar: antecipar meu vídeo por R$ 4,99</a>' +
+      '</div>';
+    var q = new Date(fim);
+    $('f-quando').textContent = 'Liberação garantida até ' + ('0' + q.getHours()).slice(-2) + ':' + ('0' + q.getMinutes()).slice(-2) + ' de amanhã';
+    function tick() {
+      var s = Math.max(0, Math.round((fim - Date.now()) / 1000));
+      var h = $('f-h');
+      if (!h) return;
+      h.textContent = Math.floor(s / 3600);
+      $('f-m').textContent = ('0' + Math.floor(s % 3600 / 60)).slice(-2);
+      $('f-s').textContent = ('0' + s % 60).slice(-2);
+      if (s <= 0) { clearInterval(t.f); carregar(); }
+    }
+    var t = { f: setInterval(tick, 1000) };
+    tick();
+    // Antecipou em outra aba e voltou: confere se já pode abrir o vídeo.
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !$('b-pular-fila')) return; if (!document.hidden && rec && !rec.antecipado) api('ver').then(function (v) { if (v && v.ok && v.pago && v.antecipado) location.reload(); }); });
   }
 
   function montar() {

@@ -56,6 +56,17 @@
 # Upsell (Flagra do Noel) fica em /upsell/ (pasta "upsell"). O quiz sempre manda para "/upsell/" com a barra no fim,
 # porque as páginas usam caminhos relativos. (Regra /upsell -> /upsell/ não é usada: o Netlify ignora a barra e entraria em loop.)
 
+# Antecipação (pular a fila por R$ 4,99): página em /antecipacao/
+[[redirects]]
+  from = "/antecipacao"
+  to = "/antecipacao/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/antecipacao/"
+  to = "/antecipacao/index.html"
+  status = 200
+
 # Link de "pagar em outra página" do quiz: volta para o quiz (não há checkout separado)
 [[redirects]]
   from = "/c/*"

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Seu vídeo está sendo preparado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--green:#167a3e;--green-dark:#0b3d20;--green-soft:#e8f5ec;--cream:#fbf7f0;--red:#dc2626;--red-dark:#a51b1b;--ink:#1b211d;--muted:#5d6862;--line:#ece4d6}
+body{margin:0;min-height:100vh;background:radial-gradient(1.2px 1.2px at 50% 50%,rgba(22,122,62,.08) 98%,transparent) 0 0/22px 22px,var(--cream);color:var(--ink);font:400 16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.faixa-top{background:linear-gradient(180deg,var(--green),var(--green-dark));color:#fff;text-align:center;font:800 13.5px Inter,system-ui;padding:9px 12px;letter-spacing:.02em}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 60px}
+.cab{text-align:center;margin:6px 0 18px}
+.selo-top{display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);color:var(--green);font:800 13px Inter;padding:6px 13px;border-radius:999px;margin-bottom:10px}
+h1{font:900 clamp(26px,6.4vw,38px)/1.08 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.sub{color:var(--muted);margin:0;font-size:15.5px}
+.caixa{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-top:16px;box-shadow:0 10px 30px -18px rgba(30,20,10,.25)}
+.caixa h2{margin:0 0 6px;font:900 20px/1.2 Archivo,sans-serif}
+.caixa p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.passo{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:8px 0}
+.passo .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font:800 14px/26px Inter;text-align:center}
+.passo p{margin:0;font-size:14.5px;color:var(--ink)}
+.prix{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:6px 0 14px}
+.prix s{color:#9a948a;font-weight:700;font-size:15px}
+.prix b{font:900 42px/1 Archivo,sans-serif;color:var(--red)}
+.etiqueta{display:inline-block;background:#ffd45c;color:#4a2b00;font:900 13px Archivo,sans-serif;letter-spacing:.03em;padding:6px 13px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 3px 0 #c8941b}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px 14px;border-radius:14px;border:0;font:800 15px/1.2 Inter,system-ui;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.bt:active{transform:translateY(2px)}
+.bt.pri{background:var(--red);color:#fff;font:900 17px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 6px 0 var(--red-dark),0 14px 26px -10px rgba(220,38,38,.55)}
+.bt.pri:active{box-shadow:0 2px 0 var(--red-dark)}
+.bt.pri[disabled]{opacity:.7;cursor:wait;animation:none}
+.bt.v{background:transparent;color:var(--muted);font-weight:700;border:2px solid var(--line);margin-top:10px}
+.bt[hidden]{display:none}
+.erro{color:var(--red-dark);font-weight:700;font-size:14px;text-align:center;margin:10px 0 0;min-height:1em}
+/* Pix */
+.qr{display:block;width:min(280px,72vw);margin:6px auto 12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px}
+.qr img{width:100%;display:block;border-radius:8px}
+.cod{display:flex;gap:8px;margin:0 0 12px}
+.cod span{flex:1;min-width:0;background:var(--cream);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font:600 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere;max-height:76px;overflow:auto}
+.total{text-align:center;font:800 17px Archivo,sans-serif;margin:0 0 14px}
+.passo-pix{text-align:center;color:var(--muted);font-size:14px;display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
+.passo-pix i{width:14px;height:14px;flex:none;border-radius:50%;border:2.5px solid var(--green);border-top-color:transparent;animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+/* fila / cronômetro */
+.fila{text-align:center}
+.fila .big{font-size:54px;line-height:1;margin:6px 0 10px;animation:balanca 2.6s ease-in-out infinite}
+@keyframes balanca{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.relogio{display:flex;justify-content:center;gap:10px;margin:14px 0 6px}
+.relogio div{background:var(--cream);border:2px solid var(--line);border-radius:14px;padding:10px 0;width:76px}
+.relogio b{display:block;font:900 30px/1 Archivo,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.relogio small{display:block;color:var(--muted);font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.fila .quando{font:800 15.5px Inter;color:var(--ink);margin:10px 0 0}
+.fila .aviso{background:var(--green-soft);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--green-dark);margin:14px 0 0;text-align:left}
+.barra{height:10px;border-radius:99px;background:var(--cream);border:1px solid var(--line);overflow:hidden;margin:16px 0 4px}
+.barra i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(180deg,#34c46a,#1e9b4f);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.barra-leg{font:700 12.5px Inter;color:var(--muted)}
+.ok-big{font-size:60px;line-height:1;margin:4px 0 8px;animation:pop .5s both}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.priv{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0}.priv a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.fila .big,.ok-big{animation:none}}
+</style>
+</head>
+<body>
+<div class="faixa-top">🎄 Direto do Polo Norte para a sua família</div>
+<div class="wrap">
+  <div class="cab">
+    <span class="selo-top">🎅 Compra confirmada!</span>
+    <h1>Recebemos o seu pagamento — <em>seu vídeo já está na fila!</em></h1>
+    <p class="sub" id="sub">O Papai Noel está com muito movimento hoje. A sua vez chega em até <b>24 horas</b>.</p>
+  </div>
+
+  <!-- 1) Oferta da antecipação -->
+  <div class="caixa" id="t-oferta">
+    <div style="text-align:center"><span class="etiqueta">⚡ Pule a fila</span></div>
+    <div class="prix"><s>R$ 19,90</s><b>R$ 4,99</b></div>
+    <h2 style="text-align:center">Quer o vídeo AGORA, em vez de esperar 24h?</h2>
+    <p style="text-align:center">Com a antecipação, o Noel corta na frente e entrega o seu recado <b>na hora</b>, aqui mesmo nesta página.</p>
+    <div class="passo"><span class="n">1</span><p>Toque no botão e pague <b>R$ 4,99</b> no Pix (leva menos de 1 minuto).</p></div>
+    <div class="passo"><span class="n">2</span><p>O pagamento cai na hora e a página abre o vídeo sozinha. Sem esperar, sem e-mail.</p></div>
+    <button class="bt pri" id="b-antecipar" style="margin-top:8px">⚡ Quero meu vídeo agora — R$ 4,99</button>
+    <p class="erro" id="erro-oferta"></p>
+    <button class="bt v" id="b-esperar">Não, obrigado. Espero até 24h pelo meu vídeo</button>
+  </div>
+
+  <!-- 2) Pix da antecipação -->
+  <div class="caixa" id="t-pix" hidden>
+    <h2 style="text-align:center">Pague R$ 4,99 no Pix e o vídeo abre na hora</h2>
+    <img class="qr" id="qr" alt="QR Code do Pix">
+    <p class="total">Total: R$ 4,99</p>
+    <div class="cod"><span id="pix-cod"></span><button class="bt" id="b-copiar" style="width:auto;padding:10px 14px;margin:0">📋 Copiar</button></div>
+    <ol style="margin:0 0 14px;padding-left:20px;color:var(--muted);font-size:14px">
+      <li>Toque em <b>Copiar código Pix</b></li>
+      <li>No app do seu banco, escolha <b>Pix Copia e Cola</b></li>
+      <li>Cole o código e confirme. Esta tela muda sozinha 🎅</li>
+    </ol>
+    <p class="passo-pix"><i></i><span id="pix-espera">Aguardando o Pix...</span></p>
+    <button class="bt v" id="b-cancelar-pix">Prefiro esperar as 24h</button>
+  </div>
+
+  <!-- 3) Recusa: fila com cronômetro de 24h -->
+  <div class="caixa fila" id="t-fila" hidden>
+    <span class="etiqueta">🍪 Na fila do forno</span>
+    <div class="big">🧝</div>
+    <h2>Os duendes já começaram o seu vídeo!</h2>
+    <p>Assim que ficar pronto, o link pessoal <b id="link-proprio">desta página</b> libera o vídeo automaticamente — e avisamos também no seu e-mail.</p>
+    <div class="relogio" aria-live="polite">
+      <div><b id="h">24</b><small>horas</small></div>
+      <div><b id="m">00</b><small>min</small></div>
+      <div><b id="s">00</b><small>seg</small></div>
+    </div>
+    <div class="barra"><i id="barra-fila"></i></div>
+    <p class="barra-leg" id="barra-leg">Seu lugar na fila está garantido</p>
+    <p class="quando" id="quando"></p>
+    <div class="aviso">📌 Pode fechar esta página: guarde o link <b id="link-curto"></b>. Ao voltar depois das 24h, o vídeo abre de imediato, sem pagar nada mais.</div>
+    <button class="bt pri" id="b-mudar-ideia" style="margin-top:14px">⚡ Mudei de ideia: quero pular a fila — R$ 4,99</button>
+  </div>
+
+  <!-- 4) Pago: segue para o vídeo -->
+  <div class="caixa fila" id="t-ok" hidden>
+    <div class="ok-big">🎉</div>
+    <h2>Fila pulada! Abrindo o seu vídeo...</h2>
+    <p>Você vai cair direto no recado. Boa diversão!</p>
+  </div>
+
+  <p class="priv"><a href="/privacidade" target="_blank" rel="noopener">Privacidade e uso das fotos</a></p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.getElementById(s); };
+  var q = new URLSearchParams(location.search);
+  var r = q.get('r') || '';
+  try { if (/^[a-f0-9]{24}$/.test(r)) localStorage.setItem('recado_r', r); else r = localStorage.getItem('recado_r') || ''; } catch (e) {}
+  var API = '/api/antecipar?r=' + encodeURIComponent(r);
+  var espera = null, polling = null, trocou = false;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); }
+  function mostrar(id) {
+    ['t-oferta', 't-pix', 't-fila', 't-ok'].forEach(function (t) { $(t).hidden = t !== id; });
+    window.scrollTo(0, 0);
+  }
+  function irVideo() { location.replace('/?r=' + encodeURIComponent(r)); }
+
+  if (!/^[a-f0-9]{24}$/.test(r)) {
+    $('sub').textContent = 'Não achamos o seu recado neste aparelho. Abra o link que chegou para você depois da compra.';
+    $('t-oferta').hidden = true;
+    return;
+  }
+
+  /* ── fila: cronômetro de 24h ── */
+  function abrirFila() {
+    mostrar('t-fila');
+    var fim = Date.now() + 24 * 3600 * 1000;
+    var quando = new Date(fim);
+    $('quando').textContent = 'Tempo máximo de espera: ' + ('0' + quando.getHours()).slice(-2) + ':' + ('0' + quando.getMinutes()).slice(-2) + ' de amanhã';
+    var link = location.origin + '/?r=' + r;
+    $('link-curto').textContent = link.slice(0, 8) + '…' + link.slice(-6);
+    clearInterval(espera);
+    function tick() {
+      var s = Math.max(0, Math.round((fim - Date.now()) / 1000));
+      $('h').textContent = Math.floor(s / 3600);
+      $('m').textContent = ('0' + Math.floor(s % 3600 / 60)).slice(-2);
+      $('s').textContent = ('0' + s % 60).slice(-2);
+      var pct = Math.max(0, Math.min(100, ((24 * 3600 * 1000 - (fim - Date.now())) / (24 * 3600 * 1000)) * 100));
+      $('barra-fila').style.width = pct.toFixed(1) + '%';
+      $('barra-leg').textContent = pct < 1 ? 'Seu lugar na fila está garantido' : 'Seu vídeo está ' + pct.toFixed(0) + '% mais perto de ficar pronto';
+    }
+    tick(); espera = setInterval(tick, 1000);
+    $('b-mudar-ideia').onclick = function () { mostrar('t-oferta'); };
+  }
+
+  /* ── Pix da antecipação ── */
+  function mostrarPix(j) {
+    mostrar('t-pix');
+    $('qr').src = 'data:image/png;base64,' + j.pix.qr_base64;
+    $('pix-cod').textContent = j.pix.qr_code;
+    clearInterval(polling);
+    polling = setInterval(function () {
+      fetch(API, { cache: 'no-store' }).then(function (x) { return x.json(); }).then(function (v) {
+        if (v && v.ok && v.status === 'pago') { clearInterval(polling); pago(); }
+      }).catch(function () {});
+    }, 4000);
+  }
+  function pago() {
+    mostrar('t-ok');
+    setTimeout(irVideo, 1600);
+  }
+  function gerar() {
+    var b = $('b-antecipar'); b.disabled = true; b.textContent = 'Gerando o Pix…';
+    $('erro-oferta').textContent = '';
+    fetch(API, { method: 'POST' }).then(function (x) { return x.json(); }).then(function (j) {
+      b.disabled = false; b.textContent = '⚡ Quero meu vídeo agora — R$ 4,99';
+      if (!j || !j.ok) { $('erro-oferta').textContent = (j && j.error) || 'Não conseguimos gerar o Pix agora. Tente de novo.'; return; }
+      if (j.status === 'pago') { pago(); return; }
+      mostrarPix(j);
+    }).catch(function () {
+      b.disabled = false; b.textContent = '⚡ Quero meu vídeo agora — R$ 4,99';
+      $('erro-oferta').textContent = 'Sem conexão. Tente de novo.';
+    });
+  }
+  $('b-antecipar').onclick = gerar;
+  $('b-esperar').onclick = function () { trocou = true; abrirFila(); };
+  $('b-cancelar-pix').onclick = function () { clearInterval(polling); trocou = true; abrirFila(); };
+  $('b-copiar').onclick = function () {
+    var t = $('pix-cod').textContent, ok = function () { $('b-copiar').textContent = '✅ Copiado!'; setTimeout(function () { $('b-copiar').textContent = '📋 Copiar'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); else try { document.execCommand('copy'); ok(); } catch (e) {}
+  };
+  $('b-mudar-ideia').onclick = function () { mostrar('t-oferta'); };
+})();
+</script>
+</body>
+</html>

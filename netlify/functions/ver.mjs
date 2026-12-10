@@ -15,7 +15,16 @@ export default async (req) => {
   }
   if (!rec.pago) return json({ ok: true, pago: false, versao: 2, criancas: [] });
 
+  // Antecipação: sem ela, o vídeo só libera 24h depois do pagamento (a fila da alta demanda).
+  let antecipado = true;
+  if (!rec.antecipacao || rec.antecipacao.status !== 'pago') {
+    const base = rec.pagoEm ? Date.parse(rec.pagoEm) : Date.now();
+    antecipado = Date.now() - base >= 24 * 3600 * 1000;
+  }
   return json({
+    ok: true,
+    pago: true,
+    antecipado,
     ok: true,
     pago: true,
     versao: 2,
@@ -23,6 +32,7 @@ export default async (req) => {
     limite: rec.limite || 1,
     adicionais: rec.adicionais || [],
     pedidos: rec.pedidos || [],
+    espera_fim: antecipado ? null : (rec.pagoEm ? Date.parse(rec.pagoEm) + 24 * 3600 * 1000 : null),
     criancas: (rec.criancas || []).map((c, i) => ({ ...c, tem_foto: !!c.foto, pode_corrigir: !(rec.corrigido || [])[i] })),
     mp4s: [],
     vencidos: [],
