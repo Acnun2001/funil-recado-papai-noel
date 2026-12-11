@@ -28,7 +28,8 @@
 - Entrega nunca redireciona: cronômetro roda na mesma tela e o vídeo abre nela ao zerar.
 - Foto no upsell não é obrigatória: "enviar depois pelo WhatsApp" pula para revisão/pagamento; após pagamento, botão abre WhatsApp com mensagem pré-preenchida (nº do pedido + local escrito pelo lead).
 - Número de WhatsApp configurável via campo `whatsapp` no topo do script do upsell (formato 55+DDD, só números); se vazio, abre WhatsApp sem destino.
-- Formulário do upsell (`upsell-pedidos`) tem campo `foto_enviar` para registrar foto via WhatsApp — validar的生命— validar submissões no painel Netlify após publish.
+- **Suporte na tela de entrega**: botão "💬 Falar com o suporte" e ícone flutuante de WhatsApp ficavam ocultos com a variável de suporte vazia; agora configurados com +55 11 96286-8435 e mensagem pré-preenchida "Olá, preciso de ajuda com meu pedido (cod pedido)." onde o código é o identificador do pedido presente na URL de acesso do lead.
+- Formulário do upsell (`upsell-pedidos`) tem campo `foto_enviar` para registrar foto via WhatsApp — validar submissões no painel Netlify após publish.
 - Cadeia de mensagens usa `atualizarNota`; cuidado com textos duplicados/quebrados e `renderRevisar` com foto nula.
 - Deploy alvo: Netlify via publicação direta do Bolt; projeto tem `netlify.tomenor`, `build.sh` e funções registradas.
 - ⚠️ Variáveis no painel Netlify: se `UPSELL_PRECO`/`DOWNSELL_PRECO` existirem com valores antigos (14,90 / 7,90), o Pix sai com valores antigos — atualizar para 7,90 / 4,90 e republicar (verificar também a variável da antecipação de R$ 4,99).
@@ -37,7 +38,6 @@
 ## Open questions & assumptions
 
 - Upsell fora do funil: saber se o usuário quer reaproveitá-lo em outro ponto do fluxo no futuro.
-- Número de WhatsApp de atendimento ainda não definido (campo `whatsapp` vazio por padrão).
 - Não confirmado se as variáveis da Disrupty/preços (incluindo a da antecipação) já existem no painel Netlify ou precisam ser criadas/atualizadas.
 - Assumido que a conta Netlify do usuário ainda não está conectada ao Bolt.
 - Mecanismo de persistência da recusa do popup de antecipação (flag no pedido vs. storage local) ainda a validar.
