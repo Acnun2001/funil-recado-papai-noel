@@ -17,30 +17,34 @@ export default async (req) => {
     tokens = (idx && Array.isArray(idx.tokens) ? idx.tokens : []).filter(codigoValido);
   } catch (e) { console.error('meus-pedidos índice', e.message); }
 
-  let achados = await Promise.all(tokens.map((t) => lerPedido(t).catch(() => null)));
-  achados = achados.filter(Boolean);
+  // Índice + varredura sempre: um pedido pode existir fora do índice (criado antes da indexação
+  // ou com o CPF digitado diferente no checkout), então a varredura roda mesmo com índice preenchido.
+  const porToken = new Map();
+  (await Promise.all(tokens.map((t) => lerPedido(t).catch(() => null)))).filter(Boolean)
+    .forEach((p) => porToken.set(p.token, p));
 
-  if (!achados.length) {
-    try {
-      const st = pedidos();
-      const vistos = new Set(tokens);
-      const candidatas = [];
-      for await (const e of st.list({ prefix: '', paginate: false })) {
-        if (!codigoValido(e.key) || vistos.has(e.key)) continue;
-        candidatas.push(e.key);
-        if (candidatas.length >= LIMITE_VARREDURA) break;
-      }
-      const lidos = await Promise.all(candidatas.map((t) => lerPedido(t).catch(() => null)));
-      achados = lidos.filter((p) => p && String(p.cpf || '').replace(/\D/g, '') === cpf);
-      // Indexa os pedidos achados (e os conferidos nesta varredura): a próxima busca sai direto do índice.
-      if (achados.length) {
-        const idxSt = cpfIndex();
-        const cur = (await idxSt.get(cpf, { type: 'json' }).catch(() => null)) || { tokens: [] };
-        achados.forEach((p) => { if (!cur.tokens.includes(p.token)) cur.tokens.push(p.token); });
-        await idxSt.setJSON(cpf, cur).catch(() => {});
-      }
-    } catch (e) { console.error('meus-pedidos varredura', e.message); }
-  }
+  try {
+    const st = pedidos();
+    const vistos = new Set(tokens);
+    const candidatas = [];
+    for await (const e of st.list({ prefix: '', paginate: false })) {
+      if (!codigoValido(e.key) || vistos.has(e.key)) continue;
+      candidatas.push(e.key);
+      if (candidatas.length >= LIMITE_VARREDURA) break;
+    }
+    (await Promise.all(candidatas.map((t) => lerPedido(t).catch(() => null)))).filter(Boolean)
+      .forEach((p) => porToken.set(p.token, p));
+    // Indexa tudo deste CPF: a próxima busca sai direto do índice.
+    const desteCpf = [...porToken.values()].filter((p) => String(p.cpf || '').replace(/\D/g, '') === cpf);
+    if (desteCpf.length) {
+      const idxSt = cpfIndex();
+      const cur = (await idxSt.get(cpf, { type: 'json' }).catch(() => null)) || { tokens: [] };
+      desteCpf.forEach((p) => { if (!cur.tokens.includes(p.token)) cur.tokens.push(p.token); });
+      await idxSt.setJSON(cpf, cur).catch(() => {});
+    }
+  } catch (e) { console.error('meus-pedidos varredura', e.message); }
+
+  const achados = [...porToken.values()];
 
   const links = [];
   const vistos = new Set();
