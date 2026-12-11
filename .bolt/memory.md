@@ -6,6 +6,7 @@
 - Público: pessoas comprando um "presente do Papai Noel" para alguém; lead pode anexar foto do local onde o presente será entregue.
 - Tela de entrega (pós-pagamento): fila com cronômetro de 24h que, ao zerar, abre o vídeo automaticamente na mesma página; oferta de antecipação ("pular a fila") por R$ 4,99 via Pix.
 - Usuário pretende hospedar o site na Netlify.
+- Existe funcionalidade de busca de pedidos por CPF: CPF é registrado no momento do pagamento; pedidos antigos (sem CPF indexado) são recuperados por varredura da lista completa de pedidos e passam a ficar registrados após a primeira busca.
 
 ## Brand personality & voice
 
@@ -28,7 +29,8 @@
 - Entrega nunca redireciona: cronômetro roda na mesma tela e o vídeo abre nela ao zerar.
 - Foto no upsell não é obrigatória: "enviar depois pelo WhatsApp" pula para revisão/pagamento; após pagamento, botão abre WhatsApp com mensagem pré-preenchida (nº do pedido + local escrito pelo lead).
 - Número de WhatsApp configurável via campo `whatsapp` no topo do script do upsell (formato 55+DDD, só números); se vazio, abre WhatsApp sem destino.
-- **Suporte na tela de entrega**: botão "💬 Falar com o suporte" e ícone flutuante de WhatsApp ficavam ocultos com a variável de suporte vazia; agora configurados com +55 11 96286-8435 e mensagem pré-preenchida "Olá, preciso de ajuda com meu pedido (cod pedido)." onde o código é o identificador do pedido presente na URL de acesso do lead.
+- **Suporte na tela de entrega**: botão "💬 Falar com o suporte" e ícone flutuante de WhatsApp configurados com +55 11 96286-8435 e mensagem pré-preenchida "Olá, preciso de ajuda com meu pedido (cod pedido)." onde o código é o identificador do pedido presente na URL de acesso do lead.
+- **Busca por CPF**: pedidos novos registram o CPF no pagamento (busca instantânea); para pedidos antigos, o servidor varre a lista completa de pedidos (limite de 500 por busca) e indexa os encontrados. Só funciona com a versão nova publicada na Netlify.
 - Formulário do upsell (`upsell-pedidos`) tem campo `foto_enviar` para registrar foto via WhatsApp — validar submissões no painel Netlify após publish.
 - Cadeia de mensagens usa `atualizarNota`; cuidado com textos duplicados/quebrados e `renderRevisar` com foto nula.
 - Deploy alvo: Netlify via publicação direta do Bolt; projeto tem `netlify.tomenor`, `build.sh` e funções registradas.
@@ -41,4 +43,5 @@
 - Não confirmado se as variáveis da Disrupty/preços (incluindo a da antecipação) já existem no painel Netlify ou precisam ser criadas/atualizadas.
 - Assumido que a conta Netlify do usuário ainda não está conectada ao Bolt.
 - Mecanismo de persistência da recusa do popup de antecipação (flag no pedido vs. storage local) ainda a validar.
+- Limite de 500 pedidos na varredura por CPF: hoje suficiente; reavaliar se o volume crescer muito.
 - Validação do TikTok Pixel pendente: conferir no Gerenciador de Anúncios se os eventos de página aparecem após publicar.
