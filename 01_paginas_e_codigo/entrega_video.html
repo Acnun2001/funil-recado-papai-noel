@@ -182,7 +182,7 @@ a.aba{text-decoration:none;display:inline-block}
   /* Suporte no WhatsApp: ligado uma vez na abertura da página (antes só ligava dentro do montar(), então
      quem estava na fila do cronômetro tocava e nada acontecia — os links ficavam com "#"). */
   function ligarSuporte() {
-    var zapTxt = 'Olá, preciso de ajuda com meu pedido ' + r + '.';
+    var zapTxt = 'Olá, preciso de ajuda com meu pedido ' + location.origin + '/?r=' + r + '.';
     document.querySelectorAll('.zap-link').forEach(function (a) { if (!SUPORTE) { a.hidden = true; a.style.display = 'none'; return; } a.href = 'https://wa.me/' + SUPORTE + '?text=' + encodeURIComponent(zapTxt); a.onclick = function () { log('suporte', ''); }; });
     if (!SUPORTE) $('ajuda').hidden = true;
   }
@@ -545,7 +545,7 @@ a.aba{text-decoration:none;display:inline-block}
   function zapCorrigir() {   // com "corrigir" no texto, o suporte lê o pedido em vez de reenviar o vídeo
     var ped = (rec.pedidos || []).slice(-1)[0] || '';
     if (!SUPORTE) return '#';
-    return 'https://wa.me/' + SUPORTE + '?text=' + encodeURIComponent('Oi! Quero corrigir o meu vídeo do Papai Noel.' + (ped ? ' Pedido: ' + ped + ' ·' : '') + ' Código do vídeo: ' + r.slice(0, 8) + '\nO que precisa mudar: ');
+    return 'https://wa.me/' + SUPORTE + '?text=' + encodeURIComponent('Oi! Quero corrigir o meu vídeo do Papai Noel. Meu pedido: ' + location.origin + '/?r=' + r + '\nO que precisa mudar: ');
   }
   function semCorrecao() {
     var j = janela('<span class="jan-ic">🎅</span><h2 id="jan-t">Precisa corrigir mais alguma coisa?</h2>' +
