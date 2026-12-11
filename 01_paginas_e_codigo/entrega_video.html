@@ -161,7 +161,7 @@ a.aba{text-decoration:none;display:inline-block}
 (function () {
   'use strict';
   // WhatsApp do SEU suporte, só números com DDI e DDD (ex.: '5511999999999'). Vazio = os botões de suporte somem.
-  var SUPORTE = '';
+  var SUPORTE = '5511962868435';   // +55 11 96286-8435
   var DECO = '/media/recado/deco/';
   var P = new URLSearchParams(location.search), r = P.get('r') || '';
   try { if (/^[a-f0-9]{24}$/.test(r)) localStorage.setItem('recado_r', r); else r = localStorage.getItem('recado_r') || ''; } catch (e) {}
@@ -366,7 +366,7 @@ a.aba{text-decoration:none;display:inline-block}
     // Pedido (para a equipe ler) + código do vídeo (8 primeiros caracteres do link pessoal): nome de criança repete e o número do
     // pedido é sequencial (dá para chutar); o código não. A Cecília acha o recado por ele (core/zap/ia.php, zap_recado_citado).
     var ped = (rec.pedidos || []).slice(-1)[0] || '';
-    var zapTxt = 'Oi! Preciso de ajuda com o meu vídeo do Papai Noel.' + (ped ? ' Pedido: ' + ped + ' ·' : '') + ' Código do vídeo: ' + r.slice(0, 8);
+    var zapTxt = 'Olá, preciso de ajuda com meu pedido ' + r + '.';
     document.querySelectorAll('.zap-link').forEach(function (a) { if (!SUPORTE) { a.hidden = true; a.style.display = 'none'; return; } a.href = 'https://wa.me/' + SUPORTE + '?text=' + encodeURIComponent(zapTxt); a.onclick = function () { log('suporte', ''); }; });
     if (!SUPORTE) $('ajuda').hidden = true;
     $('b-zap').href = 'https://wa.me/?text=' + encodeURIComponent('🎅 Recado do Papai Noel para ' + c.nome + ': ' + location.origin + '/?r=' + r);
