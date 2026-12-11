@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Encontrar o meu pedido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--green:#167a3e;--green-dark:#0b3d20;--green-soft:#e8f5ec;--cream:#fbf7f0;--red:#dc2626;--red-dark:#a51b1b;--ink:#1b211d;--muted:#5d6862;--line:#ece4d6}
+body{margin:0;min-height:100vh;background:radial-gradient(1.2px 1.2px at 50% 50%,rgba(22,122,62,.08) 98%,transparent) 0 0/22px 22px,var(--cream);color:var(--ink);font:400 16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.faixa-top{background:linear-gradient(180deg,var(--green),var(--green-dark));color:#fff;text-align:center;font:800 13.5px Inter,system-ui;padding:9px 12px;letter-spacing:.02em}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 60px}
+.cab{text-align:center;margin:6px 0 18px}
+.selo-top{display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);color:var(--green);font:800 13px Inter;padding:6px 13px;border-radius:999px;margin-bottom:10px}
+h1{font:900 clamp(24px,6vw,34px)/1.1 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.sub{color:var(--muted);margin:0;font-size:15.5px}
+.caixa{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-top:16px;box-shadow:0 10px 30px -18px rgba(30,20,10,.25)}
+.caixa h2{margin:0 0 6px;font:900 20px/1.2 Archivo,sans-serif}
+.caixa p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.lb{display:block;font:700 14px Inter;margin:0 0 6px}
+.in{width:100%;padding:14px;border:2px solid var(--line);border-radius:12px;font:700 18px Inter;letter-spacing:.06em;text-align:center;color:var(--ink);background:var(--cream)}
+.in:focus{outline:none;border-color:var(--green)}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px 14px;border-radius:14px;border:0;font:800 15px/1.2 Inter,system-ui;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.bt:active{transform:translateY(2px)}
+.bt.pri{background:var(--green);color:#fff;font:900 17px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 6px 0 var(--green-dark),0 14px 26px -10px rgba(22,122,62,.5);margin-top:12px}
+.bt.pri:active{box-shadow:0 2px 0 var(--green-dark)}
+.bt.pri[disabled]{opacity:.7;cursor:wait}
+.erro{color:var(--red-dark);font-weight:700;font-size:14px;text-align:center;margin:12px 0 0;min-height:1em}
+/* resultado */
+.ped{display:flex;align-items:center;gap:12px;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.ped .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green-soft);display:flex;align-items:center;justify-content:center;font-size:22px}
+.ped .tx{flex:1;min-width:0}
+.ped b{display:block;font:800 16px Archivo,sans-serif}
+.ped small{color:var(--muted);font-size:13px;display:block}
+.ped .ab{flex:none;background:var(--green);color:#fff;font:800 14px Inter;padding:10px 16px;border-radius:10px;text-decoration:none}
+.ped.fila .ic{background:#fff4d6}
+.ped.fila .ab{background:#c8941b}
+.agg{font-size:12.5px;color:var(--muted);text-align:center;margin:2px 0 0}
+</style>
+</head>
+<body>
+<div class="faixa-top">🎄 Direto do Polo Norte para a sua família</div>
+<div class="wrap">
+  <div class="cab">
+    <span class="selo-top">🔎 Busca segura</span>
+    <h1>Encontre o <em>link do seu vídeo</em></h1>
+    <p class="sub">Digite o CPF que você usou no pagamento: mostramos todos os pedidos feitos com ele.</p>
+  </div>
+
+  <div class="caixa" id="t-busca">
+    <label class="lb" for="cpf">Seu CPF (só números)</label>
+    <input class="in" id="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00">
+    <button class="bt pri" id="b-buscar">🔍 Ver meus pedidos</button>
+    <p class="erro" id="erro"></p>
+  </div>
+
+  <div class="caixa" id="t-resultado" hidden>
+    <h2>🎅 Pedidos encontrados</h2>
+    <p>Toque em "Abrir" para ver a entrega de cada pedido (o vídeo abre na tela de sempre).</p>
+    <div id="lista"></div>
+    <button class="bt pri" id="b-nova" style="margin-top:16px">🔎 Buscar outro CPF</button>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.getElementById(s); };
+  var campo = $('cpf'), erro = $('erro');
+
+  campo.addEventListener('input', function () {
+    var d = campo.value.replace(/\D/g, '').slice(0, 11);
+    campo.value = d.length > 6 ? d.slice(0, 3) + '.' + d.slice(3, 6) + '.' + d.slice(6, 9) + (d.length > 9 ? '-' + d.slice(9, 11) : '')
+      : d.length > 3 ? d.slice(0, 3) + '.' + d.slice(3, 6)
+      : d;
+  });
+
+  $('b-buscar').onclick = function () {
+    var b = this, d = campo.value.replace(/\D/g, '');
+    erro.textContent = '';
+    if (d.length !== 11) { erro.textContent = 'Digite os 11 números do seu CPF.'; return; }
+    b.disabled = true; b.textContent = 'Buscando…';
+    fetch('/api/meus-pedidos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cpf: d })
+    }).then(function (x) { return x.json(); }).then(function (j) {
+      b.disabled = false; b.textContent = '🔍 Ver meus pedidos';
+      if (!j || !j.ok || !j.links || !j.links.length) {
+        erro.textContent = (j && j.error) || 'Não encontramos pedidos com este CPF. Confira os números.';
+        return;
+      }
+      mostrar(j.links);
+    }).catch(function () { b.disabled = false; b.textContent = '🔍 Ver meus pedidos'; erro.textContent = 'Sem conexão. Tente de novo.'; });
+  };
+
+  function mostrar(links) {
+    var fmt = function (iso) {
+      try {
+        var d = new Date(iso);
+        return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear();
+      } catch (e) { return ''; }
+    };
+    $('lista').innerHTML = links.map(function (p) {
+      var quem = p.nomes && p.nomes.length ? 'Recado ' + (p.nomes.length > 1 ? 'para ' : 'para ') + p.nomes.join(', ') : 'Recado do Papai Noel';
+      var pago = p.pago;
+      return '<div class="ped' + (pago ? '' : ' fila') + '">' +
+        '<span class="ic">' + (pago ? '🎬' : '🧝') + '</span>' +
+        '<span class="tx"><b>' + quem + '</b>' +
+        '<small>' + (pago ? 'Pedido confirmado' : 'Aguardando o Pix') + (p.criadoEm ? ' · ' + fmt(p.criadoEm) : '') + '</small></span>' +
+        '<a class="ab" href="/?r=' + encodeURIComponent(p.r) + '">Abrir</a></div>';
+    }).join('');
+    $('t-busca').hidden = true;
+    $('t-resultado').hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  $('b-nova').onclick = function () {
+    campo.value = ''; erro.textContent = '';
+    $('t-resultado').hidden = true;
+    $('t-busca').hidden = false;
+    campo.focus();
+  };
+
+  campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('b-buscar').click(); });
+})();
+</script>
+</body>
+</html>

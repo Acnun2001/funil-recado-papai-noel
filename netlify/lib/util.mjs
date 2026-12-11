@@ -32,6 +32,19 @@ export async function lerPedido(token) {
 }
 export const salvarPedido = (p) => pedidos().setJSON(p.token, p);
 
+/* ── índice CPF → pedidos: a página /entrega usa para achar os pedidos do lead ── */
+export const cpfIndex = () => getStore({ name: 'cpf_index', consistency: 'strong' });
+
+export async function indexarCpf(cpf, token) {
+  const d = String(cpf || '').replace(/\D/g, '');
+  if (d.length !== 11 || !codigoValido(token)) return;
+  const st = cpfIndex();
+  const cur = (await st.get(d, { type: 'json' }).catch(() => null)) || { tokens: [] };
+  if (cur.tokens.includes(token)) return;
+  cur.tokens.push(token);
+  await st.setJSON(d, cur);
+}
+
 /* ── dados da criança: só os campos conhecidos, com tamanho limitado ── */
 const txt = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const lista = (v, max) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string').map((x) => x.slice(0, 40)).slice(0, max) : []);

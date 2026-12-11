@@ -3,7 +3,7 @@
 import QRCode from 'qrcode';
 import { oferta, offerIdDisrupty, adicional, PIX_EXPIRA_MIN, TAXA_PIX, PRODUTO_DISRUPTY } from '../lib/config.mjs';
 import { criarVendaPix } from '../lib/disrupty.mjs';
-import { json, lerCorpo, novoCodigo, codigoValido, lerRecado, salvarRecado, lerPedido, salvarPedido, pedidos, cpfValido, conferirPedido } from '../lib/util.mjs';
+import { json, lerCorpo, novoCodigo, codigoValido, lerRecado, salvarRecado, lerPedido, salvarPedido, pedidos, cpfValido, conferirPedido, indexarCpf } from '../lib/util.mjs';
 
 const UTMS = { utm_source: 'utmSource', utm_medium: 'utmMedium', utm_campaign: 'utmCampaign', utm_content: 'utmContent', utm_term: 'utmTerm' };
 const reais = (centavos) => Math.round(centavos) / 100;
@@ -100,6 +100,7 @@ export default async (req) => {
   };
   await salvarPedido(p);
   await pedidos().setJSON('venda-' + sale.id, { token });   // o webhook chega só com o id da venda
+  await indexarCpf(cpf, token);   // /entrega acha o pedido pelo CPF do lead
   rec.pedidoAtual = token;
   rec.pedidos = [...(rec.pedidos || []), String(sale.id)].slice(-10);
   await salvarRecado(rec);

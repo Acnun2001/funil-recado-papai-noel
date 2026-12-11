@@ -67,6 +67,17 @@
   to = "/antecipacao/index.html"
   status = 200
 
+# Busca dos pedidos pelo CPF do lead: página em /entrega/
+[[redirects]]
+  from = "/entrega"
+  to = "/entrega/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/entrega/"
+  to = "/entrega/index.html"
+  status = 200
+
 # Link de "pagar em outra página" do quiz: volta para o quiz (não há checkout separado)
 [[redirects]]
   from = "/c/*"

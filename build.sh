@@ -2,7 +2,7 @@
 # Monta a pasta "dist" com as páginas, as funções e toda a mídia que o quiz e a entrega usam.
 set -e
 rm -rf dist
-mkdir -p dist/media/recado/{v2/audio,deco,presentes,quiz,voz2/nome,voz2/especial,voz2/falas,voz2/conq,voz2/idade,voz2/quem,voz2/comb,bumps} dist/02_videos dist/antecipacao
+mkdir -p dist/media/recado/{v2/audio,deco,presentes,quiz,voz2/nome,voz2/especial,voz2/falas,voz2/conq,voz2/idade,voz2/quem,voz2/comb,bumps} dist/02_videos dist/antecipacao dist/entrega
 
 cp -r 01_paginas_e_codigo dist/
 cp -r 02_videos/pagina_inicial dist/02_videos/
@@ -10,6 +10,7 @@ mkdir -p dist/03_imagens
 cp -r 03_imagens/pagina_inicial 03_imagens/checkout_e_order_bumps dist/03_imagens/
 cp -r upsell dist/
 cp -r antecipacao dist/
+cp -r entrega dist/
 
 # /media/recado/v2 = cenas do vídeo (mp4), capas (jpg) e áudio das cenas
 cp 02_videos/cenas_papai_noel_v2/*.mp4 dist/media/recado/v2/
