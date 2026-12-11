@@ -1,5 +1,9 @@
 // POST /api/meus-pedidos — busca por CPF: devolve os links de entrega dos pedidos do lead.
-import { json, lerCorpo, cpfIndex, lerPedido, lerRecado, codigoValido } from '../lib/util.mjs';
+// Cada /api/pedido grava o CPF num índice (rápido). Pedidos anteriores ao índice são achados
+// varrendo a loja de pedidos; ao achar, o CPF já fica indexado para as próximas buscas.
+import { json, lerCorpo, cpfIndex, pedidos, lerPedido, lerRecado, codigoValido } from '../lib/util.mjs';
+
+const LIMITE_VARREDURA = 500;
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ ok: false, error: 'Método não permitido.' }, 405);
@@ -14,25 +18,35 @@ export default async (req) => {
   } catch (e) { console.error('meus-pedidos índice', e.message); }
 
   let achados = await Promise.all(tokens.map((t) => lerPedido(t).catch(() => null)));
+  achados = achados.filter(Boolean);
 
-  // Pedidos antigos, de antes do índice existir: varre o índice inteiro e confere o CPF de cada pedido.
-  if (!achados.some(Boolean)) {
+  if (!achados.length) {
     try {
-      const st = cpfIndex();
-      const todos = [];
-      for await (const e of st.list({ prefix: '', limit: 100 })) {
-        const d = await st.get(e.key, { type: 'json' }).catch(() => null);
-        if (d && Array.isArray(d.tokens)) todos.push(...d.tokens.filter(codigoValido));
-        if (todos.length > 300) break;
+      const st = pedidos();
+      const vistos = new Set(tokens);
+      const candidatas = [];
+      for await (const e of st.list({ prefix: '', paginate: false })) {
+        if (!codigoValido(e.key) || vistos.has(e.key)) continue;
+        candidatas.push(e.key);
+        if (candidatas.length >= LIMITE_VARREDURA) break;
       }
-      const unicos = [...new Set(todos)];
-      const todosPedidos = await Promise.all(unicos.map((t) => lerPedido(t).catch(() => null)));
-      achados = todosPedidos.filter((p) => p && String(p.cpf || '').replace(/\D/g, '') === cpf);
+      const lidos = await Promise.all(candidatas.map((t) => lerPedido(t).catch(() => null)));
+      achados = lidos.filter((p) => p && String(p.cpf || '').replace(/\D/g, '') === cpf);
+      // Indexa os pedidos achados (e os conferidos nesta varredura): a próxima busca sai direto do índice.
+      if (achados.length) {
+        const idxSt = cpfIndex();
+        const cur = (await idxSt.get(cpf, { type: 'json' }).catch(() => null)) || { tokens: [] };
+        achados.forEach((p) => { if (!cur.tokens.includes(p.token)) cur.tokens.push(p.token); });
+        await idxSt.setJSON(cpf, cur).catch(() => {});
+      }
     } catch (e) { console.error('meus-pedidos varredura', e.message); }
   }
 
   const links = [];
-  for (const p of achados.filter(Boolean)) {
+  const vistos = new Set();
+  for (const p of achados) {
+    if (vistos.has(p.r)) continue;
+    vistos.add(p.r);
     const rec = await lerRecado(p.r).catch(() => null);
     if (!rec) continue;
     const nomes = (rec.criancas || []).map((c) => String(c.nome || '').split(' ')[0]).filter(Boolean);
