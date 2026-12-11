@@ -179,6 +179,15 @@ a.aba{text-decoration:none;display:inline-block}
   }
   if (!/^[a-f0-9]{24}$/.test(r)) { msg('Não achamos o seu recado neste aparelho. Abra o link que chegou no seu e-mail.'); $('sub').textContent = ''; return; }
 
+  /* Suporte no WhatsApp: ligado uma vez na abertura da página (antes só ligava dentro do montar(), então
+     quem estava na fila do cronômetro tocava e nada acontecia — os links ficavam com "#"). */
+  function ligarSuporte() {
+    var zapTxt = 'Olá, preciso de ajuda com meu pedido ' + r + '.';
+    document.querySelectorAll('.zap-link').forEach(function (a) { if (!SUPORTE) { a.hidden = true; a.style.display = 'none'; return; } a.href = 'https://wa.me/' + SUPORTE + '?text=' + encodeURIComponent(zapTxt); a.onclick = function () { log('suporte', ''); }; });
+    if (!SUPORTE) $('ajuda').hidden = true;
+  }
+  ligarSuporte();
+
   /* aparelho e navegador (27/11/2026): grava no servidor quem abriu/baixou e se deu erro, para entender falhas */
   function log(ev, m) { try { var b = JSON.stringify({ r: r, ev: ev, msg: m || '' }); if (navigator.sendBeacon) navigator.sendBeacon('/api/log', new Blob([b], { type: 'application/json' })); else fetch('/api/log', { method: 'POST', body: b, keepalive: true }); } catch (e) {} }
   var UA = navigator.userAgent || '', NAV_APP = /; wv\)|FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok/i.test(UA),
@@ -363,12 +372,6 @@ a.aba{text-decoration:none;display:inline-block}
       });
     $('acoes').hidden = false; $('dica').hidden = false;   // bloco de recompra com desconto fica escondido (não há cupom configurado)
     $('priv').hidden = false; $('b-apagar-foto').hidden = $('priv-sep').hidden = !(rec.pago && c && c.tem_foto);
-    // Pedido (para a equipe ler) + código do vídeo (8 primeiros caracteres do link pessoal): nome de criança repete e o número do
-    // pedido é sequencial (dá para chutar); o código não. A Cecília acha o recado por ele (core/zap/ia.php, zap_recado_citado).
-    var ped = (rec.pedidos || []).slice(-1)[0] || '';
-    var zapTxt = 'Olá, preciso de ajuda com meu pedido ' + r + '.';
-    document.querySelectorAll('.zap-link').forEach(function (a) { if (!SUPORTE) { a.hidden = true; a.style.display = 'none'; return; } a.href = 'https://wa.me/' + SUPORTE + '?text=' + encodeURIComponent(zapTxt); a.onclick = function () { log('suporte', ''); }; });
-    if (!SUPORTE) $('ajuda').hidden = true;
     $('b-zap').href = 'https://wa.me/?text=' + encodeURIComponent('🎅 Recado do Papai Noel para ' + c.nome + ': ' + location.origin + '/?r=' + r);
     $('b-cert').hidden = rec.plano === 'basico';
     // Presentes (27/11/2026): certificado (plano completo) + adicionais comprados, em cartões. /extra/{tipo}
