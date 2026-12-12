@@ -114,7 +114,7 @@ app.post('/api/pedido', async (req, res) => {
   };
   const offerId = offerIdDisrupty(of);
   if (offerId) corpo.offerId = offerId;
-  Object.keys(UTMS).forEach((k) => { const v = txt(b[k] || q.get(k), 200); if (v) corpo[UTMS[k]] = v; });
+  Object.keys(UTMS).forEach((k) => { const v = txt(b[k] || q[k], 200); if (v) corpo[UTMS[k]] = v; });
   const src = txt(b.src, 100); if (src) corpo.src = src;
   const sck = txt(b.sck, 100); if (sck) corpo.sck = sck;
 
